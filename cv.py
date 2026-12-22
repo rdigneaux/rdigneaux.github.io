@@ -76,6 +76,7 @@ def build(lang):
     return Path('cv.tex').read_text().replace('@@BODY@@','\n'.join(lines))
 
 def actualiser_cv():
+    Path("documents").mkdir(exist_ok=True)
     cache=Path('cv-empreintes.json')
     hashes=json.loads(cache.read_text()) if cache.exists() else {}
     for lang in ['fr','en']:
