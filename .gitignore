@@ -1,0 +1,9 @@
+.quarto/
+_fragments/
+__pycache__/
+dist/
+documents/
+*empreintes.json
+oraux.sha256
+*.quarto_ipynb
+assets/mathjax/
