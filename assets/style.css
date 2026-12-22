@@ -136,9 +136,8 @@ article[lang] :is(ul,ol)+p{margin-top:1.1em}
 .math.display{display:block;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
 .math.display mjx-container[display=true]{width:max-content;min-width:100%;margin:.85em auto!important;padding:3px 1px}
 /* Keep the MathJax baseline. Only oversized formulas need a scroll container. */
-.math.inline mjx-container{max-width:100%}
+.math.inline mjx-container{max-width:none}
 .math.inline.wide{display:block;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;padding-block:.22em}
-.math.inline.wide mjx-container{max-width:none}
 .sommaire p,.raccourcis p,.outils{display:flex;align-items:baseline;gap:6px 26px;flex-wrap:wrap}
 .sommaire p{justify-content:space-between}
 .numeros,.outils,.retour,.raccourcis{color:var(--quiet);font-size:.94rem}

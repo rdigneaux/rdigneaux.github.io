@@ -3,11 +3,25 @@ const all = selector => [...document.querySelectorAll(selector)];
 const text = (en,fr) => document.documentElement.lang === 'fr' ? fr : en;
 
 const page = one('main article');
-// Keep initial loading independent of the number of exercises in the archive.
-const inlineSizes = new ResizeObserver(entries => {
-  const sizes = entries.filter(({target}) => target.clientWidth)
-    .map(({target}) => [target, target.scrollWidth > target.clientWidth + 1]);
-  for (const [formula, wide] of sizes) formula.classList.toggle('wide', wide);
+// Measure the natural formula width against its paragraph. Observing each
+// formula would feed the layout change caused by .wide back into the observer.
+function fitMath() {
+  const sizes = [];
+  for (const el of page.querySelectorAll('.math.inline')) {
+    const math = el.querySelector('mjx-container');
+    const parent = el.closest('p,li,td,th,h1,h2,h3') || el.parentElement;
+    if (!math || !parent.clientWidth) continue;
+    const css = getComputedStyle(parent);
+    const available = parent.clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight);
+    sizes.push([el, math.getBoundingClientRect().width > available + 1]);
+  }
+  for (const [el, wide] of sizes) el.classList.toggle('wide', wide);
+}
+let lastWidth = 0;
+const inlineSizes = new ResizeObserver(([entry]) => {
+  if (entry.contentRect.width === lastWidth) return;
+  lastWidth = entry.contentRect.width;
+  fitMath();
 });
 let mathQueue;
 function renderMath(page) {
@@ -15,10 +29,11 @@ function renderMath(page) {
   page.dataset.math = 'pending';
   mathQueue = mathQueue.then(() => MathJax.typesetPromise([page])).then(async () => {
     page.dataset.math = 'ready';
-    page.querySelectorAll('.math.inline').forEach(el => inlineSizes.observe(el));
+    inlineSizes.observe(page);
+    await document.fonts.ready;
+    fitMath();
     const hash = location.hash;
     if (!page.hidden && hash) {
-      await document.fonts.ready;
       if (!page.hidden && hash === location.hash) navigate(true);
     }
   }).catch(error => {
@@ -76,6 +91,7 @@ function language(lang) {
   updateThemeLabel();
   for (const b of all('[data-lang]')) b.setAttribute('aria-pressed',String(b.dataset.lang === lang));
   navigate(false);
+  if (page.dataset.math === 'ready') fitMath();
 }
 for (const b of all('[data-lang]')) b.onclick = () => {
   language(b.dataset.lang);
