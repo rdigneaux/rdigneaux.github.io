@@ -2,6 +2,10 @@
 
 [Site](https://rdigneaux.github.io/) · [Suivre la publication](https://github.com/rdigneaux/rdigneaux.github.io/actions) · [Historique](https://github.com/rdigneaux/rdigneaux.github.io/commits/main/)
 
+## Première publication
+
+Dans [Settings → Pages](https://github.com/rdigneaux/rdigneaux.github.io/settings/pages), sélectionner **GitHub Actions** comme source. Pour relancer manuellement, ouvrir [Publication du site](https://github.com/rdigneaux/rdigneaux.github.io/actions/workflows/site.yml), puis **Run workflow** sur `main`.
+
 ## Corriger une page depuis GitHub
 
 Ouvrir un lien ci-dessous, modifier le texte, puis cliquer sur **Commit changes** et confirmer sur `main`. Les fichiers et leur historique sont publics. Ne jamais y déposer de données privées.
