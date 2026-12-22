@@ -40,7 +40,7 @@ def build(f):
     with tempfile.TemporaryDirectory() as folder:
         src=Path(folder)/f.with_suffix(".tex").name
         src.write_text(tex)
-        proc=subprocess.run(["pdflatex","-no-shell-escape","-interaction=nonstopmode","-halt-on-error",src.name],cwd=folder,stdout=subprocess.PIPE,text=True)
+        proc=subprocess.run(["pdflatex","-no-shell-escape","-interaction=nonstopmode","-halt-on-error",src.name],cwd=folder,stdout=subprocess.PIPE,text=True,errors="replace")
         if proc.returncode:
             print(path,proc.stdout[-590:])
             return False
