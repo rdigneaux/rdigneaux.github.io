@@ -10,10 +10,10 @@ Je suis doctorant en mathématiques au [Laboratoire Paul Painlevé](https://math
 :::
 
 ::: {lang="en"}
-I work on probability and statistical physics, particularly on Gibbs point processes and Riesz gases. One question I study is whether the points outside a region determine how many points lie inside it. This property is called [number rigidity](#research).
+I work on probability and statistical physics, particularly on Gibbs point processes and Riesz gases.
 :::
 
 ::: {lang="fr"}
-Je travaille en probabilités et en physique statistique, en particulier sur les processus ponctuels de Gibbs et les gaz de Riesz. Les points situés à l’extérieur d’une région déterminent-ils le nombre de points à l’intérieur&#8239;? On appelle cette propriété la [rigidité en nombre](#research).
+Je travaille en probabilités et en physique statistique, en particulier sur les processus ponctuels de Gibbs et les gaz de Riesz.
 :::
 
