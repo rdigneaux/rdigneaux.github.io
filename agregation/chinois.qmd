@@ -1,0 +1,67 @@
+# Théorème chinois
+
+::: {.theoreme}
+**Théorème.** *Soit $n_1,\ldots,n_r$ entiers naturels supérieurs à $2$, soit $n=n_1\ldots n_r$. Alors les entiers $n_1,\ldots,n_r$ sont deux-à-deux premiers entre eux si et seulement si les anneaux $\mathbb{Z}/n\mathbb{Z}$ et $\mathbb{Z}/n_1\mathbb{Z}\times\ldots\times\mathbb{Z}/n_r\mathbb{Z}$ sont isomorphes. Dans ce cas
+$$
+\psi :\left\{\begin{array}{ccc} \mathbb{Z}/n\mathbb{Z} &\to & \mathbb{Z}/n_1\mathbb{Z}\times\ldots\times\mathbb{Z}/n_r\mathbb{Z} \\ \pi_n(k) & \mapsto & (\pi_{n_1}(k),\ldots,\pi_{n_r}(k)) \end{array}\right . .
+$$
+est un isomorphisme d’anneaux, d’inverse
+$$
+\psi^{-1} :\left\{\begin{array}{ccc} \mathbb{Z}/n_1\mathbb{Z}\times\ldots\times\mathbb{Z}/n_r\mathbb{Z} &\to & \mathbb{Z}/n\mathbb{Z} \\ (\pi_{n_1}(a_1),\ldots,\pi_{n_r}(a_r)) & \mapsto & \pi_n\left(\sum_{i=1}^ra_iu_i\frac{n}{n_i} \right) \end{array}\right. ,
+$$
+où on a choisit $u_1,\ldots,u_r$ tels que $\sum_{i=1}^ru_i\frac{n}{n_j} = 1$ via le théorème de Bézout.*
+:::
+
+## Démonstration
+
+L’anneau $\mathbb{Z}/n_1\mathbb{Z}\times\ldots\times\mathbb{Z}/n_r\mathbb{Z}$ est naturellement muni d’une structure d’anneau produit. Si $n_1,\ldots,n_r$ sont deux-à-deux premiers entre eux, soit
+$$
+f:\left\{ \begin{array}{ccc} \mathbb{Z} & \to & \mathbb{Z}/n_1\mathbb{Z}\times\ldots\times \mathbb{Z}/n_r\mathbb{Z} \\ k & \mapsto & (\pi_{n_1}(k),\ldots,\pi_{n_r}(k)) \end{array} \right. .
+$$
+
+Alors $f$ est un morphisme d’anneaux, et si $k\in\ker f$, alors $n_1,\ldots,n_r$ divisent $k$, et comme ils sont premiers entre eux deux-à-deux, $n$ divise $k$ c’est-à-dire $k\in n\mathbb{Z}$. Par théorème d’isomorphisme, $f$ se factorise en le morphisme d’anneau injectif $\psi$. Comme il y a égalité des cardinaux, c’est un isomorphisme d’anneaux.
+
+Si jamais les $n_1,\ldots,n_r$ ne sont pas premiers deux-à-deux, alors $\pi_n(1)$ est d’ordre $n$ dans $\mathbb{Z}/n\mathbb{Z}$, pourtant tout élément de $\mathbb{Z}/n_1\mathbb{Z}\times\ldots\times\mathbb{Z}/n_r\mathbb{Z}$ est d’ordre divisant ppcm$(n_1,\ldots,n_r)$, qui est strictement inférieur à $n$. Ainsi les deux anneaux ne peuvent être isomorphes.
+
+Explicitons maintenant la réciproque de l’isomorphisme. Soit $m_i = \frac{n}{n_i}$. Alors les $m_i$ sont premiers entre eux dans leur ensemble. En effet sinon il existe $p$ premier divisant tous les $(m_i)$, donc divisant $m_1 = n_2\ldots n_r$ donc $p|n_i$, pour un certain $i$. Comme $p|m_i$, on a $p|n_j$ où $j\neq i$, or $n_i$ et $n_j$ sont premiers entre eux: absurde. Ainsi le théorème de Bézout s’applique, soit $u_1,\ldots,u_r$ entiers tels que $\sum_{i=1}^nu_i m_i = 1.$
+Pour $1\leq j\leq r$, on a
+$$
+\pi_{n_j}(1) = \pi_{n_j}\left(\sum_{i=1}^r u_im_i \right) = \pi_{n_j}(u_j)\pi_{n_j}(m_j),
+$$
+ce qui signifie par ailleurs que $\pi_{n_j}(u_j)$ est l’inverse de $\pi_{n_j}(m_j)$ dans $\mathbb{Z}/n_j\mathbb{Z}.$ Si $a_1,\ldots,a_r$ sont entiers, alors
+$$
+\mathrm{si}~k = \sum_{i=1}^ra_iu_im_i,~\mathrm{il ~vient}~\pi_{n_j}(k) = \pi_{n_j}(a_j)\pi_{n_j}(u_j)\pi_{n_j}(m_j) = \pi_{n_j}(a_j).
+$$
+Ainsi $\psi(\pi_n(k)) = (\pi_{n_1}(a_1),\ldots,\pi_{n_r}(a_r))$ et on a l’expression de $\psi^{-1}$. [□]{.qed}
+
+**Application.** Résolution de systèmes de congruences. Par exemple
+$$
+\left\{ \begin{array}{c} k \equiv 2~[4] \\ k \equiv 3~[5] \\ k \equiv 1~[9] \end{array}\right..
+$$
+D’après le théorème, avec $n_1=4,~n_2 = 5,~n_3 = 9,~n=4\times 5\times 9 = 180$, les solutions dans $\mathbb{Z}$ sont de la forme $k = k_0+180q$, $q\in \mathbb{Z}$, avec $k_0$ une solution particulière. Pour la trouver, il faut une relation de Bézout entre $m_1 = 45,~m_2 = 36,~m_3 = 20$, pour cela il faut utiliser l’associativité du pgcd (c’est le procédé pour trouver une relation de Bézout avec un nombre quelconque d’entiers). Par exemple on commence par
+$$
+m_2\wedge m_3 = 4 = 2\cdot 20-36.
+$$
+Ensuite
+$$
+1 = m_1\wedge(m_2\wedge m_3) = 45\wedge 4 = 45 -11\cdot 4,
+$$
+et on réinjecte l’expression de $m_2\wedge m_3 = 4$:
+$$
+1 = 1\cdot 45+11\cdot 36-22\cdot 20,
+$$
+donc $(u_1,u_2,u_3) = (1,11,-22)$ et donc $k_0 = 2\cdot 45+3\cdot 11\cdot 36-1\cdot 22\cdot 20 = 838$, on peut par exemple prendre $k_0 = 118$ (on a pris le reste modulo 180).
+
+## Remarques
+
+Par ailleurs, en se rappelant qu’un isomorphisme d’anneaux induit un isomorphismes entre les groupes des inversibles, cela implique
+$$
+(\mathbb{Z}/n\mathbb{Z})^\times \cong (\mathbb{Z}/n_1\mathbb{Z})^\times \times \ldots \times (\mathbb{Z}/n_r\mathbb{Z})^\times,
+$$
+et donc en prenant les cardinaux, cela donne une formule classique sur l’indicatrice d’Euler.
+
+Quant aux résolutions d’équations diophantienne, il faut savoir comment procéder si les entiers $n_1,\ldots,n_r$ ne sont pas premiers entre eux deux-à-deux, par exemple si $r=2$ (cf. Rombaldi).
+
+## Références
+
+- Rombaldi, *Algèbre et géométrie*, p. 287.

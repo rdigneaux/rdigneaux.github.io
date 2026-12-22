@@ -1,0 +1,66 @@
+# Théorème de Gauss-Lucas
+
+::: {.theoreme}
+**Théorème.** *Soit $P\in\mathbb{C}[X]$ polynôme non-constant. Notons $\mathrm{Conv}(P)$ l’enveloppe convexe formée par les racines de $P$ dans $\mathbb{C}$. Alors $\mathrm{Conv}(P') \subseteq \mathrm{Conv}(P).$ Plus précisément, les racines de $P'$ non racines de $P$ sont dans l’intérieur relatif de $\mathrm{Conv}(P)$.*
+
+*Par ailleurs cet énoncé est équivalent au fait que pour toute droite $\Delta$ séparant le plan complexe en deux demi-plans ouverts $H_1,H_2$, $P'$ a une racine dans $H_1$ implique $P(H_1) = \mathbb{C}$.*
+:::
+
+## Démonstration
+
+Comme $\mathbb{C}$ est algébriquement clos via le théorème de d’Alembert-Gauss on écrit
+$$
+P(X) = \lambda \prod_{k=1}^r(X-z_k)^{m_k},~\mathrm{où}~\lambda\in\mathbb{C}^*,~(z_k)\in\mathbb{C}^r,~r\geq 1.
+$$
+
+Ainsi on écrit dans $\mathbb{C}(X)$ la dérivée logarithmique de $P$:
+$$
+\frac{P'(X)}{P(X)} = \frac{\lambda\sum_{i=1}^r m_i(X-z_i)^{m_i-1}\prod_{k\ne i}(X-z_k)^{m_k}}{\lambda\prod_{k=1}^r(X-z_k)^{m_k} }= \sum_{i=1}^r\frac{m_i}{X-z_i}.
+$$
+Si $z\in\{z_1,\ldots,z_r\}$, alors $z\in\mathrm{Conv}(P)$. Sinon, en évaluant ce qui précède en $z$:
+$$
+0 = \sum_{i=1}^r \frac{m_i}{z-z_i}= \sum_{i=1}^r \frac{m_i}{\left|z-z_i\right|^2}\overline{z-z_i},
+$$
+puis en posant $\lambda_i = \frac{m_i}{\left|z-z_i\right|^2}>0$:
+$$
+z = \sum_{i=1}^r \frac{\lambda_i}{\sum_{k}\lambda_k}z_i,
+$$
+ce qui conclut.
+
+**Reformulation de l’énoncé**: on rappelle qu’une conséquence de d’Alembert-Gauss est que tout polynôme non-constant de $\mathbb{C}[X]$ est surjectif; cet énoncé précise cela.
+
+Supposons le théorème de Gauss-Lucas. Par contraposée, si $P(H_1)\ne \mathbb{C}$, soit $v\in\mathbb{C}$ tel que $v\not\in P(H_1)$. En particulier les racines de $P-v$ sont dans $\overline{H_2}$, c’est-à-dire $\mathrm{Conv}(P-v)\subseteq \overline{H_2}$. Par théorème de Gauss-Lucas, on a $\mathrm{Conv}((P-v)') = \mathrm{Conv}(P') \subseteq \overline{H_2},$ et $P'$ n’admet pas de racine dans $H_1$.
+
+Réciproquement, si cet énoncé est vérifié, supposons par l’absurde qu’il existe $z$ racine de $P'$, $z\not\in\mathrm{Conv}(P)$. Alors on peut séparer $z$ et $\mathrm{Conv}(P)$ via une droite $\Delta$ telle que $z\in H_1$, $\mathrm{Conv}(P)\subseteq H_2$. Ainsi $P(H_1) = \mathbb{C}$, pourtant les zéros de $P$ sont dans $H_2$ donc $P(H_1)\subseteq \mathbb{C}^*$, ce qui est absurde. [□]{.qed}
+
+**Une application.** Soit $P\in\mathbb{C}[X]$, polynôme à racines simples dont au moins deux sont distinctes, et $P''|P$. Alors les racines de $P$ sont alignées. Notons $z_1,\ldots,z_n$ les racines simples de $P$, avec $z_1,\ldots,z_k$ les points extrémaux de $\mathrm{Conv}(P)$ (quitte à les réordonner). Si on avait $k\geq 3$, alors $\mathrm{Conv}(P)$ serait un polygone convexe non-réduit à un segment. Comme $P$ n’a que des racines simples, les racines de $P'$, puis celles de $P''$ sont strictement à l’intérieur de $\mathrm{Conv}(P)$, par théorème de Gauss-Lucas. Or les racines de $P''$ sont parmi celles de $P$ c’est-à-dire les $z_1,\ldots,z_n.$ Par ce qui précède, elles sont donc parmi les $z_{k+1},\ldots,z_n$. Ainsi $P''$ a au plus $n-k\leq n-3$ racines. Comme $\deg P'' = n-2$ et que ces racines sont simples, c’est absurde. Finalement on a $k=2$ et $\mathrm{Conv}(P)$ est un segment de $\mathbb{C}$.
+
+En réalité l’hypothèse "à racines simples" est inutile car déjà impliquée par le reste. La démonstration n’utilise pas le théorème de Gauss-Lucas donc peut-être inintéressante à faire. Mais allons-y: on écrit (quitte à supposer $P$ unitaire)
+$$
+P = \prod_{i=1}^p(X-z_i)\prod_{j=1}^q(X-w_j)^{\alpha_j},~\alpha_j\geq2,~z_i,w_j\in \mathbb{C}.
+$$
+On souhaite avoir $q=0$. On écrit
+$$
+P'' = R\prod_{j=1}^q(X-w_j)^{\alpha_j-2}.
+$$
+Comme $P''|P$, on sait que $R|\prod_{i=1}^q(X-z_i) =:S.$ En prenant les degrés, si $r:= \deg R$:
+$$
+n = p + \sum_{j=1}^q\alpha_j,~~ n-2 = r+\sum_{j=1}^q (\alpha_j-2),
+$$
+ce qui donne $2 = 2q+(p-r)$, avec $p\leq r$. Si on avait $q=1$, alors il viendrait
+$$
+P = S(X-w_1)^{\alpha_1},~~ P'' =n(n-1)S(X-w_1)^{\alpha_1-2}.
+$$
+Ici on a $p\geq 1$, et en dérivant deux fois on a
+$$
+P'' = (X-w_1)^{\alpha_1-2}\left[\alpha_1(\alpha_1-1)S+2\alpha_1(X-w_1)S'+(X-w_1)^2S'' \right].
+$$
+On identifie donc le terme $R=n(n-1)S$ à droite, et en $X=w_1$, il vient $\alpha_1(\alpha_1-1)S(w_1) = n(n-1)S(w_1)$, ce qui absurde puisque $S(w_1) \ne 0$ et $\alpha_1 < n$ (car $p\geq 1$).
+
+## Remarques
+
+Savoir démontrer que $\mathbb{C}$ est algébriquement clos (il existe plein de façon, dont une "élémentaire" sans analyse complexe). Savoir expliquer comment on sépare un point et un convexe non-vide fermé dans un espace de Hilbert (par exemple).
+
+## Références
+
+- FGN, *Algèbre 1*, p. 231.

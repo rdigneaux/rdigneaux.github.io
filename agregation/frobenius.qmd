@@ -1,0 +1,73 @@
+# Réduction de Frobenius
+
+::: {.theoreme}
+**Théorème.** *Soit $E$ un $\mathbb{K}$-espace vectoriel de dimension finie, $u\in\mathcal{L}(E)$, alors il existe une décomposition en sous-espaces $u$-stables $E = F_1\oplus\ldots\oplus F_r$, avec $u\big|_{F_k}$ cyclique, de polynôme minimal $P_k$, vérifiant la suite de division $P_r|\ldots|P_1$. On a $\pi_u = P_1,$ et $\chi_u = P_1\ldots P_r$ . Par ailleurs la suite de polynômes $(P_1,\ldots,P_r)$ est uniquement déterminée par $u$.*
+:::
+
+## Préliminaires
+
+**Lemme.** *Le polynôme minimal est atteint par un des polynômes minimaux locaux.*
+
+*Preuve.* D’abord un cas particulier: si $\pi_u = P^r$ où $P$ est irréductible sur $\mathbb{K}[X].$ Pour tout $x\in E$, on a $\pi_{u,x}|\pi_u$ donc $\pi_{u,x} = P^{r_x}$ où $r_x\leq r.$ Si jamais pour tout $x\in E$, $r_x<r$, alors $P^{r-1}$ annule $u$, ce qui contredit la minimalité de $\pi_u$; donc il existe $x\in E$ tel que $\pi_{u,x} = P^r = \pi_u.$ Revenons au cas général, où $\pi_u = P_1^{r_1}\ldots P_r^{r}$ (décomposition en irréductibles). Par lemme des noyaux:
+$$
+E = E_1\oplus\ldots\oplus E_r,~\mathrm{avec}~E_i = \ker P_i^{r_i}(u).
+$$
+Alors le polynôme minimal de $u\big|_{E_i}$ est $P_i^{r_i}$, et par ce qui précède, $P_i^{r_i} = \pi_{i,x_i}$ où $x_i\in E_i$. Posons enfin $x=x_1+\ldots+x_r\in E.$ Comme $\pi_{u,x}|\pi_u$, montrons que $\pi_u|\pi_{u,x}$ (ils sont tout deux unitaires). On a
+$$
+0 = \pi_{u,x}(u)x = \pi_{u,x}(u)x_1+\ldots+\pi_{u,x}(u)x_r,
+$$
+donc pour tout $i$, $\pi_{u,x}(u)x_i = 0$ c’est-à-dire $P_i^{r_i}|\pi_{u,x}$, donc par irréductibilité, $\pi_u|\pi_{u,x}.$ [□]{.qed}
+
+## Démonstration du théorème
+
+**Démontrons l’existence du théorème**: via le lemme, il existe $x\in E$ tel que $\pi_{u,x} = \pi_u.$ Posons $F=\{P(u)(x),~P\in\mathbb{K}[X]\}$, sous-espace vectoriel $u$-stable de $E$ de base $(e_1,\ldots,e_{d})=(x,u(x),\ldots,u^{p-1}(x))$ où $d=\deg \pi_u$. L’idée est alors de compléter cette base en une base $(e_1,\ldots,e_n)$ de $E$ et on souhaite trouver un supplémentaire de $F$ dans $E$, $u$-stable. Soit
+$$
+\Gamma = \left\{ e_d^*\circ u^k,~k\in\mathbb{N} \right\}\subseteq E^*,~~ G = \Gamma^\circ.
+$$
+Ainsi $y\in G$ si et seulement si pour tout $k\in\mathbb{N}$, la $d$-ième coordonnée de $u^k(y)$ est nulle. Remarquons que $G$ est un sous-espace vectoriel, et qu’il est $u$-stable. Montrons que $G$ est un supplémentaire de $F$.
+
+Montrons que $F\cap G = \{0\}$. Si $y\in F\cap G$ est non-nul, on écrit $y= \lambda_1 e_1+\ldots+\lambda_d e_p$ avec $p<d$ et $\lambda_p\ne 0$. Alors la $(d-p)$-ième coordonnée de $y$ est nulle puisque $y\in G$, c’est-à-dire
+$$
+0 = e_d^*(u^{d-p}(y)) = e_d^*(\lambda_1 e_{d-p+1}+\ldots+\lambda_p e_{d}) = \lambda_p.
+$$
+C’est absurde, donc $F\cap G = \{0\}.$
+
+Montrons que $F\oplus G = E$. Pour cela on raisonne par dimension. L’application
+$$
+\left\{ \begin{array}{ccc} \mathbb{K}[u] & \to & \mathrm{Vect}(\Gamma) \\ P(u) & \mapsto & e_d^*\circ P(u) \end{array}\right.,
+$$
+est linéaire, clairement surjective, donc on en déduit que $\dim\mathrm{Vect}(\Gamma)\leq \dim\mathbb{K}[u] = d.$ Par propriété de l’orthogonal, on a
+$$
+\dim(G) = \dim(\mathrm{Vect}(\Gamma)^\circ) = n-\dim(\mathrm{Vect}(\Gamma)) \geq n-d.
+$$
+Ainsi
+$$
+\dim(F\oplus G) = \dim(F) + \dim(G) \geq d+(n-d) = n,
+$$
+soit nécessairement $F\oplus G = E.$
+
+Démontrons à présent le théorème par récurrence sur la dimension $n$ de $E$, $\mathbb{K}$-espace vectoriel de dimension quelconque. Pour $n=1$, tout endomorphisme de $E$ est une homothétie, et n’importe quelle base convient. Supposons le résultat acquis sur les entiers inférieurs à $n-1$, soit $E$ un $\mathbb{K}$-espace vectoriel de dimension $n\geq 2$, $u\in\mathcal{L}(E)$. Si $u$ est cyclique, c’est terminé, et sinon, soit $x\in E$ tel que $\pi_{u,x} = \pi_u$, et par les constructions qui précèdent, on écrit $E= F_1\oplus G$, où $F_1$ est $u$-stable, avec $u\big|_{F_1}$ cyclique, de polynôme minimal $P_1 = \pi_{u,x} = \pi_u$. De plus $G$ est $u$-stable, avec $1\leq \dim G\leq n-1$. Ainsi on peut appliquer l’utiliser de récurrence à $u\big|_G$, et il existe une décomposition de sous-espaces $u$-stable $G = F_2\oplus \ldots \oplus F_r$, tel que $u\big|_{F_k}$ est cyclique, de polynôme minimal $P_k$ avec $P_r|\ldots|P_2.$ Comme $P_2 = \pi_{u|_G}|\pi_u = P_1$, on a bien le résultat au rang $n$.
+
+**Démontrons l’unicité du théorème**: soit $G_1\oplus \ldots\oplus G_s = E$ une autre réduction de Frobenius de $u$, notons $Q_j$ le polynôme minimal de $u\big|_{G_j}$. Si $(P_1,\ldots,P_r)\neq (Q_1,\ldots,Q_s)$ soit $j$ minimal tel que $P_j\neq Q_j$, $j\leq \min(r,s)$. Cela existe car si on avait $P_j=Q_j$ pour tout $j\leq \min(r,s)$, alors comme $n=\sum_{j=1}^r \deg P_j = \sum_{j=1}^s\deg Q_j$ on aurait $r=s$, ce qui serait contradictoire. Comme $P_k|P_j$ pour tout $k\geq j$ et $P_k=\pi_{u|_{F_k}}$, on a $P_j(u)(F_k) = 0$ si $k\geq j$. Enfin, comme les $(F_k)$ sont $u$-stable, avec $E=F_1\oplus\ldots\oplus F_r$ on a
+$$
+P_j(u)(E) = P_j(u)(F_1)\oplus\ldots\oplus P_j(u)(F_{j-1}),
+$$
+et de même
+$$
+P_j(u)(E)= P_j(u)(G_1)\oplus\ldots\oplus P_j(u)(G_{j-1})\oplus\ldots\oplus P_j(u)(G_s).
+$$
+Remarquons enfin que $\dim P_j(u)(F_k) = \dim P_j(u)(G_k)$ si $k\leq j-1$. En effet, $u\big|_{F_k}$ et $u\big|_{G_k}$ s’écrivent tout deux comme matrice compagnon $C_{P_k} = C_{Q_k}$ dans des bases adaptées, donc $P_j(u\big|_{F_k})$ et $P_j(u\big|_{G_k})$ ont même rang. En prenant les dimensions, il vient donc
+$$
+\dim P_j(u)(G_k) = 0,~\forall j\leq k\leq s.
+$$
+En particulier $P_j(u\big|_{G_j}) = 0$ donc $Q_j|P_j$. Par symétrie du problème, on a de même $P_j|Q_j$, soit $Q_j = P_j$ (ils sont tout deux unitaires), ce qui est absurde par définition même de $j$. Finalement $P_j = Q_j$ pour $j\leq \min(r,s)$ et donc $r=s$ ce qui conclut l’unicité. [□]{.qed}
+
+## Remarques
+
+La réduction de Frobenius est importante d’un point de vue théorique puisqu’elle fournit les invariants totaux pour la relation de similitude pour des espaces vectoriels sur des corps quelconques, endormorphismes quelconques.
+
+Quelques applications: si $\mathbb{K}\subseteq \mathbb{L}$ est une extension de corps, deux matrices de $\mathcal{M}_n(\mathbb{K})$ sont semblables sur $\mathbb{K}$ si et seulement si elles le sont sur $\mathbb{L}$. Si $n=2$ ou 3, alors sur $\mathcal{M}_n(\mathbb{R})$, deux matrices sont semblables si et seulement si elles ont même polynôme minimal et même polynôme caractéristique. Le commutant de $u$ coïncide avec $\mathbb{K}[u]$, alors $u$ est cyclique. La réduction de Jordan se déduit de celle de Frobenius. Une matrice est toujours semblable à sa transposée.
+
+## Références
+
+- Rombaldi, *Algèbre et géométrie*, p. 698.

@@ -1,0 +1,62 @@
+# Théorème de Burnside
+
+::: {.theoreme}
+**Théorème.** *Soit $G$ un sous-groupe de $\mathrm{GL}_n(\mathbb{C})$ d’exposant fini, c’est-à-dire qu’il existe $N\in\mathbb{N}^*$ tel que pour tout $A\in G$, l’on ait $A^N = I_n.$ Alors $G$ est un groupe fini.*
+:::
+
+## Préliminaires
+
+**Lemme.** *Si $A\in\mathcal{M}_n(\mathbb{C})$ vérifie $\forall k\in\mathbb{N}^*,~\mathrm{Tr}(A^k) = 0$, alors $A$ est nilpotente.*
+
+*Preuve.* En effet, dans $\mathbb{C}$ algébriquement clos, $\chi _A$ est scindé, notons $(\lambda_0 = 0,\lambda_1,\ldots,\lambda_r)$ les valeurs propres distinctes de $A$ et $(m_0,\ldots,m_r)$ les multiplicités associées. Alors en trigonalisant sur $\mathbb{C},$ on obtient
+$$
+\forall k\in\{1,\ldots,r\},~ m_1\lambda_1^k+\ldots m_r\lambda_r^k = 0.
+$$
+Ainsi $(m_1,\ldots,m_r)$ est dans le noyau de la matrice
+$$
+\begin{bmatrix}\lambda_1 & \ldots & \ldots & \lambda_r \\ \vdots & & & \vdots \\ \vdots & & & \vdots \\ \lambda_1^r & \cdots & \cdots &\lambda_r^r\end{bmatrix},
+$$
+et par $n$-linéarité du déterminant puis par déterminant de Vandermonde, le déterminant de cette matrice vaut
+$$
+\lambda_1\ldots \lambda_r \prod_{i<j}(\lambda_j-\lambda_i) \ne 0.
+$$
+Cela est absurde si $r\geq 1$, donc $r=0$ et les valeurs propres de $A$ sont toutes nulles. En particulier $\chi _A = X^n$, et par Cayley-Hamilton, $A^n = 0$, c’est-à-dire $A$ nilpotente. La réciproque est bien sûr vraie. [□]{.qed}
+
+## Démonstration du théorème
+
+Par hypothèse, on a $A^N - I_n = 0$, donc $X^n-1$ annule tout élément de $G$, et comme il est scindé simple sur $\mathbb{C}$, tout élément de $G$ est diagonalisable. De plus, les valeurs propres de ces matrices de $G$ sont dans $\mathbb{U}_N.$
+
+Fixons $(M_1,\ldots,M_r)\in G^r$ une base vectorielle de $\mathrm{Vect}(G)$. Posons l’application
+$$
+\varphi:~\left\{\begin{array}{ccc} G & \to & \mathbb{C}^r \\ A & \mapsto & (\mathrm{Tr}(AM_1),\ldots,\mathrm{Tr}(AM_r)) \end{array} \right..
+$$
+On cherche à démontrer que $\varphi$ est injective. Si $A,B\in G$ vérifient $\varphi(A) = \varphi(B)$, posons $D = AB^{-1}\in G$. On sait que $D-I_n$ est diagonalisable par ce qui précède, et si on montre que $D-I_n$ est nilpotente en utilisant le lemme précédent, on aura $D = I_n$ et donc $A = B.$
+
+Montrons donc que $D-I_n$ est nilpotente. Pour tout $k\in\mathbb{N}$, par linéarité de la trace, on a
+$$
+\forall M\in G,~\mathrm{Tr}(AM) = \mathrm{Tr}(BM).
+$$
+En particulier, comme on a $B^{-1}D^k\in G$,
+$$
+\forall k\in\mathbb{N},~\mathrm{Tr}(D^{k+1}) = \mathrm{Tr}(AB^{-1}D^k) = \mathrm{Tr}(BB^{-1}D^k) = \mathrm{Tr}(D^k).
+$$
+Ainsi pour tout $k\in\mathbb{N}$, $\mathrm{Tr}(D^k) = \mathrm{Tr}(I_n) = n.$ Finalement, comme $D$ commute avec $I_n$, pour tout $k\in\mathbb{N}^*$, on a
+$$
+\mathrm{Tr}(D-I_n)^k = \sum_{j=0}^k\binom{k}{j}(-1)^j\mathrm{Tr}(D^j) = n(1-1)^k = 0.
+$$
+Finalement $D-I_n$ est nilpotente par le lemme précédent, ce qui conclut, et $\varphi$ est injective.
+
+Remarquons enfin que $\varphi$ est à valeurs dans l’ensemble $(\mathrm{Tr}~G)^r$. Or si $A\in G$, alors $\mathrm{Tr}(A)$ s’écrit comme somme finie d’éléments de $\mathbb{U}_N$. Ainsi $(\mathrm{Tr}~G)^r$ est finie et donc $G$ est finie. [□]{.qed}
+
+## Remarques
+
+Rappel sur l’exposant d’un groupe: c’est (sous réserve d’existence) le ppcm des ordres des éléments de ce groupe. Un groupe fini est d’exposant fini via le théorème de Lagrange. Par contre $\mathbb{F}_2[X]$ est un groupe additif infini d’exposant $2$.
+
+Pourquoi avait-on le droit de prendre $(M_1,\ldots,M_r)$ base de $\mathrm{Vect}(G)$ avec $M_i\in G$ ? On peut d’abord prendre une base $(N_i)$ de $\mathrm{Vect}(G)$, avec $N_i = \sum_{k=1}^{n_i}\lambda_{i,k}M_{i,k}\in\mathrm{Vect}(G)$, $M_{i,k}\in G$. La famille $(M_{i,k})_{i,k}$ est génératrice, on peut en extraire une base.
+
+Savoir bien sûr démontrer Vandermonde... Qué pasa pour le lemme lorsque $\mathbb{K} = \mathbb{R}$ ? Le lemme est toujours vrai (avec la même preuve). Lorsque $\mathbb{K} = \mathbb{F}_q$ ? Le lemme fonctionne plus, par exemple dans $\mathbb{F}_2$, $A = I_2$ vérifie $\mathrm{Tr}(A^k) = \mathrm{Tr}(I_2) = 2 = 0$ dans $\mathbb{F}_2$, pourtant $A=I_2$ n’est pas nilpotente.
+
+## Références
+
+- FGN, *Algèbre 2*, p. 172 et p. 117.
+- Rombaldi, *Algèbre et géométrie*, p. 145.

@@ -1,0 +1,88 @@
+# Formule de Stirling
+
+::: {.theoreme}
+**Théorème.** *On a l’équivalent lorsque $n\to+\infty$:*
+$$
+n!\sim \left(\frac{n}{e} \right)^n\sqrt{2\pi n}.
+$$
+:::
+
+## Préliminaires
+
+**Lemme.** *On a $n!\sim C \left(\frac{n}{e} \right)^n\sqrt{n}$ lorsque $n\to+\infty$ avec $C>0$.*
+
+*Preuve.* On pose
+$$
+u_n = \frac{\sqrt{n}n ^n }{n!e^n}.
+$$
+Alors
+$$
+\frac{u_{n+1}}{u_n}= e^{-1}\left(1+\frac{1}{n} \right)^{n+\tfrac{1}{2}},
+$$
+puis
+$$
+\ln u_{n+1}-\ln u_n = -1+(n+\tfrac{1}{2})\ln(1+\tfrac{1}{n}) = \mathcal{O}(\tfrac{1}{n^2}).
+$$
+On en déduit par comparaison que la série téléscopique $\sum \ln u_{n+1} -\ln u_n$ converge absolument donc converge, ainsi $(\ln u_n)$ puis $(u_n)$ converge. [□]{.qed}
+
+## Démonstration du théorème
+
+**Étape 1.** Étudions les intégrales de Wallis: soit
+$$
+W_n = \int_0^{\frac{\pi}{2}}\sin^n(t)\mathrm{d} t =\int_0^{\frac{\pi}{2}}\cos^n(t)\mathrm{d} t .
+$$
+La suite $(W_n)$ décroit strictement vers $0$, par croissance de l’intégrale, et par une application du théorème de convergence dominée (ici il suffit de majorer par 1).
+
+Trouvons la relation de récurrence fondamentale vérifiée par la suite $(W_n)_n$. Par une intégration par parties, on écrit
+$$
+W_{n+2} = \int_0^{\frac{\pi}{2}}\sin^{n+1}(t)\sin(t)\mathrm{d} t = \left[-\sin^{n+1}(t)\cos(t) \right]_{0}^{\frac{\pi}{2}}+(n+1)\int_0^{\frac{\pi}{2}}\sin^{n}(t)\cos^2(t)\mathrm{d} t,
+$$
+soit donc
+$$
+W_{n+2} = (n+1)\int_0^{\frac{\pi}{2}}\sin^n(t)(1-\sin^2(t))\mathrm{d} t,
+$$
+ce qui se réécrit
+$$
+W_{n+2} = \frac{n+1}{n+2}W_n.
+$$
+
+**Étape 2.** Trouvons un équivalent pour $W_{2k}$. La relation fondamentale permet de calculer des formules exactes pour $W_{2k}$ et $W_{2k+1}$, compte tenu de $W_0 = \frac{\pi}{2}$ et $W_1 = 1$. On a simplement besoin de la formule pour $W_{2k}$ :
+
+$$
+W_{2k} = \frac{(2k-1)(2k-3)\ldots 1}{(2k)(2k-2)\ldots 2}W_0 = \frac{(2k)!}{\left((2k)(2k-2)\ldots 2 \right)^2}\frac{\pi}{2},
+$$
+soit donc
+$$
+W_{2k} = \frac{(2k)!}{4^kk!^2}\frac{\pi}{2}\sim\frac{\pi}{C\sqrt{2k}},
+$$
+lorsque $k\to+\infty$, en utilisant le résultat du lemme.
+
+**Étape 3.** On veut un autre équivalent pour $W_{2k}$ qui ne dépend pas de $C$. Pour cela, on multiplie la relation fondamentale par $W_{n+1}$:
+$$
+(n+2)W_{n+1}W_{n+2} = (n+1)W_n W_{n+1},
+$$
+et la suite $(n+1)W_nW_{n+1} = \tfrac{\pi}{2}$ est constante. On écrit par décroissance,
+$$
+\frac{n+2}{n+1}=\frac{W_{n+2}}{W_n}\leq\frac{W_{n+1}}{W_n}\leq1
+$$
+qui montre que $W_{n+1}\sim W_n$ lorsque $n\to +\infty$, et en évaluant cela en $n=2k\to+\infty$:
+$$
+2kW_{2k}^2 \to \frac{\pi}{2},
+$$
+soit donc
+
+$$
+W_{2k}\sim\sqrt{\frac{\pi}{4k}}.
+$$
+Identifier les constantes donne finalement $\frac{\pi}{C\sqrt{2}} = \frac{\sqrt{\pi}}{2}$, c’est-à-dire $C = \sqrt{2\pi}$, ce qui conclut. [□]{.qed}
+
+## Remarques
+
+Utilité des intégrales de Wallis ? Retrouver l’intégrale de Gauss, retrouver le volume de la boule unité en dimension quelconque. Les termes paires apparaissent dans le développement en série entière de $\frac{1}{\sqrt{1-x^2}}.$
+
+Pour réellement intuiter la formule de Stirling, il faut par exemple utiliser la formule de Maclaurin (sinon ici on part un peu de la formule finale pour la montrer...).
+
+## Références
+
+- Gourdon, *Analyse*, p. 126.
+- Caldero, *Carnet de voyage en Analystan*, p. 103.

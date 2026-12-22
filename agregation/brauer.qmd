@@ -1,0 +1,72 @@
+# Théorème de Brauer
+
+::: {.theoreme}
+**Théorème.** *Soit $\mathbb{K}$ un corps quelconque. Les permutations $\sigma$ et $\gamma$ sont conjuguées dans $\mathfrak{S}_n$ si et seulement si les matrices de permutations $P_\sigma$ et $P_\gamma$ sont conjuguées dans $\mathrm{GL}_n(\mathbb{K}).$*
+:::
+
+**Rappel.** *Les matrices de permutations sont définies par $P_\sigma e_k = e_{\sigma(k)},~\forall k$ pour $(e_1,\ldots,e_n)$ base canonique de $\mathbb{K}^n$. L’application $\sigma\mapsto P_\sigma$ est un morphisme $\mathfrak{S}_n\to \mathrm{GL}_n(\mathbb{K})$.*
+
+**Lemme 1.** *Soit $S = \left(i\wedge j \right)_{1\leq i,j\leq n}$, alors $\det(S) = \varphi(1)\ldots\varphi(n)$ (déterminant de Smith).*
+
+*Preuve.* C’est assez astucieux, mais l’idée est de factoriser la matrice $S$ avec des matrices plus simples. Pour factoriser on pense à la formule $n = \sum_{d|n}\varphi(d)$, cela donne ici:
+$$
+i\wedge j = \sum_{d|i\wedge j} \varphi(d) = \sum_{d|i~\mathrm{et}~d|j}\varphi(d) = \sum_{d=1}^n\mathbf{1}_{d|i}\varphi(d)\mathbf{1}_{d|j} = \sum_{1 \leq d_1,d_2\leq n} \mathbf{1}_{d_1|i}\mathbf{1}_{d_1=d_2}\varphi(d_1)\mathbf{1}_{d_2|j}.
+$$
+En posant $D = \mathrm{diag}(\varphi(1),\ldots,\varphi(n))$ et $T = (\mathbf{1}_{i|j})_{1\leq i,j\leq n}$, cela s’écrit
+$$
+i\wedge j = \sum_{1\leq d_1,d_2\leq n} T_{i,d_1}^\top D_{d_1,d_2}T_{d_2,j},
+$$
+c’est-à-dire $S = T^\top DT$. Comme $T$ est triangulaire supérieure, avec une diagonale de 1, on a
+$$
+\det S = \det D = \varphi(1)\ldots\varphi(n).
+$$
+[□]{.qed}
+
+**Lemme 2.** *Soit $\sigma\in\mathfrak{S}_n$ et $r\in\mathbb{N}$, notons $c_l(\sigma)$ le nombre de $l$-cycles dans la décomposition en cycles à supports disjoints de $\sigma$. Alors il y a $\sum_{l=1}^n(l\wedge r)c_l(\sigma)$ cycles dans $\sigma^r$.*
+
+*Preuve.* D’abord traitons le cas particulier où $\sigma=(a_1,\ldots,a_l)$ est un $l$-cycle. Alors $\sigma^r$ est un produit de $(l\wedge r)$ cycles, tous de longueur $\frac{l}{l\wedge r}.$ En effet,
+$$
+\sigma^{rk}(a_i) = a_{i+rk} = a_i\iff l\big|rk \iff \tfrac{l}{l\wedge r}\big|k,
+$$
+donc l’orbite de $a_i$ dans $\sigma^r$ est de taille $\frac{l}{l\wedge r}$. Le support total étant de taille $l$, on a $(l\wedge r)$ orbites.
+
+On revient au cas général, si $\sigma\in\mathfrak{S}_n$ est quelconque, on écrit $\sigma = \sigma_1\ldots \sigma_k$, décomposition en cycles à support disjoints, avec $\sigma_i$ des $l_i$-cycle. On a $\sigma^r = \sigma_1^r\ldots\sigma_k^r$, puisque les supports sont disjoints. Par ce qui précède, chaque $\sigma_i^r$ fournit $(l_i\wedge r)$ orbites, orbites deux-à-deux distinctes puisque les $(\sigma_i)$ ont des supports disjoints. Cela fournit
+$$
+\sum_{i=1}^k(l_i\wedge r) = \sum_{l=1}^n(l\wedge r)c_l(\sigma)
+$$
+orbites dans $\sigma^r$. [□]{.qed}
+
+## Démonstration du théorème
+
+Si $\sigma$ et $\gamma$ sont conjuguées, $\sigma = \alpha\gamma\alpha^{-1}$, alors via le rappel,
+$$
+P_\sigma = P_\alpha P_\gamma P_\alpha^{-1},~~ P_\alpha\in\mathrm{GL}_n(\mathbb{K}),
+$$
+donc $P_\sigma$ et $P_\gamma$ sont conjuguées dans $\mathrm{GL}_n(\mathbb{K})$. Supposons maintenant $P_\sigma$ et $P_\gamma$ conjuguées. Il suffit de montrer que $c_l(\sigma)=c_l(\gamma)$ pour tout $l=1,\ldots,n$ puisque le type caractérise les classes de conjugaisons dans $\mathfrak{S}_n$. Notons
+$$
+E_\sigma = \ker (P_\sigma-\mathrm{id}).
+$$
+Par invariance de similitude, on a $\dim E_\sigma = \dim E_\gamma$. Voyons ce que représente $\dim E_\sigma$:
+$$
+x\in E_\sigma \iff P_\sigma x = x \iff \forall r,~ P_{\sigma^r} x = x \iff \forall i~,\forall r,~ x_i= x_{\sigma^r(i)},
+$$
+
+c’est-à-dire $x_i = x_j$ pour tout $i,j$ dans une même orbite de $\sigma$. Ainsi $\dim E_\sigma$ est le nombre d’orbites de $\sigma$. Cela ne forme pas assez d’information, mais remarquons que si $r\in\mathbb{N}$, alors $P_{\sigma^r}$ et $P_{\gamma^r}$ sont semblables, et donc par ce qui précède, $\dim{E_{\sigma^r}}=\dim{E_{\gamma^r}}$, c’est-à-dire autant d’orbites dans $\sigma^r$ que dans $\gamma^r$ pour tout $r=1,\ldots,n$. Par le second lemme, cela fournit
+$$
+\sum_{l=1}^n (l\wedge r)\left[c_l(\sigma)-c_l(\gamma) \right] = 0,~~ \forall r=1,\ldots,n.
+$$
+C’est un système linéaire à résoudre, à coefficients dans $\mathbb{R}$. Via le premier lemme, on sait que le déterminant de la matrice associée au système linéaire est non-nul, et donc
+$$
+c_l(\sigma) = c_l(\gamma),~~\forall l=1,\ldots n.
+$$
+Finalement $\sigma$ et $\gamma$ sont bien conjuguées dans $\mathfrak{S}_n.$ [□]{.qed}
+
+## Remarques
+
+Savoir démontrer que les classes de conjugaisons de $\mathfrak{S}_n$ sont entièrement déterminées par le type. Ce théorème montre qu’elles sont exactement transportées sur $\mathrm{GL}_n(\mathbb{K})$.
+
+Pour vraiment le caler dans la leçon 142 faut bien avancer les lemmes (potentiellement avec une partie sur le pgcd/ppcm dans l’étude des groupes: ordre de deux éléments, ordre d’une permutation vaut le ppcm des longueurs des cycles, exposant d’un groupe...). Dans les autres leçons on peut juste parachuter le premier lemme. Ce développement se remet dans beaucoup d’autres thèmes: déterminant, dénombrement, similitude, groupe linéaire, groupe symétrique... Je le conseille vraiment.
+
+## Références
+
+- Je n’ai pas de référence pour ce développement.

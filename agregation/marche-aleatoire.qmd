@@ -1,0 +1,77 @@
+# Marche aléatoire simple sur $\mathbb{Z}^d$
+
+::: {.theoreme}
+**Théorème.** *Soit $S_n = X_1+\ldots+X_n\in\mathbb{Z}^d$ où les $(X_k)$ sont indépendantes et de même loi, donnée par $\mathbb{P}[X_k=e_i]=\mathbb{P}[X_k=-e_i] = \frac{1}{2d}$ où $(e_i)$ est la base canonique de $\mathbb{R}^d.$ La chaîne de Markov $(S_n)$ est récurrente si et seulement si $d=1,2.$*
+:::
+
+## Démonstration
+
+**Étape 1.** Trouvons un lien entre probabilité de retour et fonctions caractéristiques. Calculons d’abord les fonctions caractéristiques de $X$ et $S_n$, pour $t\in\mathbb{R}^d$:
+$$
+\phi_X(t) = \mathbb{E}\left[e^{itX} \right] = \sum_{k=1}^d\frac{1}{2d}\left[e^{ite_k}+e^{-ite_k} \right] = d^{-1}\sum_{k=1}^d \cos(t_k).
+$$
+En utilisant le fait que les $(X_i)$ sont indépendantes et de même loi, cela donne
+$$
+\phi_{S_n}(t) = \phi_X(t)^n.
+$$
+L’idée est ensuite d’intégrer cette fonction caractéristique. Utilisons l’interversion d’une somme finie et d’une intégrale:
+$$
+\int_{[-\pi,\pi]^d}\phi_X(t)^n\mathrm{d} t = \mathbb{E}\left[\int_{[-\pi,\pi]^d} e^{itS_n}\mathrm{d} t \right] = \mathbb{E}\left[\prod_{k=1}^d \int_{-\pi}^\pi e^{it_kS_{n,k}}\mathrm{d} t_k \right],
+$$
+soit, comme $\int_{-\pi}^\pi e^{it\alpha}\mathrm{d} t = 2\pi\mathbf{1}_{\alpha=0}$:
+$$
+\int_{[-\pi,\pi]^d}\phi_X(t)^n\mathrm{d} t = (2\pi)^d\mathbb{E}\left[\mathbf{1}_{S_n = 0_d} \right] = (2\pi)^d\mathbb{P}\left[S_n = 0_d \right].
+$$
+
+**Étape 2.** Remarquons que l’on a $\mathbb{P}\left[S_{2n+1} = 0_d \right] = 0$ puisqu’il faut un nombre pair de pas pour revenir. Ensuite, comme tout est positif, on peut intervertir par Fubini:
+
+$$
+\sum_{n=0}^\infty\mathbb{P}\left[S_{2n} = 0_d \right] = (2\pi)^{-d}\int_{[-\pi,\pi]^d}\sum_{n=0}^\infty\left(\phi_X(t)^2 \right)^n\mathrm{d} t = (2\pi) ^{-d}\int_{[-\pi,\pi]^d}\frac{\mathrm{d} t }{1-\phi_X(t)^2}.
+$$
+Cela est justifié car $\left|\phi_X(t)\right|^2\leq 1$, et $<1$ sauf en $t=(0,\ldots,0),~(\pm\pi,\ldots,\pm\pi).$ On sait donc que la sommabilité de la série de gauche équivaut à l’intégrabilité du terme de droite. Comme $\phi_X(t-(\pm\pi,\ldots,\pm\pi)) = -\phi_X(t)$, il suffit d’étudier le problème en $t = (0,\ldots,0).$ Enfin
+$$
+\phi_X(t)^2 =1 -\tfrac{1}{d}\left\lVert t\right\rVert ^2+\mathcal{o}(\left\lVert t\right\rVert ^2),
+$$
+et
+$$
+\frac{1}{1-\phi_X(t)^2}\sim\frac{d}{\left\lVert t\right\rVert ^2}.
+$$
+Cela est intégrable si et seulement si $d\geq3.$
+
+**Étape 3.** On peut maintenant conclure via le critère de Riemann en dimension $d$. On a
+$$
+\mathbb{E}\left[N_0 \right] = \mathbb{E}\left[\sum_{n=0}\mathbf{1}\left(S_{2n}=0_d \right) \right] = +\infty \iff d\geq 3.
+$$
+Cela implique que $0$ est un état transient si et seulement si $d\geq 3$. En effet, rappelons la disjonction de cas classique pour les états transients/récurrents. Un état $x$ est dit récurrent si $\mathbb{P}_x[T^1_x<+\infty] = 1$, et transient sinon. On vérifie que le nombre de passage en $x$ noté $N_x$ suit une loi géométrique de paramètre $\mathbb{P}_x[T_x^1<+\infty]$. En effet on montre par récurrence sur $k$ que
+$$
+\mathbb{P}_x[N_x \geq k] = \mathbb{P}_x[T_x^1<+\infty]^{k-1}.
+$$
+C’est clair pour $k=1$, et pour l’hérédité on utilise la propriété de Markov forte. On remarque que $N_x\geq k$ si et seulement si $T_x^{k-1}<+\infty$, donc cet événement est bien $\mathcal{F}_{T_x^{k-1}}$-mesurable, ainsi
+
+$$
+\begin{array}{ccl} \mathbb{P}_x[N_x\geq k+1] & = & \mathbb{E}_x\left[\mathbf{1}(T_x^{k-1}<+\infty)\mathbf{1}(T_x^k<+\infty) \right]\\& = & \mathbb{E}_x\left[\mathbf{1}(T_x^{k-1}<+\infty)\mathbb{P}_x[T_x^1<+\infty] \right] \\ & = & \mathbb{P}_x[T_x^1<+\infty]^k. \end{array}
+$$
+
+En particulier, soit $x$ est récurrent auquel cas $\mathbb{P}_x[N_x=+\infty] = 1$ et donc $\mathbb{E}_x[N_x] = +\infty$, soit $x$ est transient auquel cas $\mathbb{E}_x[N_x] = \frac{1}{\mathbb{P}_x[T_x^1=+\infty]}<+\infty.$ Enfin, la transience/récurrence est une propriété de classe. En effet, par ce qui précède, $x$ est récurrent si et seulement si $\sum_n P^n(x,x) = +\infty.$ Si $x$ est récurrent et $y$ est lié à $x$, on a $P^a(x,y)>0$ et $P^b(y,x)>0$ pour $a,b$ entiers, de sorte que
+$$
+\sum_n P^{n+a+b}(y,y)\geq \sum_n P^b(y,x)P^n(x,x)P^a(x,y)=+\infty.
+$$
+[□]{.qed}
+
+## Remarques
+
+Bien sûr l’étape 3 est détaillée pour le lecteur mais selon le temps qu’il lui reste il peut simplement expliquer la disjonction de cas sans la prouver. Du genre: on sait que que la finitude de $\mathbb{E}_x[N_x]$ caractérise la transience, donc $0$ est transient si et seulement si $d\geq 3$, or cette chaîne est irréductible, donc la chaîne est récurrente si et seulement si $d\geq 3$.
+
+Faut savoir démontrer le critère de Riemann en dimension $d$. Pour cela, on peut utiliser la formule
+$$
+\int_{\mathbb{R}^d} f(\left\lVert x\right\rVert )\mathrm{d} x= \int_0^\infty f(t)d\mathcal{V}_dt^{d-1}\mathrm{d} t,
+$$
+où $\mathcal{V}_d$ est le volume de la boule unité euclidienne de $\mathbb{R}^d$. Ce résultat est le fruit d’un théorème de transfert en regardant la mesure image de la mesure de Lebesgue sur $\mathbb{R}^d$ par la norme euclidienne. On vérifie que cette mesure image admet une densité par rapport à la mesure de Lebesgue (sur $\mathbb{R}_+$) en la caractérisant sur un $\pi$-système générateur, par exemple les $[0,a].$ Une fois qu’on a ce résultat alors
+$$
+\int_{\left\lVert x\right\rVert \leq 1}\frac{\mathrm{d} x}{\left\lVert x\right\rVert ^\alpha} = \int_0^1\frac{d\mathcal{V}_d\mathrm{d} t}{t^{\alpha-d+1}}.
+$$
+Par critère de Riemann en $0$ sur $\mathbb{R}$, on sait que cette quantité est finie si et seulement si $\alpha-d+1<1$, c’est-à-dire si et seulement si $\alpha<d$.
+
+## Références
+
+- Pardoux, *Processus de Markov et applications*, p. 51 et p. 293.

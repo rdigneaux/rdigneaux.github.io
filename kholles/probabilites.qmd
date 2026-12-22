@@ -1,0 +1,177 @@
+# Probabilités discrètes
+
+## Événements et indépendance
+
+### 1. Probabilité sur les entiers et suites décroissantes
+
+On considère l’espace probabilisable $\left(\mathbb{N},\mathcal{P}(\mathbb{N})\right)$.
+
+1. Soit $\mathbb{P}$ une probabilité sur $\left(\mathbb{N},\mathcal{P}(\mathbb{N})\right)$. Démontrer que
+   $$
+   \lim_{n \to +\infty}\mathbb{P}\left[\left\{n,n+1,\ldots\right\} \right]=0.
+   $$
+
+2. Soit $\left(a_n\right)_{n \in \mathbb{N}}$ une suite strictement décroissante de réels positifs, de limite nulle. Déterminer $\lambda$ telle qu’il existe une probabilité $\mathbb{P}$ vérifiant
+   $$
+   \forall n \in \mathbb{N},\quad \mathbb{P}\left[\left\{n,n+1,\ldots\right\} \right]=\lambda a_n.
+   $$
+
+### 2. Loi de Zipf et produit d’Euler
+
+On considère l’espace probabilisable $\left(\mathbb{N}^*,\mathcal{P}(\mathbb{N}^*)\right)$. Fixons $s > 1$.
+
+1. Trouver $\lambda$ tel que l’on puisse munir cet espace d’une probabilité $\mathbb{P}$ vérifiant
+   $$
+   \forall n \in \mathbb{N}^*,\quad \mathbb{P}\left[\left\{n\right\} \right]=\frac{\lambda}{n^s}.
+   $$
+
+2. Soit $A_m$ l’événement $\left\{n \in \mathbb{N}^*,\quad m\mid n\right\}$. Calculer $\mathbb{P}\left[A_m \right]$.
+
+3. Montrer que les événements $A_p$ où $p$ parcourt l’ensemble $\mathcal{P}$ des nombres premiers, sont indépendants.
+
+4. En déduire que
+   $$
+   \sum_{n=1}^{+ \infty}\frac{1}{n^s}=\prod_{p \in \mathcal{P}}\frac{1}{1-\frac{1}{p^s}}.
+   $$
+
+### 3. Crible de Poincaré
+
+Soient $(\Omega,\mathcal F,\mathbb P)$ un espace probabilisé et $A_1,\ldots,A_n$ des événements.
+
+1. Rappeler la formule donnant $\mathbb P(A_1\cup A_2)$.
+2. Démontrer la formule du crible de Poincaré
+   $$
+   \mathbb P\left(\bigcup_{i=1}^n A_i\right)=
+   \sum_{k=1}^n(-1)^{k+1}
+   \sum_{1\le i_1<\cdots<i_k\le n}
+   \mathbb P\left(\bigcap_{j=1}^k A_{i_j}\right).
+   $$
+3. On choisit une permutation uniformément dans $\mathfrak S_n$. Soit $B_n$ l’événement « la permutation n’a pas de point fixe ». Utiliser la formule précédente pour déterminer $\lim_{n\to+\infty}\mathbb P(B_n)$.
+
+### 4. Lemmes de Borel-Cantelli
+
+Soit $(A_n)_{n\geq 1}$ une suite d’événements d’un espace probabilisé $(\Omega,\mathcal F,\mathbb P)$. Notons
+$$
+A^*=\bigcap_{p\geq 1}\bigcup_{n\geq p}A_n.
+$$
+
+1. Interpréter l’événement $A^*$, d’abord avec des quantificateurs.
+2. Si $\sum_n\mathbb P(A_n)<+\infty$, démontrer que $\mathbb P(A^*)=0$.
+3. Si $\sum_n\mathbb P(A_n)=+\infty$ et que les événements sont indépendants, démontrer que $\mathbb P(A^*)=1$.
+4. Chaque jour $n\geq 1$, une personne immortelle gagne au loto avec probabilité $1/n$, indépendamment des autres jours. Montrer qu’elle gagne une infinité de fois presque sûrement. Et si la probabilité est $1/n^2$ ? Et pour $1/n^{1{,}0001}$ ?
+
+### 5. Transmission d’une information
+
+On fixe $p\in ]0,1[$. Une information est transmise à l’intérieur d’une population. Avec une probabilité $p$, l’information reçue d’une personne est transmise telle quelle à la personne suivante. Avec une probabilité $1-p$, l’information reçue d’une personne est transmise de façon contraire à la personne suivante. On note $p_n$ la probabilité que l’information après $n$ transmissions soit correcte.
+
+1. Trouver une relation de récurrence sur la suite $\left(p_n\right)$.
+
+2. En déduire une formule explicite pour $p_n$ en fonction de $p$ et $n$.
+
+3. Trouver $\lim_{n \to +\infty}p_n$. Interpréter ce résultat.
+
+## Lois discrètes et conditionnement
+
+### 6. Minimum de variables géométriques
+
+Soient $X_1,\ldots,X_n$ des variables aléatoires indépendantes, géométriques, de paramètres respectifs $p_1,\ldots,p_n > 0$. Trouver la loi de $Y=\min(X_1,\ldots,X_n)$.
+
+### 7. Loi de Pascal
+
+On dit qu’une variable $X$ suit une loi de Pascal de paramètres $(n,p) \in \mathbb{N}^* \times ]0,1[$ si $X(\Omega)=\left\{k \in \mathbb{N},k \geq n\right\}$ et pour $k \geq n$, on a
+$$
+\mathbb{P}[X=k]=\binom{k-1}{n-1}p^n(1-p)^{k-n}.
+$$
+
+1. Vérifier que cela définit bien une loi de probabilité.
+
+2. Démontrer que si $X_1,\ldots,X_n$ sont i.i.d. de loi géométrique de paramètre $p$, alors $X_1+\ldots+X_n$ suit une loi de Pascal de paramètres $(n,p)$.
+
+3. En déduire l’espérance et la variance d’une loi de Pascal.
+
+### 8. Somme et conditionnement de variables de Poisson
+
+Soient $X,Y$ deux variables indépendantes suivant des lois de Poisson de paramètres respectifs $\mu,\lambda > 0$.
+
+1. Déterminer la loi de $S=X+Y$.
+
+2. Soit $n \in \mathbb{N}$. Déterminer la loi de $X$ sachant $\left\{S=n\right\}$.
+
+## Espérance, covariance et inégalités
+
+### 9. Espérance et probabilités de queue
+
+Soit $X$ une variable aléatoire à valeurs dans $\mathbb{N}$. Démontrer que $X$ admet une espérance si et seulement si la famille $\left(\mathbb{P}[X > n]\right)_{n \in \mathbb{N}^*}$ est sommable, et que dans ce cas :
+$$
+\mathbb{E}[X]=\sum_{n=0}^{+ \infty}\mathbb{P}[X > n].
+$$
+Vérifier cette formule sur une loi géométrique.
+
+### 10. Déterminant d’une matrice aléatoire
+
+Soient $\left(X_{i,j},1 \leq i,j \leq n\right)$ des variables i.i.d. de moyenne $\mu$ et variance $\sigma^2 > 0$. Soit $M_n=\left(X_{i,j}\right)_{1 \leq i,j \leq n} \in \mathfrak{M}_n(\mathbb{R})$ une matrice aléatoire. Calculer l’espérance et la variance de $\operatorname{tr}(M_n)$, puis l’espérance de $\det(M_n)$. En supposant que $\mu=0$, déterminer la variance de $\det(M_n)$.
+
+### 11. Inégalité de Paley-Zygmund
+
+Soit $X$ une variable aléatoire discrète positive, non constante, admettant un moment d’ordre deux. Démontrer que, pour tout $\lambda\in[0,1]$,
+$$
+\mathbb P(X\geq\lambda\mathbb E[X])\geq
+(1-\lambda)^2\frac{\mathbb E[X]^2}{\mathbb E[X^2]}.
+$$
+
+### 12. Espérance d’un quotient de variables indépendantes
+
+Soient $X,Y$ deux variables aléatoires discrètes, indépendantes, de même loi et strictement positives. Démontrer que $\mathbb E[X/Y]\geq 1$, l’espérance pouvant être infinie. La conclusion subsiste-t-elle sans l’hypothèse de discrétion ?
+
+### 13. Décroissance des probabilités de queue
+
+Soit $X$ une variable aléatoire à valeurs dans $\mathbb N$ admettant une espérance finie. Démontrer que $\mathbb P(X\geq n)=o(1/n)$ lorsque $n\to+\infty$.
+
+### 14. Covariance nulle sans indépendance
+
+Donner un exemple de deux variables discrètes non indépendantes dont la covariance est nulle.
+
+### 15. Régression linéaire
+
+Soient $X,Y$ deux variables admettant des moments d’ordre 2. Trouver $a,b \in \mathbb{R}$ minimisant la quantité
+$$
+\mathbb{E}\left[\left(Y-(aX+b)\right)^2 \right].
+$$
+
+### 16. Produits de variables de Bernoulli consécutives
+
+Soient $(X_k)_{k\geq1}$ des variables i.i.d. de loi de Bernoulli de paramètre $p \in ]0,1[$. Notons $Y_n=X_nX_{n+1}$ et $S_n=Y_1+\ldots+Y_n$ pour $n \in \mathbb{N}^*$.
+
+1. Identifier la loi de $Y_n$.
+
+2. En déduire l’espérance et la variance de $S_n$.
+
+### 17. Points fixes d’une permutation uniforme
+
+Soit $\left(\Omega,\mathcal{F},\mathbb{P}\right)$ l’ensemble des permutations $\mathfrak{S}_n$ muni d’une probabilité uniforme. On définit pour tout $1 \leq k \leq n$, une variable $X_k$ via
+$$
+\forall\sigma \in \Omega,\quad X_k(\sigma)=\mathbf{1}_{\left\{\sigma(k)=k\right\}}.
+$$
+En d’autres termes $X_k$ indique si $k$ est un point fixe de la permutation aléatoire. On définit $N$ la variable aléatoire donnant le nombre de points fixes.
+
+1. Identifier la loi de $X_k$ pour tout $1 \leq k \leq n$.
+
+2. Si $k \neq j$, calculer la covariance de $X_k$ et $X_j$.
+
+3. Déterminer l’espérance et la variance de $N$.
+
+### 18. Concentration de la marche aléatoire simple
+
+Soit $\left(X_k\right)_{k \in \mathbb{N}^*}$ i.i.d. de loi uniforme sur $\left\{-1,+1\right\}$. Soit $S_0=0$ et pour $n \in \mathbb{N}^*$, $S_n=X_1+\ldots+X_n$ (la marche aléatoire simple sur $\mathbb{Z}$).
+
+1. Démontrer que pour tout $\lambda,L > 0$ et $n \in \mathbb{N}^*$, on a
+   $$
+   \mathbb{P}\left[\frac{S_n}{n} \geq L \right]=\mathbb{P}\left[e^{\lambda S_n} \geq e^{n\lambda L} \right].
+   $$
+
+2. Admettons le fait $\mathrm{ch}(\lambda) \leq e^{\frac{\lambda^2}{2}}$ pour $\lambda \in \mathbb{R}$. Démontrer, avec un choix judicieux du paramètre $\lambda$, l’inégalité :
+   $$
+   \mathbb{P}\left[\frac{\left| S_n \right|}{n} \geq L \right] \leq 2e^{- nL^2/2}.
+   $$
+
+3. Appliquer l’inégalité de Tchebychev à $\frac{S_n}{n}$ et comparer à ce qui précède.

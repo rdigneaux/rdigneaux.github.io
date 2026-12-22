@@ -1,0 +1,16 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,geometry,xcolor,hyperref}
+\geometry{hmargin=20mm,vmargin=18mm}
+\definecolor{rust}{HTML}{AE421D}
+\definecolor{ink}{HTML}{1C2B3C}
+\hypersetup{colorlinks,urlcolor=rust,pdfauthor={Rafaël Digneaux},pdftitle={Rafaël Digneaux — Curriculum vitae}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\entete}[1]{\par{\LARGE\scshape Rafaël Digneaux}\hfill {\color{rust}\scshape Curriculum vitae\quad #1}\par\vspace{6pt}\hrule\vspace{6pt}}
+\newcommand{\rubrique}[1]{\par\addvspace{12pt}{\color{rust}\large\scshape #1}\par\nobreak\vspace{4pt}}
+\newcommand{\ligneCV}[2]{\par\addvspace{4pt}\noindent\begin{minipage}[t]{26mm}\textcolor{rust}{#1}\end{minipage}\begin{minipage}[t]{\dimexpr\linewidth-26mm}\raggedright #2\end{minipage}\par}
+\begin{document}
+\color{ink}\raggedright
+@@BODY@@
+\end{document}

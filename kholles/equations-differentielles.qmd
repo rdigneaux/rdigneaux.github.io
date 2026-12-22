@@ -1,0 +1,108 @@
+# Équations différentielles
+
+## Premier ordre et estimations
+
+### 1. Équation du premier ordre sur un intervalle non borné
+
+Résoudre sur $]1,+\infty[$ l’équation $y'+\frac{x}{1-x^2}y=2x$.
+
+### 2. Coefficients intégrables et solutions bornées
+
+Soient $a,b:[0,+\infty[\to \mathbb{C}$ des fonctions continues et intégrables. Montrer que les solutions de l’équation différentielle suivante sont bornées : $y'=ay+b$.
+
+### 3. Comportement asymptotique de f + f′
+
+Soit $f \in \mathcal{C}^1(\mathbb{R})$ vérifiant
+$$
+\lim_{x \to +\infty}(f(x)+f'(x))=0.
+$$
+Montrer que $\lim_{x \to +\infty}f(x)=0$.
+
+### 4. Inégalité de Gronwall et oscillateur
+
+1. Soient $y:\mathbb{R}_+ \to \mathbb{R}$ de classe $\mathcal{C}^1$, $\varphi:\mathbb{R}_+ \to \mathbb{R}_+$ continue, et $c \in \mathbb{R}$ tels que
+   $$
+   y(x) \leq c+\int_0^x\varphi(t)y(t)dt,\quad \forall x \in \mathbb{R}_+.
+   $$
+   Vérifier que pour tout $x \in \mathbb{R}_+$,
+   $$
+   y(x) \leq c\exp(\int_0^x\varphi(t)dt).
+   $$
+
+2. Soit $q:\mathbb{R}_+ \to \mathbb{R}_+^*$ de classe $\mathcal{C}^1$ et croissante. Montrer que les solutions de $y''+qy=0$ sont bornées. On pourra appliquer ce qui précède à $q(x){y(x)}^2$.
+
+## Second ordre et applications
+
+### 5. Oscillateur forcé par une cotangente
+
+Résoudre sur $]0,\pi[$ l’équation $y''+y=\cot(x)$.
+
+### 6. Second membre périodique et résonance
+
+Soit $f:\mathbb{R} \to \mathbb{R}$ continue et $2\pi$-périodique. Déterminer une condition nécessaire et suffisante sur $f$ pour que les solutions de l’équation $y''+y=f$ soient toutes $2\pi$-périodiques.
+
+### 7. Second membre donné par une série de cosinus
+
+Si $n \geq 0$ est entier, résoudre $y''+y=\cos(nt)$. Si $\sum a_n$ est une série absolument convergente, en déduire les solutions de
+$$
+y''+y=\sum_{n=0}^{+ \infty}a_n\cos(nt).
+$$
+
+### 8. Oscillateur et intégrale de Dirichlet
+
+1. Résoudre sur $]0,\infty[$ l’équation $y''+y=1/x$.
+
+2. Trouver ainsi une formule explicite de
+   $$
+   f(x)=\int_0^{+ \infty}e^{- tx}\frac{dt}{1+t^2}.
+   $$
+
+3. En déduire la valeur de l’intégrale de Dirichlet.
+
+### 9. Calcul d’une intégrale complexe par une équation
+
+En formant une équation différentielle vérifiée par $f$, calculer
+$$
+f(x)=\int_0^{+ \infty}\frac{e^{- t}}{\sqrt{t}}\quad e^{itx}dt.
+$$
+
+### 10. Oscillateur forcé par une tangente
+
+Résoudre sur $]-\frac{\pi}{2},\frac{\pi}{2}[$ l’équation $y''+y=\tan(x)$.
+
+## Exponentielle matricielle
+
+### 11. Séries géométriques matricielles
+
+Considérons $\mathcal{M}_n(\mathbb{R})$ muni d’une norme $\left\| \cdot \right\|$ sous-multiplicative. Soit $A \in \mathcal{M}_n(\mathbb{R})$ telle que $\left\| A \right\| < 1$. Justifier l’existence et calculer
+$$
+\sum_{k=0}^{+ \infty}A^k\quad \text{ et }\quad \sum_{k=1}^{\infty}kA^{k-1}.
+$$
+
+### 12. Convergence de l’exponentielle matricielle
+
+Considérons $\mathcal{M}_n(\mathbb{R})$ muni d’une norme $\left\| \cdot \right\|$ quelconque. Si $A \in \mathcal{M}_n(\mathbb{R})$, justifier l’existence de la série
+$$
+\sum_{k=0}^{+ \infty}\frac{A^k}{k!}.
+$$
+
+### 13. Groupes à un paramètre
+
+Supposons que $\varphi:\mathbb{R} \to \mathrm{GL}_n(\mathbb{R})$ vérifie
+$$
+\varphi(s+t)=\varphi(s)\varphi(t),\quad \forall s,t \in \mathbb{R}.
+$$
+
+1. Si $\varphi$ est de classe $\mathcal{C}^1$, vérifier que
+   $$
+   \varphi'(t)=\varphi'(0)\varphi(t),\forall t \in \mathbb{R}.
+   $$
+   En déduire une formule explicite de $\varphi(t)$.
+
+2. Peut-on généraliser à $\varphi$ simplement dérivable en $0$ ? $\varphi$ continue ?
+
+3. Que peut-on dire sans aucune hypothèse de régularité ?
+
+### 14. Exponentielle et commutation
+
+Soient $A,B \in \mathfrak{M}_n(\mathbb{R})$. Démontrer que $A$ et $B$ commutent si et seulement si pour tout réel $t$, on a $e^{t(A+B)}=e^{tA}e^{tB}$ (pour le sens réciproque, on dérivera).

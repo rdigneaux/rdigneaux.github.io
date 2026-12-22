@@ -1,0 +1,172 @@
+# Séries entières
+
+## Rayon et cercle de convergence
+
+### 1. Exposants pairs et coefficients en puissances de π
+
+Déterminer le rayon de convergence de
+$$
+z \mapsto \sum_n\pi^{\sqrt{n(n+1)}}z^{2n}.
+$$
+
+### 2. Coefficients divisés par une factorielle
+
+Soit $\sum_na_nz^n$ une série entière de rayon de convergence $R > 0$. Déterminer le rayon de convergence de
+$$
+z \mapsto \sum_n\frac{a_n}{n!}z^n.
+$$
+
+### 3. Normalisation des coefficients
+
+Soit $\sum_na_nz^n$ une série entière de rayon de convergence $R > 0$. Déterminer le rayon de convergence de
+$$
+z \mapsto \sum_nb_nz^n,\text{ où }b_n=\frac{a_n}{1+|a_n|}.
+$$
+
+### 4. Critère du quotient à pas fixé
+
+Soient $\left(a_n\right)$ des nombres complexes non nuls, $k \in \mathbb{N}^*$, et $L \in \mathbb{R}_+ \cup \left\{+\infty\right\}$ tels que
+$$
+\left| \frac{a_{n+k}}{a_n} \right|\underset{n \to +\infty}{\longrightarrow}L.
+$$
+Déterminer le rayon de convergence de $\sum_na_nz^n$.
+
+### 5. Coefficients définis par intégration
+
+Pour tout $n \in \mathbb{N}^*$, soit
+$$
+I_n=\int_1^{+ \infty}e^{- t^n}dt.
+$$
+Déterminer la limite et un équivalent de $\left(I_n\right)$. En déduire le rayon de convergence et l’intervalle réel de définition de $\sum_nI_nz^n$.
+
+### 6. Convergence sur le cercle
+
+Trouver des exemples de séries entières $f$ avec des rayons de convergence non nuls et finis telles que, respectivement :
+
+1. $f$ est définie sur tout le cercle de convergence.
+
+2. $f$ n’est définie en aucun point du cercle de convergence.
+
+3. Il y a convergence normale sur le disque de convergence fermé.
+
+4. $f$ est définie sur le cercle de convergence excepté un point (quelconque).
+
+5. $f$ est définie sur le cercle de convergence excepté un nombre fini de points fixés à l’avance.
+
+## Calcul de sommes et dénombrement
+
+### 7. Nombres de Bell
+
+Soit $\left(b_n\right)$ la suite réelle définie par
+$$
+b_0=1\text{ et }b_{n+1}=\sum_{k=0}^n\binom{n}{k}b_k,\quad \forall n \in \mathbb{N}.
+$$
+
+1. Démontrer que le rayon de convergence de $\sum\frac{b_n}{n!}x^n$ est non nul.
+
+2. Calculer ensuite la série entière et en déduire une formule explicite de $\left(b_n\right)$.
+
+3. Si on définit $b_n$ comme le nombre de partitions d’un ensemble à $n$ éléments, vérifier que $\left(b_n\right)$ satisfait la relation de récurrence.
+
+*Indication pour la deuxième question.* Dériver la série entière.
+
+### 8. Permutations à nombre donné de points fixes
+
+Soit $N_{n,p}$ le nombre de permutations de $\mathfrak{S}_n$ à $p$ points fixes et $D_n=N_{n,0}$ pour tout $n \in \mathbb{N}$ et $p \in \mathbb{N}$, $p \leq n$.
+
+1. Relier $N_{n,p}$ et $D_{n-p}$.
+
+2. Vérifier que le rayon de convergence de $f(x)=\sum_{n=0}^{+ \infty}\frac{D_n}{n!}x^n$ est non nul.
+
+3. Calculer ensuite $N_{n,p}$.
+
+4. Trouver la limite de $\frac{1}{n!}N_{n,p}$ pour $n \to +\infty$, à $p$ fixé.
+
+### 9. Extraction des indices multiples de deux ou trois
+
+Soit $f(z)=\sum_na_nz^n$ une série entière de rayon de convergence non nul. Exprimer $\sum_na_{2n}z^{2n}$ en fonction de $f$. Généraliser cette idée pour calculer $\sum_na_{3n}z^{3n}$ en fonction de $f$. En déduire la valeur de $\sum_{n=0}^{+ \infty}\frac{1}{(3n)!}z^{3n}$.
+
+### 10. Série de coefficients binomiaux
+
+Soit $p \in \mathbb{N}$ et
+$$
+f(z)=\sum_{n \in \mathbb{N}}\binom{n+p}{p}z^n.
+$$
+Déterminer le rayon de convergence de $f$ et calculer $f$ en étudiant la quantité $(1-x)f'(x)$.
+
+## Développements et équations différentielles
+
+### 11. Primitive d’une fraction rationnelle
+
+Trouver le développement en série entière en $0$ de
+$$
+f(x)=\int_{- \infty}^x\frac{dt}{1+t+t^2}.
+$$
+
+### 12. Intégrale elliptique et intégrales de Wallis
+
+Soit
+$$
+f(x)=\int_0^{\pi}\frac{dt}{\sqrt{1-x^2\sin^2(t)}},\quad \forall x \in ]0,1[.
+$$
+
+1. Calculer $W_{2n}=\int_0^{\pi}\sin^{2n}(t)dt$ en exploitant $2i\sin(x)=e^{ix}-e^{- ix}$.
+
+2. Vérifier que
+   $$
+   \frac{1}{\sqrt{1-u}}=\sum_{n=0}^{+ \infty}\binom{2n}{n}\left(\frac{u}{4}\right)^n,\quad \forall u \in ]-1,1[.
+   $$
+
+3. En déduire le développement en série entière de $f$.
+
+### 13. Produit des cosinus hyperbolique et circulaire
+
+Soit $f(x)=\cosh(x)\cos(x)$.
+
+1. Développer $f$ en série entière en exprimant $f$ avec des exponentielles.
+
+2. Retrouver un développement en utilisant l’équation différentielle $y^{(4)}+4y=0$.
+
+### 14. Équation singulière et solution développable
+
+On considère, pour $t\geq 0$, l’équation différentielle $(E)$ donnée par
+$$
+ty'+y=3t^2\cos(t^{3/2}).
+$$
+
+1. Démontrer que $(E)$ admet une unique solution développable en série entière au voisinage de $0$ et que la série obtenue converge sur $\mathbb R$.
+2. Résoudre $(E)$ sur $]0,+\infty[$ et en déduire une formule explicite de cette solution.
+
+### 15. Intégrale de sinus avec un poids puissance
+
+Soit $\alpha > 1$ et $f:\mathbb{R} \to \mathbb{R}$ définie par
+$$
+f(x)=\int_0^1t^{\alpha-1}\sin(xt)dt.
+$$
+
+1. Démontrer que $f$ est continue et même dérivable sur $\mathbb{R}$, et vérifie $xy'+\alpha y=\sin(x)$.
+
+2. Déterminer toutes les fonctions développables en série entière en $0$ vérifiant cette équation différentielle.
+
+### 16. Transformée en sinus d’une gaussienne
+
+Développer en série entière, via une équation différentielle, la fonction
+$$
+f(x)=\int_0^{+ \infty}e^{- t^2}\sin(xt)dt.
+$$
+
+### 17. Deux développements et identité binomiale
+
+Soit
+$$
+f(x)=e^{x^2/2}\int_0^xe^{- t^2/2}dt.
+$$
+
+1. Développer $f$ en série entière, par produit.
+
+2. Retrouver un développement en utilisant une équation différentielle.
+
+3. En déduire
+   $$
+   \sum_{k=0}^n\frac{(-1)^k}{2k+1}\binom{n}{k}=\frac{4^n}{(2n+1)\binom{2n}{n}}.
+   $$

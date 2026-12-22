@@ -1,0 +1,63 @@
+# Loi de réciprocité quadratique
+
+::: {.theoreme}
+**Théorème.** *Si $p\ne q$ sont deux nombres premiers impairs, alors*
+$$
+\left(\frac{q}{p} \right)=(-1)^{\frac{p-1}{2}\frac{q-1}{2}}\left(\frac{p}{q} \right)
+$$
+:::
+
+## Préliminaires
+
+**Rappel.** *Le symbole de Legendre est défini, pour $p$ premier et $a\in\mathbb{F}_p^*$, par $\left(\frac{a}{p} \right) = 1$ si $a$ est carré dans $\mathbb{F}_p^*$ et $-1$ sinon. Ainsi, le nombre de solutions à $ax^2 = 1$ dans $\mathbb{F}_p$ est $\left(\frac{a}{p} \right)+1$. De plus, pour $a\in\mathbb{F}_q^*$, on a $a^{\frac{p-1}{2}} = \overline{\left(\frac{a}{p} \right)}$ dans $\mathbb{F}_p^*,$ et $a\mapsto \left(\frac{a}{p} \right)$ est un morphisme de groupe $\mathbb{F}_p^*\to \{\pm1\}.$*
+
+## Démonstration du théorème
+
+L’idée est de considérer deux façons distinctes de calculer un même cardinal. Posons
+$$
+X = \left\{ x=(x_1,\ldots,x_p)\in\mathbb{F}_q^p,~x_1^2+\ldots+x_p^2 = 1\right\}
+$$
+et calculons ce cardinal de deux manière différentes. Pour la première façon, on fait agir $\mathbb{F}_p$ sur $X$ via $\overline{k}\cdot x = (x_{1+k},\ldots,x_{p+k})$, où les indices sont pris modulo $p$. On définit bien une action de groupe. Si $x\in X$, alors $\left|\mathbb{F}_p\cdot x\right|\left|\mathrm{Stab}(x)\right| = \left|\mathbb{F}_p\right| = p$. En particulier, le cardinal de l’orbite vaut $\left|\mathbb{F}_p\cdot x\right| = 1$ ou $p$. Or il vaut 1 si et seulement si pour tout $\overline{k}\in\mathbb{F}_p$, $\overline{k}\cdot x = x$, c’est-à-dire si et seulement si $x=(x_1,\ldots,x_1)$ où $x_1\in\mathbb{F}_q$ et $px_1^2 = 1$ dans $\mathbb{F}_q.$ Par le lemme, on a donc exactement $\left(\frac{p}{q} \right)+1$ orbites vérifiant cela, et les autres sont de cardinal $p$, donc
+$$
+\left|X\right| \equiv\left(\frac{p}{q} \right)+1 ~[p].
+$$
+
+Remarquons que $X$ est défini par $f(x)=1$ pour $x\in\mathbb{F}_q^p$, où $f$ est la fq sur $\mathbb{F}_q^p$ dont la matrice dans la base canonique est $I_p.$ Si $g$ est une forme quadratique congruente à $f$, alors
+$$
+Y= \left\{ x\in\mathbb{F}_q^p,~g(x)=1 \right\}
+$$
+est de même cardinal que $X$, puisque matriciellement, si $M$ est la matrice canonique associée à $g$ et si $I_p= P^\top MP$, pour $P\in\mathrm{GL}_p(\mathbb{F}_q)$, alors on a $x\in X$ si et seulement si $x^\top I_px = 1$ si et seulement si $(Px)^\top MPx = 1$ si et seulement si $Px\in Y$, ce qui forme une bijection entre $X$ et $Y$, tout deux de cardinal fini.
+
+L’astuce réside donc dans le choix de $g$. Posons $d = \frac{p-1}{2}$, $a = (-1)^{d}$, et $g$ défini par la matrice
+$$
+M = \begin{bmatrix}J & & \\ & \ddots\\ & & J& \\ & & & a\end{bmatrix}\in\mathcal{M}_{p}(\mathbb{F}_q),~~ J = \begin{bmatrix}0 & 1 \\ 1 & 0\end{bmatrix}.
+$$
+Cette matrice est de rang $\mathrm{rg} M = p = \mathrm{rg} f.$ Le déterminant de $M$ vaut $(\det J)^d a=(-1)^{2d} = 1 = \det f$ dans $\mathbb{F}_q$ donc $f$ et $g$ ont même discriminant (déterminant modulo les carrés de $\mathbb{F}_q$), et $f$ et $g$ sont bien congruentes par théorème de réduction des formes quadratiques sur $\mathbb{F}_q$ (on a utilisé $q\ne 2$). Si $x\in Y$, notons $x=(y_1,z_1,\ldots,y_d,z_d,t).$ L’équation devient
+$$
+2y_1z_1+\ldots+2y_dz_d +at^2 = 1.
+$$
+Soit $y_1=\ldots=y_d=0$, auquel cas les $z_i$ sont quelconques, et $at^2=1$, soit $1+\left(\frac{a}{q} \right)$ choix pour $t$, donc $q^d\left[1+\left(\frac{a}{q} \right) \right]$ possibilités au total. Sinon il existe un $y_i\ne 0$, auquel cas le vecteur $y= (y_1,\ldots,y_d)$ est non-nul, cela forme $(q^d-1)$ choix, et le vecteur $z = (z_1,\ldots,z_d)$ est dans un hyperplan affine dans $\mathbb{F}_q^d$, de dimension $d-1$, d’équation $2\left\langle y \big\vert z \right\rangle = 1-at^2$. Le choix de $t$ étant quelconque, au total, cela fait $(q^d-1)q^{d-1}q = q^d(q^d-1)$ éléments.
+
+Finalement, égaliser $\left|X\right| = \left|Y\right|$ donne, modulo $p$,
+$$
+q^d(q^d-1)+q^d+q^d\left(\frac{a}{q} \right) \equiv \left(\frac{p}{q} \right)+1~~[p].
+$$
+Mais $q^{2d} = q^{p-1} = 1$ dans $\mathbb{F}_p$ par théorème de Fermat, et de plus, $q^d= q^{\frac{p-1}{2}} = \left(\frac{q}{p} \right)$ dans $\mathbb{F}_p$. Enfin, $\left(\frac{a}{q} \right) = a^{\frac{q-1}{2}} = (-1)^{\frac{p-1}{2}\frac{q-1}{2}}$, dans $\mathbb{F}_q$, donc dans $\mathbb{Z}$ puis dans $\mathbb{F}_p$, donc on a le résultat voulu modulo $p$, et comme tous les termes sont 1 ou -1, on a égalité dans $\mathbb{Z}.$ [□]{.qed}
+
+## Remarques
+
+Ce théorème permet de calculer très efficacement des symboles de Legendre et donc de savoir quand est-ce que des entiers sont des résidus quadratiques modulo un nombre premier. Le symbole de Jacobi généralise pour regarder les carrés dans $\mathbb{Z}/n\mathbb{Z}$ pour $n$ quelconque.
+
+Calculer $\left(\frac{101}{641} \right)$ . Les deux entiers sont premiers (...) et
+$$
+\left(\frac{101}{641} \right) = \left(\frac{641}{101} \right)=\left(\frac{35}{101} \right)=\left(\frac{5}{101} \right)\left(\frac{7}{101} \right)= \left(\frac{1}{5} \right)\left(\frac{3}{7} \right) = -1.
+$$
+Faire de même avec $\left(\frac{37}{1987} \right)$? On trouve $1$ (et on a $632^2\equiv 37 [1987]$...). Conditions nécessaires pour avoir $p$ premier de la forme $x^2+5y^2$ ? On a clairement $p>2$, et $p=5$ peut convenir si $(x,y) = (0,1)$. Sinon, il faut que $-5$ soit carré modulo $p$, or
+$$
+\left(\frac{-5}{p} \right) = \left(\frac{-1}{p} \right)\left(\frac{5}{p} \right) = \left(\frac{-1}{p} \right)\left(\frac{p}{5} \right).
+$$
+Ainsi soit $p\equiv 1[4]$ et $p\equiv \pm1[5]$, soit $p\equiv 3[4]$ et $p\equiv \pm 2[5].$
+
+## Références
+
+- Rombaldi, *Algèbre et géométrie*, p. 429.

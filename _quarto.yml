@@ -1,0 +1,20 @@
+project:
+  type: default
+  output-dir: _fragments
+  render:
+    - pages/*.qmd
+    - agregation/*.qmd
+    - kholles/*.qmd
+  post-render: python3 assembler.py
+format:
+  html:
+    theme: none
+    minimal: true
+    template: fragment.html
+    html-math-method: mathjax
+    section-divs: false
+    wrap: none
+    toc: false
+    anchor-sections: false
+execute:
+  enabled: false

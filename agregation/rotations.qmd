@@ -1,0 +1,39 @@
+# Simplicité de $\mathrm{SO}_3(\mathbb{R})$
+
+::: {.theoreme}
+**Théorème.** *Le groupe $\mathrm{SO}_3(\mathbb{R})$ est simple.*
+:::
+
+## Démonstration
+
+L’idée est la suivante: on se ramène à trouver un sous-groupe distingué connexe par arcs de $\mathrm{SO}_3(\mathbb{R})$. On utilisera la connexité pour trouver un renversement. Comme $G_0$ est distingué, on aura tous les renversements, et comme ils engendrent $\mathrm{SO}_3(\mathbb{R})$, on aura $G_0 = G = \mathrm{SO}_3(\mathbb{R})$.
+
+**Étape 1.** Soit $G\unlhd \mathrm{SO}_3(\mathbb{R}),~G\neq\{\mathrm{id}\}$. Soit $G_0$ la composante connexe par arcs (cpa) de $G$ contenant $\mathrm{id}.$ Montrons que $G_0$ est un sous-groupe distingué de $G$. On a déjà $\mathrm{id}\in G_0$ par définition, et si $g,h\in G_0$, il existe des chemins continus $\gamma_1,\gamma_2:[0,1]\to G$ tels que $\gamma_1(0) = \gamma_2(0) = \mathrm{id}$, $\gamma_1(1) = g$, $\gamma_2(1) = h$. Alors $\gamma:t\in[0,1]\mapsto \gamma_1(t)(\gamma_2(t))^{-1}\in G$ (car $G$ est un sous-groupe) est continu par produit et $\gamma(0) = \mathrm{id}$, $\gamma(1) = gh^{-1}$, en particulier $gh^{-1}\in G_0$.
+
+Montrons que $G_0\unlhd \mathrm{SO}_3(\mathbb{R})$. Soit $g\in G_0$, il existe $\gamma_1:[0,1]\to G$ telle que $\gamma_1(0) = \mathrm{id}$, $\gamma_1(1)= g$. Soit $h\in \mathrm{SO}_3(\mathbb{R})$, montrons que $hgh^{-1}\in G_0.$ On pose $\gamma_2:t\in[0,1]\mapsto h\gamma_1(t)h^{-1}\in G$ car $G$ est distingué dans $\mathrm{SO}_3(\mathbb{R})$, $\gamma$ est continu par produit, et vérifie $\gamma_2(0)=\mathrm{id}$, $\gamma_2(1) = hgh^{-1}$, ce qui conclut.
+
+**Étape 2.** Soit $g\in G$, alors la composante cpa de $G$ contenant $g$, notée $G_g$, contient les conjugués de $g$ par $\mathrm{SO}_3(\mathbb{R})$. En effet, soit $h\in\mathrm{SO}_3(\mathbb{R})$ rotation d’axe $\Delta$, d’angle $\theta$. Posons pour $t\in[0,1]$, $h_t\in\mathrm{SO}_3(\mathbb{R})$ la rotation d’axe $\Delta$, d’angle $t\theta$. Alors $t\mapsto h_t$ est continue
+
+, et $\gamma:t\in[0,1]\mapsto h_tgh_t^{-1}\in G$ est continue, $\gamma(0) = g$, $\gamma(1) = hgh^{-1}\in G_g$.
+
+**Étape 3.** Montrons que $G_0\neq \{\mathrm{id}\}.$ En effet, si $g\in G$, la multiplication $h\in G\mapsto gh\in G$ est un homéomorphisme de $G$ donc permute les composantes cpa de $G$. En particulier $G_g$ est en bijection avec $G_0$. Si $g\not\in Z(\mathrm{SO}_3(\mathbb{R})) = \{\mathrm{id}\}$, alors il existe $h\in\mathrm{SO}_3(\mathbb{R})$ tel que $hgh^{-1} \ne g$. Par l’étape 2, on avait $hgh^{-1}\in G_g$, donc $G_g\neq \{\mathrm{id}\}$ et comme ils sont en bijection, $G_0\neq\{\mathrm{id}\}.$
+
+Par l’étape 1, $G_0\unlhd \mathrm{SO}_3(\mathbb{R})$. Par l’étape 3, $G_0\neq \{\mathrm{id}\}$. Par construction $G_0$ est cpa. On veut montrer que $G_0 = \mathrm{SO}_3(\mathbb{R})$. Comme les renversements engendrent $\mathrm{SO}_3(\mathbb{R})$, et qu’ils sont conjugués dans $\mathrm{SO}_3(\mathbb{R})$, il suffit de trouver un renversement dans $G_0$, c’est-à-dire une rotation $g\in G_0$ d’angle $\pi.$ Il suffit de trouver une rotation d’angle $\pm\pi/2$, quitte à prendre $g^2$. Annulons donc l’application continue
+$$
+\phi:g\in G_0\mapsto \cos(\theta) = \frac{\mathrm{Tr}(g)-1}{2}\in[-1,1].
+$$
+Comme on a $\phi(\mathrm{id}) = 1$, il suffit de trouver $g\in G_0$ tel que $\phi(g)\leq0$, en utilisant $G_0$ cpa et un théorème des valeurs intermédiaires. Pour cela soit $g\in G_0$, $g\ne \mathrm{id}$, rotation d’angle $\theta\in]-\pi,\pi]$. Quitte à considérer $g^{-1}$, on peut supposer $\theta\in ]0,\pi].$ Quitte à considérer $g^N$, où $N$ est entier, on peut supposer $\theta\in]\pi/2,\pi]$ (prendre $N = \lceil \pi/2\theta\rceil$), ce qui conclut. [□]{.qed}
+
+## Remarques
+
+Il faut savoir justifier qu’on peut parler de composante connexe dans $\mathrm{SO}_3(\mathbb{R})$, c’est-à-dire que la relation $g\sim h$ si et seulement si $g$ et $h$ sont reliés continûment dans $\mathrm{SO}_3(\mathbb{R})$ est une relation d’équivalence. Cela provient du fait que l’inversion et la multiplication dans $\mathrm{SO}_3(\mathbb{R})$ sont continues: on dit que $\mathrm{SO}_3(\mathbb{R})$ est un groupe topologique.
+
+Il faut savoir justifier que $Z(\mathrm{SO}_n(\mathbb{R})) = \{\mathrm{id}\}$. Cela provient de $Z(\mathrm{O}_n(\mathbb{R})) = \{\mathrm{id}\}$ si $n$ est impair, $\{\pm\mathrm{id}\}$ si $n$ est pair. Une inclusion est claire, et si $g\in Z(\mathrm{O}_n(\mathbb{R}))$, soit $h_{\Delta}$ réflexion de droite $\Delta$ alors $gh_{\Delta}g^{-1} = h_{\Delta} =h_{g(\Delta)}.$ Ainsi $g(\Delta) = \Delta$ donc $h$ stabilise toutes les droites et $h$ est donc une homothétie.
+
+Il faut aussi savoir justifier que les renversements engendrent $\mathrm{SO}_n(\mathbb{R})$. Pour cela il faut déjà savoir qu’une isométrie est le produit d’au plus $n$ réfléxions. Cela conclut directement pour le cas $n=3$. Cf. Perrin p. 143 pour tout ça.
+
+Les groupes simples sont des groupes importants en algèbre, et $\mathrm{SO}_3(\mathbb{R})$ est un exemple important. Il permet par exemple de montrer que $\mathrm{PSO}_n(\mathbb{R})$ est un groupe simple pour $n\geq 5$ en se ramenant au cas $n=3$. Qu’en est-il pour $n\geq 3$ ? Pour $n$ pair, $\mathrm{SO}_n(\mathbb{R})$ n’est pas simple (cf. le centre qui est non-trivial). Par contre pour $n$ impair on peut montrer que c’est simple.
+
+## Références
+
+- FGN, *Algèbre 3*, p. 67.

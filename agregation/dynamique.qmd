@@ -1,0 +1,66 @@
+# Étude d’une suite dynamique
+
+::: {.theoreme}
+**Proposition.** *Soit $\lambda\in]0,1]$, $x_0\in]0,1[ = I$ et $x_{n+1} = f(x_n)$ où $f:x\mapsto 1-\lambda x^2$. Alors si $\lambda\leq \frac{3}{4}$, $(x_n)_n$ converge, et si $\lambda>3/4$ et $f(x_0)\ne x_0$, alors $(x_{2n})_n$ et $(x_{2n+1})_n$ convergent vers des limites distinctes. Si $f(x_0)=x_0$, la suite est constante.*
+:::
+
+## Démonstration de la proposition
+
+**Étape 1.** Étude de la convergence des suites. On a $f(I)\subseteq I$ de sorte que $x_n\in I$ pour tout $n$, par récurrence. Par ailleurs $f$ est décroissante sur $I$, ainsi $f\circ f$ est croissante sur $I$, en particulier $(x_{2n})_n$ et $(x_{2n+1})_n$ forment deux suites monotones, bornées, donc convergentes. Reste à savoir si elles ont la même limite ou non.
+
+**Étape 2.** Trouver les points fixes possibles. Les limites des deux suites sont des points fixes de la fonction
+$$
+f\circ f(x) = 1-\lambda(1-\lambda x^2)^2 = -\lambda^3x^4+2\lambda^2 x^2+1-\lambda.
+$$
+Comme un point fixe de $f$ est a fortiori un point fixe de $f\circ f$, on peut factoriser $f\circ f(x)-x$ par $f(x) -x = -\lambda x^2-x+1$, on trouve
+$$
+f\circ f(x)-x= (-\lambda x^2-x+1)(\lambda^2 x^2-\lambda x+1-\lambda).
+$$
+Le discriminant de $\lambda x^2+x-1$ est $1+4\lambda>0$ donc les racines en sont $\frac{-1\pm\sqrt{1+4\lambda}}{2\lambda}.$ Comme on a $-1-\sqrt{1+4\lambda}<0$, la seule qui soit dans $I$ est
+$$
+l = \frac{-1+\sqrt{1+4\lambda}}{2\lambda} = \frac{2}{1+\sqrt{1+4\lambda}}\in I.
+$$
+
+Enfin, le discriminant de $\lambda^2x^2-\lambda x+1-\lambda$ est
+$$
+\lambda^2-4\lambda^2(1-\lambda) = \lambda^2(4\lambda-3) = \Delta.
+$$
+Il faut donc voir selon comment $\lambda$ se positionne par rapport à $\frac{3}{4}$.
+
+Si $\lambda<\frac{3}{4}$, on a $\Delta<0$ donc n’a pas de racine réelle (et donc pas dans $I$) ainsi le seul point fixe est $l$, et les suites $(x_{2n})_n$ et $(x_{2n+1})_n$ convergent vers $l$, ce qui équivaut à $(x_n)_n$ converge vers $l.$
+
+Si $\lambda= \frac{3}{4}$: le polynôme n’a qu’une racine réelle qui est $\frac{\lambda}{2\lambda^2} = \frac{1}{2\lambda} = \frac{2}{3}$, et on a aussi $l = \frac{2}{3}$ donc la conclusion est la même.
+
+Si $\lambda>\frac{3}{4}$, alors les deux racines possibles sont
+$$
+l_1 = \frac{1-\sqrt{4\lambda-3}}{2\lambda},~~l_2 = \frac{1+\sqrt{4\lambda-3}}{2\lambda}.
+$$
+Montrons que $(x_n)_n$ ne peut converger vers $l$ que si elle est stationnaire. On a
+$$
+\left|f'(l)\right| = \left|-2\lambda l\right| = \sqrt{1+4\lambda}-1 >1.
+$$
+On dit que $l$ est un point répulsif. Si $k\in]1,|f'(l)|[$, par continuité de $f'$ on sait qu’on a $\left|f'\right|>k$ dans un voisinage $V$ de $l.$ Si $(x_n)_n$ converge vers $l$, alors $x_n\in V$ à partir d’un certain rang $n_0$, et donc par le théorème des accroissements finis
+$$
+\left|f(x_n)-f(l)\right|\geq k\left|x_n-l\right|,
+$$
+soit donc
+$$
+\left|x_n-l\right|\geq k^{n-n_0}\left|x_{n_0}-l\right|,
+$$
+ce qui n’est possible lorsque $n\to +\infty$ que si $x_{n_0} = l.$ Comme on a $x_{n+1} = l$ si et seulement si $x_n^2 = l^2$ si et seulement si $x_n = l$ (tout est positif) la suite est même constante.
+
+Par contraposée, si $x_0\neq l$, alors $(x_n)_n$ ne converge pas, et les deux sous-suites extraites convergent vers des limites distinctes. En particulier aucune ne peut converger vers $l$, car si par exemple, $x_{2n}\to l$, alors la limite $L$ de $x_{2n+1} = f(x_{2n})$ vérifie $f(L) = L$ soit $L=l$. Finalement, une suite converge vers $l_1$, et l’autre vers $l_2$. Cela montre de même que $f(l_1) = l_2$ et $f(l_2) = l_1.$
+
+Enfin on vérifie que l’on a $l_1<l<l_2$. Il suffit de vérifier $l_1<l$ car cela implique $f(l_1)>f(l)$ soit $l_2>l$. Or c’est le cas puisque $l_1<l$ équivaut à
+$$
+2<\sqrt{4\lambda-3}+\sqrt{1+4\lambda},
+$$
+qui est vérifié car $\lambda>\frac{3}{4}.$ Si $x_0>l$ alors $x_1<l$, et on vérifie par récurrence que $x_{2n}>l$ et $x_{2n+1}<l$ donc $x_{2n}\to l_1$ et $x_{2n+1}\to l_2$. Si $x_0<l$, c’est bien sûr l’inverse. [□]{.qed}
+
+## Remarques
+
+Ne pas hésiter à faire de jolis dessins sur les suites définies par récurrence dans ce cas particulier.
+
+## Références
+
+- FGN, *Analyse 1*, p. 85.

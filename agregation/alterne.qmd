@@ -1,0 +1,52 @@
+# Simplicité de $\mathfrak{A}_n$
+
+::: {.theoreme}
+**Théorème.** *Le groupe alterné $\mathfrak{A}_n$ est simple pour $n\geq5$.*
+:::
+
+**Lemme.** *Les 3-cycles engendrent $\mathfrak{A}_n$ et ils sont conjugués dans $\mathfrak{A}_n.$*
+
+*Preuve.* Commençons par la première partie de l’énoncé. Remarquons déjà qu’un 3-cycle est effectivement dans $\mathfrak{A}_n.$ Ensuite, si $\sigma\in\mathfrak{A}_n$, on écrit $\sigma = \tau_1\ldots\tau_k$ comme produit de transpositions. On a $k$ pair puisque $\sigma\in\mathfrak{A}_n$, et on peut donc coupler les transpositions voisines via les relations
+
+$$
+\left\{ \begin{array}{l} (a,b)(c,d) = (a,d,b)(c,a,d) \\ (a,b)(b,c) = (a,b,c) \\(a,b)(a,b) = \mathrm{id} \end{array} \right. ,
+$$
+en distinguant selon les supports des deux transpositions. Ainsi les 3-cycles engendrent bien $\mathfrak{A}_n.$
+
+Pour la seconde partie de l’énoncé, remarquons déjà deux 3-cycles $\sigma$ et $\gamma$ sont conjugués dans $\mathfrak{S}_n$ (ils ont même type), soit donc $\sigma = \alpha\gamma\alpha^{-1}$ pour un certain $\alpha\in\mathfrak{S}_n$. Si $\epsilon(\alpha) = 1$, c’est fini, sinon on trouve $\tau$ une transposition de support disjoint de celui de $\gamma$, ce qui est possible car $n\geq5$. Alors on a
+$$
+(\alpha\tau)\gamma(\alpha\tau)^{-1} = \alpha\tau\gamma\tau^{-1}\alpha^{-1} = \alpha\tau\tau^{-1}\gamma\alpha^{-1} = \alpha\gamma \alpha^{-1}=\sigma,
+$$
+avec $\epsilon(\alpha\tau) = 1$, donc $\sigma$ et $\gamma$ sont conjugués dans $\mathfrak{A}_n$ via $\alpha\tau\in\mathfrak{A}_n.$ [□]{.qed}
+
+## Démonstration du théorème
+
+Soit $H$ sous-groupe distingué de $\mathfrak{A}_n$, non-réduit à $\{\mathrm{id}\}.$ Montrons que $H=\mathfrak{A}_n$. Pour cela, par le lemme, il suffit de démontrer que $H$ contient les 3-cycles (ceux-ci engendrant $\mathfrak{A}_n$, et car $H$ est un sous-groupe), et donc il suffit de trouver un 3-cycle dans $H$ (car ils sont $\mathfrak{A}_n$-conjugués, et car $H$ est distingué dans $\mathfrak{A}_n$).
+
+L’idée est de trouver un 3-cycle dans $H$, pour cela on va d’abord trouver une permutation de "petit" support, et en distinguant selon ce support on trouvera un 3-cycle dans tous les cas. Soit $\sigma\in H$, $\sigma\ne\mathrm{id}$. Par définition de $\sigma \ne \mathrm{id}$, il existe $a$ tel que $b=\sigma(a)\ne a.$ Soit enfin $c\not\in\{a,b,\sigma(b)\}$, ce qui est possible car $n\geq 5$. Soit $\gamma = (a,b,c)$, et $\sigma_2 = \sigma\gamma\sigma^{-1}\gamma^{-1}$. Comme $\sigma\in H$ et $\gamma\sigma^{-1}\gamma^{-1}\in H$ car $H$ est un sous-groupe distingué, et donc on a $\sigma_2\in H$ et
+$$
+\sigma_2 = \sigma(a,b,c)\sigma^{-1} (a,b,c)^{-1} = (b,\sigma(b),\sigma(c))(a,c,b),
+$$
+en particulier la permutation $\sigma_2$ a un support d’au plus 5 éléments, ce qui est un premier pas. Distinguons maintenant selon les types possibles de $\sigma_2$, en tenant compte de $\epsilon(\sigma_2) = 1$.
+
+• (1,1,1,1,1) (identité): dans ce cas il vient $\gamma\sigma = \sigma\gamma$, et en évaluant en $a$, on a $c= \sigma(b)$, ce qui est absurde par définition de $c$. Ce cas ne peut subvenir.
+
+• (2,2,1) (double-transposition): si on note $\sigma_2 = (i,j)(k,l)$, soit $m\not\in\mathrm{supp}~\sigma_2$, possible car $n\geq5$, alors soit $\alpha = (i,j,m)$ et $\sigma_3 = \sigma_2\alpha\sigma_2^{-1}\alpha^{-1} = (j,i,m)(i,m,j)=(i,j,m)\in H$, par les mêmes arguments que pour $\sigma_2\in H$, ce qui est un 3-cycle dans $H.$
+
+• (3,1,1) (3-cycle): c’est fini puisque $\sigma_2$ est alors un 3-cycle dans $H$.
+
+• (5) (5-cycle): si $\sigma_2 = (i,j,k,l,m)$, soit $\alpha = (i,j,k)$ alors $\sigma_3=\sigma_2\alpha\sigma_2^{-1}\alpha^{-1} = (j,k,l)(i,k,j)=(i,l,j)\in H$, toujours par les mêmes arguments.
+
+Dans tous les cas on a trouvé un 3-cycle dans $H$, et par le lemme, on a bien $H = \mathfrak{A}_n.$ [□]{.qed}
+
+## Remarques
+
+$\mathfrak{A}_1$ et $\mathfrak{A}_2$ sont triviaux donc simples. $\mathfrak{A}_3 \cong \mathbb{Z}/3\mathbb{Z}$ est simple car abélien. $\mathfrak{A}_4$ ne l’est pas, car l’ensemble de ses bi-transpositions forme un groupe, distingué. Les bi-transpositions sont toujours conjuguées, par contre elles ne forment plus un groupe dès que $n\geq 5$ (sinon ça contredirait le théorème de toute manière).
+
+La simplicité de $\mathfrak{A}_n$ a une importance notamment sur l’impossibilité de résoudre des équations polynomiales par radicaux pour des degrés $\geq 5.$
+
+Quels sont les sous-groupes distingués de $\mathfrak{S}_n$ pour $n\geq 5$ ? Ce sont $\{\mathrm{id}\}$, $\mathfrak{A}_n$, et $\mathfrak{S}_n$. En effet soit $H\unlhd \mathfrak{S}_n$. Alors $H\cap\mathfrak{A}_n\unlhd \mathfrak{A}_n$, donc $H\cap\mathfrak{A}_n =\{\mathrm{id}\}$ ou $\mathfrak{A}_n$. Si $H\cap\mathfrak{A}_n =\mathfrak{A}_n$, alors $\mathfrak{A}_n\leq H\leq \mathfrak{S}_n$, et par théorème de Lagrange, $H = \mathfrak{A}_n$ ou $\mathfrak{S}_n$. Si maintenant $H\cap\mathfrak{A}_n = \{\mathrm{id}\}$, alors la signature $\epsilon:H\to \{\pm1\}$ forme une surjection sur son image $E$ (de cardinal 1 ou 2), et même un isomorphisme car son noyau est $H\cap\mathfrak{A}_n=\{\mathrm{id}\}$. Ainsi $H$ est de cardinal 1 ou 2. Le second cas est absurde, car si $H=\{\mathrm{id},\tau\}$ où $\tau$ est une transposition, alors $H$ distingué indique que $\tau\in Z(\mathfrak{S}_n) = \{\mathrm{id}\}$. Pour $n=4$, il ne manque que le groupe des bi-transpositions, isomorphes à $V_4\cong (\mathbb{Z}/2\mathbb{Z})^2$ le groupe de Klein.
+
+## Références
+
+- Rombaldi, *Algèbre et géométrie*, p. 50.

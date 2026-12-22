@@ -1,0 +1,49 @@
+# Méthode de Newton
+
+::: {.theoreme}
+**Théorème.** *Soit $f\in C^2([c,d],\mathbb{R})$ telle que $f(c)<0<f(d)$, $f'>0$, c’est-à-dire $f$ strictement croissante, et $x_0\in]c,d[$, $x_{n+1} = x_n-\frac{f(x_n)}{f'(x_n)}.$ Soit $a$ l’unique zéro de $f$ sur $]c,d[$. Alors pour $x_0$ assez proche de $a$, $(x_n)_n$ converge quadratiquement vers $a$, c’est-à-dire $\left|x_{n+1}-a\right| \leq C \left|x_n-a\right|^2.$ Si de plus $f''>0$, alors il suffit de prendre $x_0 > a$ et $(x_n)_n$ est strictement décroissante (ou constante), convergente quadratiquement vers $a$ et $x_{n+1}-a\sim \frac{f''(a)}{2f'(a)}(x_n-a)^2$.*
+:::
+
+## Démonstration
+
+D’abord, l’idée est à dessiner: on trace la tangente en $(x_0,f(x_0))$, on prend $x_1$ à l’intersection de la tangente et $y=0$, etc. Dessiner un exemple où il faut effectivement être proche du zéro pour converger.
+
+Le zéro $a$ existe car $f$ croit strictement et est continue donc théorème des valeurs intermédiaires. Ensuite, poser $\phi(x) = x-\frac{f(x)}{f'(x)}$. On a $\phi(a) = a$, $\phi'(a) = 0$. Ainsi c’est un point fixe superattractif, on aura du quadratique. Effectivement:
+$$
+\phi(x)-a = x-a - \frac{f(x)}{f'(x)} = \frac{(x-a)f'(x)-f(x)+f(a)}{f'(x)} = \frac{f''(z_x)}{2f'(x)}(x-a)^2,
+$$
+via Taylor-Lagrange d’ordre 2. Ainsi on a $\left|\phi(x)-a\right| \leq C\left|x-a\right|^2$ avec $C = \frac{\max \left|f''\right|}{2\min f'}>0$ (si jamais $C=0$, $\phi(x) = a$ et la suite est constante égale à $a$). En prenant $\delta >0$ assez petit pour que $I = [a-\delta,a+\delta]\subseteq[c,d]$ et $\delta < C^{-1}$, on a $\left|\phi(x)-a\right|\leq C\delta^2 = \delta$ et $\phi(I)\subseteq I.$
+
+Alors pour $x_0\in I$, on a $x_n\in I$ et
+$$
+\left|x_{n+1} -a\right| = \left|\phi(x_n)-a\right|\leq C\left|x_n-a\right|^2,
+$$
+en particulier par récurrence
+$$
+C\left|x_n-a\right| \leq (C\left|x_0-a\right|)^{2^n},
+$$
+donc $(x_n)$ converge vers $a$ quadratiquement.
+
+Si $f''>0$, $f$ est convexe. Sur $J = [a,d]$, on a $f(x) > 0$, $f'(x) >0$ donc $\phi(x)\leq x$. Par ailleurs $\phi(x)-a = \frac{f''(z_x)}{2f'(x)}(x-a)^2\geq 0$. Ainsi $\phi(J)\subseteq J$, et si $x_0\in J$, on a $x_n\in J.$ La suite $(x_n)_n$ est décroissante, minorée, donc tend vers $l$ vérifiant $\phi(l) = l$ c’est-à-dire $l= a.$ On a toujours
+$$
+0\leq x_{n+1}-a\leq C (x_n-a)^2,
+$$
+et on a même
+$$
+\frac{x_{n+1}-a}{(x_n-a)^2} = \frac{f''(z_n)}{2f'(x_n)}\to \frac{f''(a)}{2f'(a)},
+$$
+car $z_n\in[a,x_n]$ avec $x_n\to a.$
+
+Exemple: $f(x) = x^2-y$ Si $a =\sqrt{y}$, $x_0>a$, on calcule $\frac{\phi(x)+a}{\phi(x)-a} = \left(\frac{x+a}{x-a}\right)^2,$ et $x_{n+1} = g^{-1}\circ h\circ g(x_n)$ où $g(x) = \frac{x+a}{x-a}$ et $h(x) = x^2$. Ainsi $\frac{x_n+a}{x_n-a} = \left(\frac{x_0+a}{x_0-a}\right)^{2^n}$, puis
+$$
+0\leq x_n-a = \frac{2a}{\left(1+\frac{2a}{x_0-a}\right)^{2^n}-1}\leq 2a\left(\frac{x_0-a}{2a}\right)^{2^n}.
+$$
+[□]{.qed}
+
+## Remarques
+
+Un autre exemple pour approximer $\pi$, $f(x) = \cos(\frac{x}{2}).$
+
+## Références
+
+- Rouvière, *Calcul différentiel*, p. 145, 157.

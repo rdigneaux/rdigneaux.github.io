@@ -1,0 +1,54 @@
+# Suite de polygones convergente
+
+::: {.theoreme}
+**Proposition.** *Soit $P_0$ un polygone, défini par les points $z_1,\ldots,z_n\in\mathbb{C}$. On définit la suite de polygones $(P_k)$ par récurrence en posant $P_k$ le polygone donné par les $n$ points milieux des segments de $P_{k-1}.$ Alors la suite $(P_k)$ converge vers l’isobarycentre de $P_0.$*
+:::
+
+## Préliminaires
+
+**Lemme.** *Sur les matrices circulantes. Une matrice circulante vérifie l’égalité*
+$$
+\begin{bmatrix}a_0 & a_1& \ldots & a_{n-1}\\ a_{n-1} & a_0& \ldots & a_{n-2} \\ \vdots & \vdots & \ddots & \vdots \\a_1 & a_2& \ldots & a_0\end{bmatrix} = \sum_{k=0}^{n-1} a_kJ ^k = f(J), ~~\mathrm{ avec }~~J = \begin{bmatrix}0 & 1 & 0 &\ldots \\ 0 & 0 & 1 & \ldots \\ \vdots & & & \ddots \\ 1 & 0 & \ldots & \ldots .\end{bmatrix}
+$$
+
+*Preuve.* En effet, si on note $(e_1,\ldots,e_n)$ la base canonique, alors
+$$
+J(e_i) = e_{i-1~\mathrm{mod}~[n]},~~ i =1,\ldots,n
+$$
+et donc
+$$
+J^k(e_i) = e_{i-k~\mathrm{mod}~[n]},~~i=1\ldots,n.
+$$
+Finalement on a bien $J^k = \begin{bmatrix}0 & I_{n-k}\\ I_{k} & 0\end{bmatrix}$. De plus cela montre que $J^{n} = \mathrm{id}$, or $X^n-1$ étant scindé à racines simples sur $\mathbb{C}$, $J$ se diagonalise en $\mathrm{diag}(1,\omega,\ldots,\omega^{n-1})$ où $\omega = e^{\frac{2i\pi}{n}}.$ La matrice circulante se diagonalise donc en $\mathrm{diag}(f(1),f(\omega),\ldots,f(\omega^{n-1}))$, qui forment ses valeurs propres. [□]{.qed}
+
+## Démonstration de la proposition
+
+Si on note $P_{k} = [z_{1,k},\ldots,z_{n,k}]^\top$, alors
+$$
+z_{i,k} = \frac{z_{i,k-1}+z_{i+1,k-1}}{2},~~i=1,\ldots,n,
+$$
+en prenant les indices modulo $n$, alors le problème s’écrit matriciellement
+$$
+\begin{bmatrix}z_{1,k} \\ \vdots \\ \vdots \\ z_{n,k}\end{bmatrix} = \begin{bmatrix}\frac{1}{2}& \frac{1}{2} & 0 & \ldots & \ldots \\0& \frac{1}{2}& \frac{1}{2}& 0& \ldots \\ \vdots& & \ddots& \ddots&\vdots \\ \frac{1}{2}& 0& \ldots & 0& \frac{1}{2}\end{bmatrix} \begin{bmatrix}z_{1,k-1}\\ \vdots \\ \vdots \\ z_{n,k-1}\end{bmatrix},
+$$
+soit $P_k = BP_{k-1}$ où $B$ est une matrice circulante avec $f= \tfrac{1+X}{2}.$
+
+Par le lemme, on sait qu’on peut diagonaliser $B$ et ainsi on peut écrire $P_k = B^kP_0$ où $B^k$ est semblable à $\mathrm{diag}\left(1,\frac{1+\omega}{2},\ldots,\frac{1+\omega^{n-1}}{2} \right).$ Or cette matrice tend vers $\mathrm{diag}(1,0,\ldots,0)$ puisque l’on a $\left|\frac{1+\omega^k}{2}\right|\leq 1$ avec égalité si et seulement si $\omega^k$ et $1$ sont liés par un scalaire réel, soit si et seulement si $k=0$. Finalement, on a bien $P_k$ qui converge vers une limite $P_{\infty}$ vérifiant $P_{\infty} = BP_{\infty}.$ En particulier $P_{\infty}\in\ker(B-\mathrm{id}).$ Comme on a diagonalisé $B$, on sait que $\dim\ker(B-\mathrm{id})=1$, et on remarque que $[1,\ldots,1]^\top\in\ker(B-\mathrm{id}).$ On en conclut que $P_{\infty} = b[1,\ldots,1]^\top$.
+
+Pour conclure, voyons que l’isobarycentre est conservé à chaque itération. Si on pose
+$$
+\phi:(z_1,\ldots,z_n)\in \mathbb{C}^n\mapsto \frac{z_1+\ldots+z_n}{n},
+$$
+alors $\phi$ est continue et vérifie
+$$
+\phi(P_k) =\frac{1}{n}\left(\frac{z_{1,k-1}+z_{2,k-1}}{2}+\ldots+\frac{z_{n,k-1}+z_{1,k-1}}{2} \right) = \phi(P_{k-1}) ,
+$$
+c’est-à-dire $\phi(P_k) = \phi(P_{k-1})$ d’où $\phi(P_k) = \phi(P_0)$ et $\phi$ étant continue, il vient $\phi(P_\infty) =b = \phi(P_0)$. Finalement $P_k$ converge vers le point $b = \phi(P_0)$. [□]{.qed}
+
+## Remarques
+
+On peut changer les coefficients pour ne pas prendre le milieu des segments, cela fonctionne aussi et cela converge (mais donc pas vers l’isobarycentre, mais vers un barycentre).
+
+## Références
+
+- Gourdon, *Algèbre*, p. 146 (matrice circulante).

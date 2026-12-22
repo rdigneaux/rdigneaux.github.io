@@ -1,0 +1,82 @@
+# Théorèmes d’Abel et de Tauber
+
+::: {.theoreme}
+**Théorème.** *(Abel) Soit $f(z) = \sum a_nz^n$ une série entière de rayon de convergence $\geq1$. On suppose que $\sum_{n=0}^{+\infty} a_n$ converge. Posons $\varphi\in[0,\frac{\pi}{2}[$, et $\Delta_{\varphi} = \{z\in\mathbb{C},~|z|<1,~z = 1 - \rho e^{i\theta},~\theta\in[-\varphi,\varphi]\}.$
+Alors*
+$$
+\lim\limits_{z\to 1,~z\in\Delta_{\varphi}}f(z) = \sum_{n=0}^{+\infty}a_n.
+$$
+
+**Théorème.** *(Tauber) Soit $f(z) = \sum a_nz^n$ série entière de rayon de convergence $=1$. Supposons qu’il existe $S\in\mathbb{C}$ tel que $\lim\limits_{x\to1,x<1}f(x) = S.$ Si $a_n = \mathcal{o}\left(\frac{1}{n} \right)$, alors $\sum a_n$ converge et*
+$$
+\sum_{n=0}^{+\infty}a_n = S.
+$$
+:::
+
+## Démonstration
+
+**Théorème d’Abel.** Soit $R_n = \sum_{k=n+1}^{+\infty}$, $R_{-1} = S = \sum_{n=0}^{+\infty}a_n.$ Une transformée d’Abel indique, pour $|z|<1$:
+$$
+\sum_{n=0}^Na_nz^n = \sum_{n=0}^N(R_{n-1}-R_n)z^n = S-R_Nz^N+(z-1)\sum_{n=0}^{N-1}R_nz^n.
+$$
+En particulier lorsque $N\to+\infty$:
+$$
+f(z)=S+(z-1)\sum_{n=0}^{+\infty}R_nz^n.
+$$
+Soit alors $N$ fixé, tel que $\left|R_n\right| \leq \epsilon$ lorsque $n\geq N$:
+$$
+\left|f(z)-S\right| \leq \left|z-1\right|\sum_{n\leq N}\left|R_n\right|+\epsilon\left|z-1\right|\sum_{n>N}\left|z\right|^n \leq \left|z-1\right|C_N+\epsilon \frac{\left|z-1\right|}{1-\left|z\right|}.
+$$
+
+Si $z= 1-\rho e^{i\theta}$, avec $\theta\in[-\varphi,\varphi],$ alors $\left|z\right|^2 = \rho^2-2\rho\cos\theta+1$, d’où
+$$
+\left|f(z)-S\right|\leq \rho C_N+\epsilon\rho\frac{1+\left|z\right|}{1-\left|z\right|^2}\leq \rho C_N + \frac{2\epsilon}{2\cos\theta-\rho}.
+$$
+Finalement, si $\rho < \min(\epsilon C_N^{-1},\cos\varphi)$, on a
+$$
+\left|f(z)-S\right| \leq \epsilon+\frac{2\epsilon}{2\cos\varphi-\cos\varphi} = \epsilon\left(1+\frac{2}{\cos\varphi} \right).
+$$
+[□]{.qed}
+
+Réciproque fausse: cf. $\frac{1}{1+x} = \sum_{n=0}^{+\infty}(-1)^nx^n$, converge vers $\frac{1}{2}$ en $x\to 1^-$ pourtant $\sum(-1)^n$ diverge.
+
+**Théorème de Tauber.** C’est une sorte de réciproque partielle. On note
+$$
+S_N-f(x) = \sum_{n=1}^Na_n(1-x^n)-\sum_{n=N+1}^{+\infty}a_nx^n
+$$
+puis
+$$
+\left|S_N-f(x)\right| \leq \sum_{n=1}^N\left|a_n\right|n\left|1-x\right|+\sum_{n=N+1}^{+\infty}\frac{n}{N}\left|a_n\right|\left|x\right|^n \leq A_NN\left|1-x\right|+\frac{B_N}{N\left|1-x\right|},
+$$
+où $A_N = \frac{1}{N}\sum_{n=1}^N n\left|a_n\right|$ et $B_N = \sup\limits_{n>N}n\left|a_n\right|$. En $x=1-\frac{1}{N}$, cela donne
+$$
+\left|S_N-f\left(1-\tfrac{1}{N} \right)\right| \leq A_N+B_N.
+$$
+Puis enfin
+$$
+\left|S_N-S\right| \leq A_N+B_N+\left|f\left(1-\tfrac{1}{N} \right)-S\right|.
+$$
+On a $A_N \to 0$ par lemme de Cesaro, et les deux autres termes aussi par hypothèses. [□]{.qed}
+
+## Remarques
+
+Pour le théorème d’Abel, le résultat est trivial si $\sum a_n$ converge absolument. Si on veut des applications, on a
+$$
+\sum_{n=1}^{+\infty}\frac{(-1)^{n-1}}{n} = \lim_{x\to 1^-}\sum_{n=1}^{+\infty}\frac{(-1)^{n-1}}{n}x^n = \lim_{x\to 1^-}\ln(1+x) = \ln 2,
+$$
+ou encore
+$$
+\sum_{n=0}^{+\infty}\frac{(-1)^{n}}{2n+1} = \lim_{x\to 1^-}\sum_{n=0}^{+\infty}\frac{(-1)^{n}}{2n+1}x^n = \lim_{x\to 1^-}\arctan x = \arctan 1 = \frac{\pi}{4}.
+$$
+Ceux-là sont triviaux en vrai avec CSSA et majoration sur le reste. Mais par exemple, ça implique la continuité du log complexe sur le bord du disque unité (sauf en $0$), cf. Abel en $f(z) = \ln(1-e^{i\theta}z)$. Une autre application sympa! Produit de Cauchy: si $\sum a_n,~\sum b_n$ converge, et le produit de Cauchy $\sum c_n$ converge, alors
+$$
+\sum_{n=0}^\infty c_n = \sum_{n=0}^\infty a_n\sum_{n=0}^\infty b_n.
+$$
+En effet on a convergence des séries $\sum a_nt^n,~\sum b_n t^n$, et on convergence absolue sur les compacts de $]-1,1[$, donc le Cauchy usuelle s’applique, puis notre théorème d’Abel conclut.
+
+On a aussi un taubérien fort, pour $a_n=\mathcal{O}\left(\frac{1}{n} \right).$
+
+## Références
+
+- Gourdon, *Analyse*, p. 253 et p. 289 (taubérien fort).
+- Bernis/Bernis, *Analyse pour l’agrégation*, p. 55.

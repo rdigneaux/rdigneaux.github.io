@@ -1,0 +1,60 @@
+# Images de l’exponentielle matricielle
+
+::: {.theoreme}
+**Théorème.** *Soit $A\in\mathcal{M}_n(\mathbb{C})$, on a
+$$
+\exp(\mathbb{C}[A]) = \mathbb{C}[A]^\times.
+$$
+Ceci implique les images des exponentielles matricielles:*
+$$
+\exp(\mathcal{M}_n(\mathbb{C})) = \mathrm{GL}_n(\mathbb{C})~\mathrm{et} ~\exp(\mathcal{M}_n(\mathbb{R})) = \{M^2,~M\in \mathrm{GL}_n(\mathbb{R})\}.
+$$
+:::
+
+## Préliminaires
+
+**Lemme 1.** *Fixons $A\in \mathcal{M}_n(\mathbb{C})$, montrons $\mathbb{C}[A]^\times = \mathbb{C}[A]\cap\mathrm{GL}_n(\mathbb{C})$.*
+
+*Preuve.* Une inclusion est claire, et si $M\in\mathbb{C}[A]$ est inversible, soit $\chi_M = X^n +a_{n-1}X^{n-1}+\ldots+a_0$, avec $a_0\ne 0$ car $B\in\mathrm{GL}_n(\mathbb{C})$. Par théorème de Cayley-Hamilton,
+$$
+M\left(-\tfrac{1}{a_0}M^{n-1}+\ldots-\tfrac{a_1}{a_0}I_n \right) = I_n,
+$$
+c’est-à-dire $M^{-1} = -\tfrac{1}{a_0}M^{n-1}+\ldots-\tfrac{a_1}{a_0}I_n \in\mathbb{C}[M]\subseteq \mathbb{C}[A]$ et $M\in\mathbb{C}[A]^\times.$ [□]{.qed}
+
+**Lemme 2.** *Montrons que $\mathbb{C}[A]^\times$ est un ouvert connexe de $\mathbb{C}[A]$.*
+
+*Preuve.* Par ce qui précède, $\mathbb{C}[A]^\times = \mathbb{C}[A]\cap\det^{-1}\left(\mathbb{C}^* \right)$ est un ouvert de $\mathbb{C}[A]$ par continuité du déterminant. Soit $M,N\in\mathbb{C}[A]^\times$, considérons
+$$
+f:z\in\mathbb{C}\mapsto \det\left(zM+(1-z)N \right),
+$$
+polynôme en $z$ (cf. la formule du déterminant), donc $f$ a un nombre fini de racines $z_1,\ldots,z_r$. Comme $\mathbb{C}\setminus\{z_1,\ldots,z_r\}$ est connexe par arcs, contient $0$ et $1$ ($\det M$ et $\det N$ sont non-nuls par hypothèse), soit $\lambda:[0,1]\to\mathbb{C}\setminus\{z_1,\ldots,z_r\}$ continue telle que $\lambda(0) = 0$, $\lambda(1)=1$. Ainsi
+$$
+\gamma:t\in[0,1]\mapsto \lambda(t)M+(1-\lambda(t))N
+$$
+forme une fonction continue, à valeurs dans $\mathbb{C}[A]^\times$ (puisque $f(\lambda(t)) \ne 0$ par construction), telle que $\gamma(0) = N$, $\gamma(1) = M$, ce qui conclut sur la connexité par arcs, et donc connexité, de $\mathbb{C}[A]^\times$. [□]{.qed}
+
+## Démonstration du théorème
+
+On sait que
+$$
+\exp\left(\mathbb{C}[A] \right)\subseteq \mathbb{C}[A]\cap\mathrm{GL}_n(\mathbb{C}) = \mathbb{C}[A]^\times,
+$$
+donc par connexité, il suffit de montrer que $\exp\left(\mathbb{C}[A] \right)$ est ouvert et fermé non-vide de $\mathbb{C}[A]^\times$. Déjà $I_n = \exp(0)\in\exp(\mathbb{C}[A])$ donc c’est un ensemble non-vide.
+
+Montrons que $\exp(\mathbb{C}[A])$ est ouvert par un théorème d’inversion locale, puisque $\mathrm{D}\exp(0) = \mathrm{id}$, il existe $\mathcal{U},\mathcal{V}$ voisinages respectifs de $0$ et $I_n$ dans $\mathbb{C}[A]$ tels que $\exp:\mathcal{U}\to \mathcal{V}$ forme un $C^1$-difféomorphisme. Alors pour tout $M\in\exp(\mathbb{C}[A])$, $M\mathcal{V} =\{MV,~V\in\mathcal{V}\}$ est un voisinage de $M$ dans $\exp(\mathbb{C}[A]).$ En effet c’est un ouvert par continuité de la multiplication matricielle; contenant $M$ car $I_n\in\mathcal{V}$; inclus dans $\exp(\mathbb{C}[A])$ car si $M=\exp(N)$, $V = \exp(U)$ lorsque $N\in\mathbb{C}[A]$, $U\in\mathcal{U}\subseteq\mathbb{C}[A]$, $NU = UN$ donc $MV = \exp(N+U)\in\exp(\mathbb{C}[A])$.
+
+Montrons que $\exp(\mathbb{C}[A])$ est fermé en montrant que son complémentaire est ouvert, via
+$$
+\mathbb{C}[A]^\times\setminus \exp(\mathbb{C}[A]) = \bigcup_{M\in\mathbb{C}[A]^\times\setminus \exp(\mathbb{C}[A]) } M\exp(\mathbb{C}[A]).
+$$
+Une inclusion est claire car si $M\in\mathbb{C}[A]^\times\setminus \exp(\mathbb{C}[A])$, alors $M = M\exp(0)\in M\exp(\mathbb{C}[A])$. Réciproquement soit $N\in\mathbb{C}[A]$ et $M\in\mathbb{C}[A]^\times\setminus \exp(\mathbb{C}[A])$, alors $M\exp(N) \in\mathbb{C}[A]^\times$ par produit, et si on avait $M\exp(N) = \exp(P)$ où $P\in\mathbb{C}[A]$, on aurait $M = \exp(P-N)\in\exp(\mathbb{C}[A])$ (car $NP = PN$), absurde. Donc $M\exp(N)\in\mathbb{C}[A]^\times\setminus \exp(\mathbb{C}[A])$. Cette réunion quelconque d’ouverts (toujours via continuité de la multiplication matricielle, et car $\exp(\mathbb{C}[A])$ est ouvert par ce qui précède), conclut que $\exp(\mathbb{C}[A]) = \mathbb{C}[A]^\times$ par connexité.
+
+**Images de l’exponentielle**: on a $\exp(\mathcal{M}_n(\mathbb{C}))\subseteq \mathrm{GL}_n(\mathbb{C})$; et si $A\in\mathrm{GL}_n(\mathbb{C})$, on a $A\in\mathbb{C}[A]^\times$, donc il existe $B\in\mathbb{C}[A]$ tel que $A= \exp(B)$, et $\exp(\mathcal{M}_n(\mathbb{C})) = \mathrm{GL}_n(\mathbb{C})$. Si $A\in\mathcal{M}_n(\mathbb{R})$, alors $\exp(A) = \exp(A/2)^2\in\{M^2,~M\in\mathrm{GL}_n(\mathbb{R})\}$; et si $M\in\mathrm{GL}_n(\mathbb{R})$, alors $M\in\mathbb{C}[M]^\times$, soit $M = \exp\left(P(M) \right)$ où $P\in\mathbb{C}[X]$, puis $M = \exp\left(\overline{P}(M) \right)$ donc $M^2 = \exp\left((P+\overline{P})(M) \right)\in\exp(\mathcal{M}_n(\mathbb{R}))$. [□]{.qed}
+
+## Remarques
+
+A priori on n’a pas $\exp(\mathbb{R}[A]) = \mathbb{R}[A]^\times$ cf. $A=I_n$, on a $\mathbb{R}[A]^\times = \mathbb{R}^*I_n$ et $\exp(\mathbb{R}[A]) = \mathbb{R}_+^*I_n$. On n’a pas $\exp(\mathcal{M}_n(\mathbb{R})) = \mathrm{GL}_n^+(\mathbb{R})$, cf. $\begin{bmatrix}-1 & 1 \\ 0 & -1\end{bmatrix}$. Est-ce que l’exponentielle matricielle est injective $\mathcal{M}_n(\mathbb{C})\to\mathrm{GL}_n(\mathbb{C})$ ? Non, cf. $\exp(2ikI_n) = I_n$ pour tout $k\in\mathbb{Z}.$
+
+## Références
+
+- Zavidovique, *Un max de maths*, p. 48.

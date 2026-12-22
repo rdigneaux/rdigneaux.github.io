@@ -1,0 +1,48 @@
+# Dimension du commutant
+
+::: {.theoreme}
+**Théorème.** *Soit $\mathbb{K}$ un corps, et si $A\in\mathcal{M}_n(\mathbb{K})$, $\mathcal{C}_{\mathbb{K}}(A) = \{X\in\mathcal{M}_n(\mathbb{K}),~AX = XA\}$ le commutant de $A$. Alors $\dim \mathcal{C}_{\mathbb{K}}(A) \geq n$, et de plus, on a $\mathcal{C}_{\mathbb{K}}(A) = \mathbb{K}[A]$ si et seulement si $A$ est cyclique.*
+:::
+
+## Démonstration
+
+**Démontrons le résultat sur un cas particulier**: supposons que $A$ trigonalisable, c’est-à-dire $A = PTP^{-1}$, $P\in\mathrm{GL}_n(\mathbb{K})$ et $T\in\mathcal{T}_n^+(\mathbb{K})$. On a $AX=XA$ si et seulement si $PTP^{-1}X = XPTP^{-1}$ si et seulement si $P^{-1}XP\in\mathcal{C}_{\mathbb{K}}(T)$, de sorte que $\dim\mathcal{C}_{\mathbb{K}}(T) = \dim\mathcal{C}_{\mathbb{K}}(A),$ puisque $X\mapsto P^{-1}XP$ est un isomorphisme. Il s’agit donc de résoudre l’équation
+$$
+TX-XT = 0,
+$$
+d’inconnue $X\in\mathcal{M}_n(\mathbb{K}).$ Si $X\in\mathcal{T}_n^+(\mathbb{K})$, alors $TX-XT\in\mathcal{T}_n^+(\mathbb{K})$, et l’équation $TX-XT=0$ forme donc un système de $\frac{n(n+1)}{2}$ équations. Les équations données par les coefficients diagonaux étant toujours vérifiées, cela fournit donc $\frac{n(n+1)}{2}-n$ équations, pour $\frac{n(n+1)}{2}$ inconnues. Ainsi,
+$$
+\dim\mathcal{C}_{\mathbb{K}}(A) = \dim\mathcal{C}_{\mathbb{K}}(T)\geq \dim\mathcal{C}_{\mathbb{K}}(T)\cap\mathcal{T}_n^+(\mathbb{K}) \geq n.
+$$
+
+En effet, un système à $M$ équations et $N$ inconnnues est le noyau d’une matrice de taille $M\times N$. Le rang d’une telle matrice est $\leq \min(M,N)$, donc la dimension de son noyau est $\geq N -\min(M,N)$.
+
+**Démontrons le résultat dans le cas général**: soit $A$ quelconque, a priori non-trigonalisable. Soit $\mathbb{L}$ une extension de $\mathbb{K}$ où $\chi _A$ est scindé, par exemple le corps de décomposition de $\chi _A$. Par ce qui précède, on sait que $\dim_{\mathbb{L}}\mathcal{C}_{\mathbb{L}}(A)\geq n.$ Il reste à transporter ce résultat sur $\mathcal{C}_{\mathbb{K}}(A).$ Posons $\varphi_{\mathbb{L}}: X\in\mathcal{M}_n(\mathbb{L})\mapsto AX-XA\in\mathcal{M}_n(\mathbb{L})$ et de même pour $\varphi_{\mathbb{K}}.$ Ces applications sont linéaires, on peut donc les représenter par des matrices, toutes deux dans $\mathcal{M}_{n^2}(\mathbb{L})$, et elles ont les mêmes coeff. En particulier $\mathrm{rg}_{\mathbb{L}}\varphi_{\mathbb{L}}=\mathrm{rg}_{\mathbb{L}}\varphi_{\mathbb{K}}$. De plus $\mathrm{rg}_{\mathbb{L}}\varphi_{\mathbb{K}}= \mathrm{rg}_{\mathbb{K}}\varphi_{\mathbb{K}}$ par invariance du rang par extension de corps, par exemple via la caractérisation par les mineurs. Par théorème du rang il vient
+$$
+\mathrm{rg}_{\mathbb{L}}\varphi_{\mathbb{L}}+\dim_{\mathbb{L}}\mathcal{C}_{\mathbb{L}}(A)= n^2 = \mathrm{rg}_{\mathbb{K}}\varphi_{\mathbb{K}}+\dim_{\mathbb{K}}\mathcal{C}_{\mathbb{K}}(A),
+$$
+c’est-à-dire
+$$
+\dim_{\mathbb{K}}\mathcal{C}_{\mathbb{K}}(A) = \dim_{\mathbb{L}}\mathcal{C}_{\mathbb{L}}(A)\geq n.
+$$
+
+**Démontrons le second résultat:** on va en déduire que $\mathcal{C}_{\mathbb{K}}(A) = \mathbb{K}[A]$ si et seulement si $\chi _A = \pi_A.$ Supposons $\mathcal{C}_{\mathbb{K}}(A) = \mathbb{K}[A]$. On a $\mathbb{K}[A]$ de dimension $\deg\pi_A$ car $\mathbb{K}[A]\cong \mathbb{K}[X]/(\pi_A)$. Ainsi, par le lemme, $\deg\pi_A\geq n$, mais par Cayley-Hamilton, $\deg\pi_A \leq \deg \chi _A =n$ soit $\deg \pi_A = n$. Ces deux polynômes sont de mêmes degré, l’un divise l’autre et ils sont unitaires, soit $\pi_A = \chi _A.$
+
+Réciproquement, si $\pi_A = \chi _A$, alors la matrice est cyclique, c’est-à-dire qu’on dispose de $e\in\mathbb{K}^n$ tel que $(e,Ae,\ldots,A^{n-1}e)$ soit base de $\mathbb{K}^n.$ Alors l’application
+$$
+\left\{ \begin{array}{ccc} \mathcal{C}_{\mathbb{K}}(A) & \to & \mathbb{K}^n\\ X & \mapsto& Xe \end{array} \right.,
+$$
+et linéaire, et même injective, car si $Xe = 0$, alors $A^{k}Xe = XA^{k}e = 0$, donc $X=0$ puisque $(e,\ldots,A^{n-1}e)$ est une base. Cette injection indique
+$$
+n\leq \dim\mathcal{C}_{\mathbb{K}}(A) \leq \dim\mathbb{K}^n = n.
+$$
+Par ailleurs $\dim\mathbb{K}[A] = \deg\pi_A = \deg\chi _A = n$, et comme $\mathbb{K}[A]\subseteq \mathcal{C}_{\mathbb{K}}(A)$, il vient $\mathbb{K}[A] = \mathcal{C}_{\mathbb{K}}(A).$ [□]{.qed}
+
+## Remarques
+
+Les endomorphismes cyclique sont en fait caractérisés par $\pi_A = \chi _A$. C’est trivial à démontrer une fois que l’on sait qu’il existe $x\in E,~\pi_{A,x} = \pi_A$. Pour cela, on écrit $\pi_A = P_1^{r_1}\ldots P_s^{r_s}$, dans la décomposition $E = \bigoplus_i\ker P^{r_i}(u)$, chaque sous-espace vectoriel étant stable par $u$. On prend $x_i\in \ker P^{r_i}(u)$ tel que $P_i^{r_i-1}(u)x_i \ne 0$. Alors $x=x_1+\ldots + x_s$ convient.
+
+## Références
+
+- FGN, *Algèbre 2*, p. 160, p. 147 (endomorphisme cyclique).
+- Gourdon, *Algèbre*, p. 178 (cyclique).

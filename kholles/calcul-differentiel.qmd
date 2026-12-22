@@ -1,0 +1,136 @@
+# Calcul différentiel
+
+## Différentielles et gradients
+
+### 1. Différentielle de l’inversion matricielle
+
+Démontrer que l’application $M \mapsto M^{- 1},\quad \mathrm{GL}_n(\mathbb{R}) \to \mathrm{GL}_n(\mathbb{R})$ est différentiable et calculer sa différentielle. On commencera en $M=I_n$.
+
+### 2. Intégrale du cube d’un polynôme
+
+Démontrer que $P \mapsto \int_0^1{P(t)}^3dt,\quad \mathbb{R}_n[X] \to \mathbb{R}$ est différentiable et calculer sa différentielle.
+
+### 3. Différentielle du déterminant par la comatrice
+
+On étudie l’application déterminant $\det:\mathfrak{M}_n(\mathbb{R}) \to \mathbb{R}$.
+
+1. Justifier que l’application $\det$ est différentiable.
+
+2. Calculer la différentielle de $\det$ en $I_n$ puis en toute matrice $M$ inversible.
+
+3. En introduisant la comatrice de $M$, exprimer la différentielle de l’application $\det$ en tout $M \in \mathfrak{M}_n(\mathbb{R})$. Pour le produit scalaire canonique de $\mathfrak{M}_n(\mathbb{R})$, quel est le gradient de $\det$ ?
+
+### 4. Différentielle du déterminant par les dérivées partielles
+
+On étudie l’application déterminant $\det:\mathfrak{M}_n(\mathbb{R}) \to \mathbb{R}$.
+
+1. Justifier que l’application $\det$ est différentiable.
+
+2. Calculer la différentielle de $\det$ en évaluant ses dérivées partielles.
+
+3. Pour le produit scalaire canonique de $\mathfrak{M}_n(\mathbb{R})$, quel est le gradient de $\det$ ?
+
+### 5. Règle de la chaîne
+
+Soit $f:\mathbb{R}^2 \to \mathbb{R}$ de classe $\mathcal{C}^1$. Calculer successivement les dérivées partielles des fonctions suivantes :
+
+1. $g(x,y)=f(y,x)$,
+
+2. $g(x)=f(x,x)$,
+
+3. $g(x,y)=f\left(y,f(x,x)\right)$,
+
+4. $g(x)=f\left(x,f(x,x)\right)$.
+
+### 6. Différentielle de l’exponentielle matricielle
+
+Déterminer une formule intégrale pour la différentielle de l’application $\exp:\mathfrak{M}_n(\mathbb{R}) \to \mathfrak{M}_n(\mathbb{R})$. On commencera par dériver puis intégrer sur $[0,1]$ la fonction $t \mapsto e^{t(A+H)}e^{(1-t)A}$.
+
+### 7. Gradient de la norme euclidienne
+
+Soit $E$ un espace euclidien. Déterminer où l’application $x \in E \mapsto \left\| x \right\|_2$ est différentiable. Préciser en ces points le vecteur gradient.
+
+## Continuité et dérivées directionnelles
+
+### 8. Singularité oscillante à l’origine
+
+Soit $f:\mathbb{R}^2 \to \mathbb{R}$ définie par
+$$
+f(x,y)=\begin{cases} xy\sin(\frac{1}{x^2+y^2})\text{ si }(x,y) \neq (0,0) \\ 0\text{ sinon} \end{cases}.
+$$
+
+1. Démontrer que $f$ est continue.
+
+2. $f$ a-t-elle des dérivées directionnelles en $(0,0)$ ?
+
+3. $\partial_xf$ et $\partial_yf$ sont-elles continues ? $f$ est-elle différentiable ?
+
+### 9. Puissance du produit des coordonnées
+
+Déterminer pour quelles valeurs de $\alpha>0$ la fonction
+$$
+f(x,y)=\begin{cases} \left| {xy} \right|^{\alpha}\text{ si }(x,y) \neq (0,0) \\ 0\text{ sinon} \end{cases}
+$$
+est continue sur $\mathbb{R}^2$, puis différentiable sur $\mathbb{R}^2$.
+
+### 10. Dérivées directionnelles sans continuité
+
+Vérifier que les deux fonctions suivantes admettent des dérivées suivant toute direction en $(0,0)$ mais sans y être continues.
+
+1. $$
+   f(x,y)=\begin{cases} y^2\log|x|\text{ si }x \neq 0\text{ ,} \\ 0\text{ sinon}. \end{cases}.
+   $$
+
+2. $$
+   g(x,y)=\begin{cases} \frac{x^2y}{x^4+y^2}\text{ si }x \neq 0\text{ ,} \\ 0\text{ sinon}. \end{cases}.
+   $$
+
+## Changements de variables et équations
+
+### 11. Équation de transport homogène
+
+Si $\alpha \in \mathbb{R}$, chercher les fonctions $f:\mathbb{R}^2 \to \mathbb{R}$ de classe $\mathcal{C}^1$ vérifiant
+$$
+\frac{\partial f}{\partial x}-\alpha\frac{\partial f}{\partial y}=0.
+$$
+
+### 12. Identité d’Euler et homogénéité
+
+Soit $f:\mathbb{R}^2 \to \mathbb{R}$ différentiable, et homogène de degré $n \in \mathbb{N}$ i.e.
+$$
+\forall(x,y) \in \mathbb{R}^2,\quad f(tx,ty)=t^nf(x,y).
+$$
+
+1. Démontrer que
+   $$
+   x\quad \frac{\partial f}{\partial x}+y\quad \frac{\partial f}{\partial y}=nf.
+   $$
+
+2. Si $n \geq 1$, démontrer que les dérivées partielles de $f$ sont homogènes. On précisera le degré d’homogénéité.
+
+### 13. Équation de transport avec second membre
+
+Trouver la forme générale des fonctions $g:\mathbb{R}^2 \to \mathbb{R}$ de classe $\mathcal{C}^1$ vérifiant, pour $\alpha \in \mathbb{R}$ fixé,
+$$
+\frac{\partial g}{\partial x}-\frac{\partial g}{\partial y}=\alpha.
+$$
+On utilisera le changement de variable donné par
+$$
+f(u,v)=g\left(\frac{u+v}{2},\frac{v-u}{2}\right).
+$$
+
+### 14. Équation des ondes
+
+Si $c \neq 0$, chercher les fonctions $f:\mathbb{R}^2 \to \mathbb{R}$ de classe $\mathcal{C}^2$ vérifiant
+$$
+c^2\frac{\partial^2f}{\partial x^2}=\frac{\partial^2f}{\partial t^2}.
+$$
+On pourra utiliser un changement de variable $(u,v)=(x+at,x+bt)$.
+
+### 15. Laplacien en coordonnées polaires
+
+Soit $f:\mathbb{R}^2 \to \mathbb{R}$ de classe $\mathcal{C}^2$, et $g(r,\theta)=f\left(r\cos(\theta),r\sin(\theta)\right)$. Justifier que $g$ est de classe $\mathcal{C}^2$ et exprimer
+$$
+\Delta f := \frac{\partial^2f}{\partial x^2}+\frac{\partial^2f}{\partial y^2}
+$$
+pour $r>0$ en fonction des dérivées partielles de $g$.

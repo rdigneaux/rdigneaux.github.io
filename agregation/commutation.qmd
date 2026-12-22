@@ -1,0 +1,43 @@
+# Probabilité que deux éléments d’un groupe commutent
+
+::: {.theoreme}
+**Proposition.** *Soit $G$ un groupe fini non-abélien, de cardinal $n$. La probabilité $p$ que deux éléments choisis uniformément et indépendamment dans $G$ commutent est inférieure ou égale à $\frac{5}{8}$. Si on note $k$ le nombre de classes de conjugaisons dans $G$, alors cette probabilité vaut $\frac{k}{n}$.*
+
+**Application.** La probabilité que deux matrices de $\mathrm{GL}_2(\mathbb{F}_q)$ commutent est $\frac{1}{q^2-q}.$
+:::
+
+## Démonstration de la proposition
+
+Soit $K = \{(g,h)\in G^2,~gh=hg\} = \bigsqcup_{g\in G}\{g\}\times C_g,$ où $C_g\leq G$ est le commutant de $g$. Notons $Z(G)$ le centre de $G$, $z$ son cardinal. Si $g\in Z(G)$, alors $C_g = G$. Sinon, $C_g$ est un sous-groupe de $G$, distinct de $G$, soit par Lagrange, $|C_g|\leq \frac{n}{2}.$ Ainsi
+$$
+|K| = \sum_{g\in Z(G)}|G|+\sum_{g\not\in Z(G)}|C_g|\leq n z+(n-z)\frac{n}{2} = \frac{n^2}{2}+\frac{nz}{2}.
+$$
+
+Or $Z(G)$ est un sous-groupe distingué de $G$, donc $G/Z(G)$ est un groupe, et s’il était de cardinal inférieur à 3, il serait cyclique, et $G$ serait abélien. Ainsi $|G/Z(G)|=\frac{n}{z}\geq 4$, d’où
+$$
+|K|\leq \frac{n^2}{2}+\frac{n^2}{8} = \frac{5n^2}{8},~\mathrm{et}~p \leq \frac{5}{8}.
+$$
+
+Considérons l’action de $G$ sur lui-même donné par la conjugaison: $g\cdot h := ghg^{-1}.$ Par la formule de Burnside, le nombre $k$ de classes de conjugaisons vaut donc $\frac{1}{n}\sum_{g\in G}|\mathrm{Fix}(g)|,$ mais ici $\mathrm{Fix}(g) = \{h\in G, gh=hg\} = C_g$, ce qui indique bien que la probabilité voulue vaut $p = \frac{k}{n}.$
+
+Il s’agit de compter les classes d’équivalences dans $\mathrm{GL}_2(\mathbb{F}_q)$. C’est de la réduction !
+
+Les matrices diagonalisables: semblables à $\begin{bmatrix} \lambda & 0 \\ 0 &\mu \end{bmatrix}$ où $\lambda,\mu$ sont dans $\mathbb{F}_q^*$. Soit $\lambda = \mu$, auquel cas cela fournit $(q-1)$ classes distinctes, soit $\lambda\ne\mu$ et cela en fournit $\binom{q-1}{2} = \frac{(q-1)(q-2)}{2}$.
+
+Les matrices trigonalisables (non diagonalisables): semblables à $\begin{bmatrix}\lambda & \epsilon \\ 0 & \lambda\end{bmatrix}\sim\begin{bmatrix}\lambda & 1 \\0 & \lambda\end{bmatrix}$, où $\lambda\in\mathbb{F}_q^*$, ce qui fournit $(q-1)$ classes distinctes.
+
+Pour les dernières matrices, ce sont exactement les matrices dont le polynômes caractéristique est irréductible. Or, deux matrices de taille $2\times2$ ayant même polynôme caractéristique sont semblables, car si $\chi _A = X^2+bX+c$ est irréductible, un peu de réduction donne $A\sim \begin{bmatrix}0& -c \\ 1 & -b\end{bmatrix}$. Il suffit de dénombrer de tels polynômes, et il y en a $q^2-q-\frac{q(q-1)}{2}=\frac{q(q-1)}{2}$, en comptant le nombre de polynômes scindés sur $\mathbb{F}_q.$
+
+On a trouvé $q^2-1$ classes distinctes, finalement la probabilité vaut
+$$
+p = \frac{q^2-1}{(q^2-1)(q^2-q)} = \frac{1}{q^2-q}.
+$$
+[□]{.qed}
+
+## Remarques
+
+Savoir démontrer la formule de Burnside, ce qui se fait en dénombrant de deux manières différentes l’ensemble $\{(g,x)\in G\times X,~g\cdot x = x\}.$ L’égalité est atteinte pour $D_8=\{\mathrm{id},r,r^2,r^3,s,sr,sr^2,sr^3\}$, les classes étant $\{id\},\{r,r^3\},\{r^2\},\{s,sr^2\},\{sr,sr^3\}$. Pour s’occuper: même question pour $\mathcal{SL}_2(\mathbb{F}_q)$ ? Quelle partie bloque pour $n\geq3$ ?
+
+## Références
+
+- Caldero, *Carnet de voyage en Analystan*, p. 241.

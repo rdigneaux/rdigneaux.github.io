@@ -1,0 +1,53 @@
+# Lemme de Morse
+
+::: {.theoreme}
+**Théorème.** *Soit $f:U\to\mathbb{R}$, de classe $C^3$, sur un ouvert $U\subseteq\mathbb{R}^n$ contenant $0.$ Supposons que $0$ est un point critique, c’est-à-dire $Df(0) = 0$, et que $D^2f(0)$ soit non-dégénérée, de signature $(p,n-p)$. Alors il existe $\varphi$ un $C^1$-difféomorphisme entre deux voisinages de $0$ dans $\mathbb{R}^n$ tel que $\varphi(0) = 0$ et, si $u=\varphi(x)$,*
+
+$$
+f(x)-f(0) = u_1^2+\ldots+u_p^2-u_{p+1}^2-\ldots-u_n^2.
+$$
+:::
+
+## Préliminaires
+
+**Lemme.** *Soit $A\in\mathrm{S}_n(\mathbb{R})\cap\mathrm{GL}_n(\mathbb{R})$, alors il existe un voisinage $\mathcal{V}$ de $A$ et $\rho:\mathcal{V}\to \mathrm{GL}_n(\mathbb{R})$, de classe $C^1$, tel que pour tout $M\in \mathcal{V}$, on ait $M = \rho(M)^\top A\rho(M)$.*
+
+*Preuve.* En effet, soit $\varphi:M\in\mathcal{M}_n(\mathbb{R})\mapsto M^\top AM$.
+Cette application est polynomiale donc $C^1$. On a
+$$
+D\varphi(I_n)M = (AM)^\top +AM = 2\mathrm{Sym}(AM)\in\mathrm{S}_n(\mathbb{R}).
+$$
+Ainsi $\ker D\varphi(I_n) = A^{-1}\mathcal{A}_n(\mathbb{R})$, et $D\varphi(I_n)$ est surjective dans $\mathrm{S}_n(\mathbb{R})$, puisque pour tout $M\in\mathrm{S}_n(\mathbb{R})$, on a $D\varphi(I_n)(2^{-1}A^{-1}M) = M$. On souhaite appliquer le TIL, donc posons $F=A^{-1}\mathrm{S}_n(\mathbb{R})$ (contient bien $I_n$), de sorte que restreindre $\varphi$ à $F$ rende $D\varphi(I_n)$ injective, et donc bijective. Par TIL, il existe un voisinage $\mathcal{U}$ de $I_n$ dans $F$ et $\mathcal{V}$ voisinage de $A$ dans $\mathrm{S}_n(\mathbb{R})$ tel que $\varphi:\mathcal{U}\mapsto \mathcal{V}$ soit un $C^1$-difféomorphisme. Quitte à restreindre le voisinage $\mathcal{U}$, on peut supposer $\mathcal{U}\subseteq \mathrm{GL}_n(\mathbb{R})$. L’application $\rho:= \varphi^{-1}$ convient alors. [□]{.qed}
+
+## Démonstration du théorème
+
+Par formule de Taylor-Lagrange, on a pour tout $x$
+$$
+f(x) =f(0)+Df(0)(x)+\int_{0}^1(1-t)D^2f(tx)(x,x)\mathrm{d} t =x^\top Q(x)x,
+$$
+où on a posé
+$$
+Q(x) = \int_0^1(1-t)D^2f(tx)\mathrm{d} t.
+$$
+$Q$ forme une fonction $C^1$, telle que $Q(0) = 2^{-1}D^2f(0)\in\mathrm{S}_n(\mathbb{R})\cap\mathrm{GL}_n(\mathbb{R})$ car non-dégénérée. En particulier, on peut appliquer le lemme, et il existe un voisinage $\mathcal{V}$ de $Q(0)$ dans $\mathrm{S}_n(\mathbb{R})$, et $\rho:\mathcal{V}\to\mathrm{GL}_n(\mathbb{R})$ de classe $C^1$ telle que pour tout $M\in \mathcal{V}$, on ait $M = \rho(M)^\top Q(0)\rho(M)$. Par continuité de $Q$, il existe un voisinage $\mathcal{W}$ de $0$ dans $\mathbb{R}^n$ tel que $\mathcal{W}\subseteq Q^{-1}(\mathcal{V})$. Pour tout $x\in \mathcal{W}$, $Q(x)\in \mathcal{V}$ et donc, si $M(x) = \rho(Q(x))$, on a
+$$
+Q(x) = M(x)^\top Q(0)M(x).
+$$
+D’autre part, par réduction des formes quadratiques dans $\mathbb{R}^n$, il existe $A\in\mathrm{GL}_n(\mathbb{R})$ tel que
+$$
+Q(0) = A^\top \begin{bmatrix}I_p & 0 \\ 0 & -I_{n-p}\end{bmatrix}A.
+$$
+Finalement, en posant $\varphi(x) = AM(x)x$, on a
+$$
+f(x) -f(0) =\varphi(x)^\top \begin{bmatrix}I_p & 0 \\ 0 & -I_{n-p}\end{bmatrix}\varphi(x).
+$$
+
+De plus $\varphi$ définit bien un $C^1$-difféomorphismes entre deux voisinages de $0$ dans $\mathbb{R}^n$, par application du théorème d’inversion locale. En effet, cette fonction est de classe $C^1$ par composition (car $f$ est $C^3$), et on a $M(h) = M(0)+DM(0)h+\mathcal{o}(h)$, d’où $\varphi(h) = AM(0)(h)+\mathcal{o}(h)$, soit $D\varphi(0) = AM(0)\in\mathrm{GL}_n(\mathbb{R})$. [□]{.qed}
+
+## Remarques
+
+Utilité de $f\in C^3$ ? A la toute fin, pour vérifier que $\varphi$ est $C^1$ via un TIL. Justifier le calcul de la différentielle dans le lemme (penser à prendre une norme sous-multiplicative, par exemple induite). Des applications ? La stabilité d’un système différentiel, cf. Bernis/Bernis.
+
+## Références
+
+- Rouvière, *Calcul différentiel*, p. 209, p. 354.

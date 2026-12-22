@@ -1,0 +1,21 @@
+travaux:
+  - auteurs: David Dereudre, Rafaël Digneaux, Benoît Henry
+    titre: Higher-order DLR equations and (non)-number-rigidity for long-range Gibbs point processes
+  - auteurs: Rafaël Digneaux
+    titre: The 1D Coulomb gas as a perturbed lattice
+activites:
+  - fr: Rapporteur pour l’Electronic Journal of Probability.
+    en: Referee for the Electronic Journal of Probability.
+  - fr: Déplacement scientifique au Vietnam prévu en 2027, financé par le Graduate Programme Lille.
+    en: Research visit to Vietnam planned for 2027, funded by the Graduate Programme Lille.
+volumes:
+  2026–27: {fr: Service en cours, en: In progress}
+  2025–26: 64 h
+  2024–25: 64 h
+  2023–24: {fr: Environ 50 h, en: Around 50 h}
+langues:
+  - fr: Anglais C2 — Cambridge Exam (2021)
+    en: English C2 — Cambridge Exam (2021)
+  - fr: Anglais scientifique — Scientific Writing Assessment Program (2022)
+    en: Scientific English — Scientific Writing Assessment Program (2022)
+outils: LaTeX, Beamer, Typst, Python, R, Git, MATLAB

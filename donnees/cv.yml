@@ -1,0 +1,99 @@
+- annee: 2024–
+  section: recherche
+  fr: Doctorat en mathématiques
+  en: PhD in Mathematics
+  lieu: Laboratoire Paul Painlevé, Université de Lille
+  detail_fr: Direction de David Dereudre
+  detail_en: Supervised by David Dereudre
+  sujet_fr: Rigidité des gaz de Riesz et réseaux perturbés dépendants
+  sujet_en: Rigidity of Riesz gases and dependent perturbed lattices
+  notes_fr:
+    - Probabilités, physique statistique et processus ponctuels
+    - Contrat doctoral spécifique normalien (CDSN), ENS Paris-Saclay
+    - Soutenance prévue à l’été 2027
+  notes_en:
+    - Probability, statistical physics and point processes
+    - Doctoral fellowship (CDSN), ENS Paris-Saclay
+    - Defence expected in summer 2027
+  annee_fr: 2024–présent
+  annee_en: 2024–present
+  sous_fr: Université de Lille, laboratoire Paul Painlevé
+  sous_en: Université de Lille, Laboratoire Paul Painlevé
+
+- annee: 2024
+  section: recherche
+  fr: Stage de M2 (4 mois)
+  en: Master’s research internship (4 months)
+  lieu: Université de Lille
+  detail_fr: Direction de David Dereudre
+  detail_en: Supervised by David Dereudre
+  sujet_fr: Rigidité des gaz de Riesz
+  sujet_en: Rigidity of Riesz gases
+  web: false
+
+- annee: 2022
+  section: recherche
+  fr: Stage de M1 (3 mois)
+  en: Master’s research internship (3 months)
+  lieu: Montréal
+  detail_fr: Direction d’Alexander Fribergh
+  detail_en: Supervised by Alexander Fribergh
+  sujet_fr: Marche aléatoire biaisée en milieu aléatoire
+  sujet_en: Biased random walk in random environment
+  web: false
+
+- annee: 2025
+  fr: Diplôme de l’ENS Paris-Saclay
+  en: ENS Paris-Saclay diploma
+  periode: 2020–2025
+  court_fr: École normale supérieure Paris-Saclay
+  court_en: École normale supérieure Paris-Saclay
+  sous_fr: Admission sur concours, filière MP
+  sous_en: Admission by competitive examination, mathematics and physics track
+
+- annee: 2023–24
+  fr: M2 Mathématiques de l’aléatoire
+  en: Master’s degree in probability and statistics
+  lieu: Université Paris-Saclay, Orsay
+  web: false
+
+- annee: 2023
+  fr: Agrégation externe de mathématiques, 13ᵉ rang
+  en: Agrégation in mathematics, ranked 13th nationally
+  lieu: ENS Paris-Saclay
+  detail_fr: Option A, probabilités et statistiques
+  detail_en: Track A, probability and statistics
+  court_fr: Agrégation externe de mathématiques — 13ᵉ
+  court_en: Agrégation in mathematics — ranked 13th nationally
+  sous_fr: Option probabilités et statistiques
+  sous_en: Probability and statistics track
+
+- annee: 2021–22
+  fr: M1 Jacques Hadamard
+  en: Jacques Hadamard Master’s programme (first year)
+  lieu: École polytechnique, Orsay, ENS Paris-Saclay
+  web: false
+
+- annee: 2020–21
+  fr: L3 de mathématiques
+  en: Bachelor’s degree in mathematics
+  lieu: ENS Paris-Saclay
+  web: false
+
+- annee: 2020
+  web: false
+  fr: Admission à l’ENS Paris-Saclay, concours mathématiques-physique
+  en: Admission to ENS Paris-Saclay through the mathematics and physics entrance exam
+
+- annee: 2018–20
+  titre: MPSI–MP*
+  lieu: Lycée Montaigne, Bordeaux
+  periode: 2018–2020
+  court_fr: Classes préparatoires MPSI – MP*
+  court_en: Preparatory classes (MPSI – MP*)
+
+- annee: 2018
+  web: false
+  fr: Baccalauréat série S
+  en: French scientific baccalauréat
+  lieu: Lycée Gustave Eiffel, Bordeaux

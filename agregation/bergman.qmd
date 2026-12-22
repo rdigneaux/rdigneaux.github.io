@@ -1,0 +1,77 @@
+# Espace de Bergman
+
+::: {.theoreme}
+**Théorème.** *Soit $\mathcal{B}(\Omega) = \mathcal{H}(\Omega)\cap L^2(\Omega)$ l’espace de Bergman sur $\Omega$ ouvert connexe de $\mathbb{C}.$ Alors $\mathcal{B}(\Omega)$ est un espace de Hilbert pour le produit scalaire $L^2$.*
+
+*Lorsque $\Omega = D(0,1)$, on a une base hilbertienne $(e_n)_{n\in\mathbb{N}}$ de $\mathcal{B}(\Omega)$ définie par $e_n(z) = \sqrt{\frac{n+1}{\pi}}z^n.$*
+:::
+
+## Préliminaires
+
+$L^2$ est entendu au sens $\mathbb{C}\cong \mathbb{R}^2$, i.e. il faut $\int_\Omega \left|f(x+iy)\right|^2\mathrm{d} x\mathrm{d} y <+\infty,$ et le produit scalaire est donné par $\left\langle f \big\vert g \right\rangle = \int_\Omega f(x+iy)\overline{g(x+iy)}\mathrm{d} x \mathrm{d} y.$
+
+**Lemme.** *Montrons que la norme infinie sur un compact est dominée par la norme $L^2$ sur $\Omega$.*
+
+*Preuve.* Pour tout compact $K\subseteq \Omega$, on a $d=d(K,\Omega^C)>0$ (la distance entre un fermé et un compact est atteinte, et ici ils sont disjoints). Fixons $r\leq \rho < d$, $a\in K$. On a $D(a,r) \subseteq \Omega$, et la formule de la moyenne donne:
+$$
+f(a) = \frac{1}{2\pi}\int_0^{2\pi}f(a+re^{i\theta})\mathrm{d} \theta.
+$$
+
+Ainsi en multipliant par $r\leq \rho$ et en intégrant sur $[0,\rho]$, par changement polaire:
+$$
+\frac{\rho^2}{2}f(a) = \frac{1}{2\pi}\int_{D(a,\rho)}f(x+iy)\mathrm{d} x\mathrm{d} y.
+$$
+On en déduit par inégalité de Cauchy-Schwarz, puis pour $\rho\to d^{-}$:
+
+$$
+\left\lVert f\right\rVert _{\infty,K} \leq \frac{1}{\sqrt{\pi}d}\left\lVert f\right\rVert _{L^2}.
+$$
+[□]{.qed}
+
+## Démonstration du théorème
+
+Il faut montrer la complétude de $\mathcal{B}(\Omega)$. Soit $(f_n)$ suite de Cauchy, de $\mathcal{B}(\Omega)$. Par le lemme, la suite $(f_n)$ est de Cauchy pour la norme uniforme, sur tout compact. Ainsi $f_n\to f$ simplement, et même uniformément sur les compacts. Par théorème de Weierstrass, $f$ est donc holomorphe.
+
+Par ailleurs, par théorème de Riesz-Fischer, $L^2(\Omega)$ est complet, donc $\left\lVert f_n-g\right\rVert _{L^2}\to 0$ pour $g\in L^2(\Omega)$, et plus précisément on a convergence simple sur une sous-suite, c’est-à-dire $f_{\phi(n)}\to g$ presque partout. Par unicité de la limite simple, $g =f$ presque partout, en particulier $f\in\mathcal{B}(\Omega)$ et $\left\lVert f_n-f\right\rVert _{L^2}\to 0$.
+
+**Démontrons le résultat sur la base hilbertienne:** sur $\Omega = \mathbb{D}$, montrons que $(e_n)_n$ est orthonormée. Soit $\rho\leq1$, par changement polaire:
+$$
+\left\langle e_n \big\vert e_m \right\rangle _{D(0,\rho)} = \sqrt{\frac{(n+1)(m+1)}{\pi^2}}\int_0^\rho\int_0^{2\pi}r^{m+n+1}e^{i\theta(n-m)}\mathrm{d}\theta\mathrm{d} r = \delta_{m,n}\rho^{2n+2}.
+$$
+On fait ce calcul avec $\rho\leq 1$ car on s’en servira juste après mais pour $\rho=1$, on a $\left\langle e_n \big\vert e_m \right\rangle = \delta_{m,n}$ donc la famille est bienorthonormée.
+
+Il reste à voir que c’est une famille totale. Pour cela, soit $f = \sum_{n=0}^\infty a_nz^n\in\mathcal{B}(\Omega)$ ($f$ étant holomorphe on peut l’écrire sous cette forme). Cette série cvustc, donc si $\rho<1$:
+$$
+\int_{D(0,\rho)}f(z)\overline{e_m(z)}\mathrm{d} x \mathrm{d} y = \sum_{n=0}^\infty a_n\sqrt{\frac{\pi}{n+1}}\left\langle e_n \big\vert e_m \right\rangle _{D(0,\rho)} = a_m\rho^{2n+2}\sqrt{\frac{\pi}{m+1}}.
+$$
+En effet on peut intervertir l’intégrale et la somme puisqu’il y a convergence normale donc uniforme, le tout sur un compact. En utilisant un théorème de convergence dominée:
+$$
+\left\langle f \big\vert e_m \right\rangle = \lim\limits_{\rho\to 1^-}\left\langle f \big\vert e_m \right\rangle _{D(0,\rho)} = a_m\sqrt{\frac{\pi}{m+1}}.
+$$
+Enfin, si $f\in\mathrm{Vect}(e_m)^\perp$, on a $a_m= 0,~\forall m\in\mathbb{N}$ par ce qui précède, et donc $f=0$. On sait que cela suffit à prouver que $\mathrm{Vect}(e_m)$ est dense dans $\mathcal{B}(\Omega)$, ce qui conclut. Par ailleurs on vient de prouver que
+$$
+\left\lVert f\right\rVert _{L^2}^2 = \pi\sum_{m=0}^\infty \frac{\left|a_m\right|^2}{m+1},
+$$
+analogue de la formule de Parseval. [□]{.qed}
+
+## Remarques
+
+On peut trouver $K$ tel que $f(a) = \int_{\mathbb{D}} f(z)K(a,z)\mathrm{d} x\mathrm{d} y$: l’évaluation en $a$ est linéaire continue, donc par théorème de représentation de Riesz, est de la forme $f(a) = \left\langle f \big\vert k_a \right\rangle$. Puis
+$$
+K(a,z) = \overline{k_a(z)} = \sum_{n\geq 0}\left\langle e_n \big\vert k_a \right\rangle e_n(\overline{z}) = \sum_{n\geq0}\frac{n+1}{\pi} a^n\overline{z}^n = \frac{1}{\pi(1-a\overline{z})^2}.
+$$
+On a aussi $K(a,z) = \overline{k_a(z)} = \left\langle k_z \big\vert k_a \right\rangle$, et $K(a,a) = \left\lVert K_a\right\rVert _{L^2}^2 \geq 0$. $K$ est un "noyau de reproduction".
+
+Il faut savoir démontrer le théorème de Weierstrass ! Si la suite de fonctions holomorphes $(f_n)$ cvustc vers $f$, alors $f$ est holomorphe. En effet, soit $\Delta$ un triangle quelconque dans $\Omega$, alors
+$$
+\left|\int_{\partial\Delta} f_n(z)\mathrm{d} z-\int_{\partial\Delta} f(z)\mathrm{d} z\right| \leq L(\partial\Delta)\left\lVert f_n-f\right\rVert _{\infty,\Delta} \to 0.
+$$
+Par théorème de Cauchy, cela donne $\int_{\partial\Delta} f(z)\mathrm{d} z = 0$, et par théorème de Morera, cela conclut.
+
+Pourquoi une famille est totale si et seulement si son orthogonale est réduit à $0$ ? Car le théorème de projection sur un convexe fermé dans un espace de Hilbert $H$ implique que $\overline{F}\oplus F^\perp = H$ pour tout sous-espace vectoriel $F$.
+
+## Références
+
+- Daniel Li, *Analyse fonctionnelle*, p. 66.
+- Bernis/Bernis, *Analyse pour l’agrégation*, p. 122.
+- Quéffelec/Quéffelec, *Analyse complexe*, p. 280.

@@ -1,0 +1,93 @@
+# Inégalité de Hoeffding
+
+::: {.theoreme}
+**Théorème.** *Soit $(X_i)_{i\geq1}$ une suite de variables aléatoires réelles indépendantes et centrées. On suppose que, pour tout $i$, $|X_i|\leq c_i$ presque sûrement, avec $c_i>0$. Soit $S_n = X_1+\ldots+X_n$. Alors
+$$
+\forall t\geq 0,~~ \mathbb{P}[\left|S_n\right|\geq t] \leq 2 \exp\left(-\frac{t^2}{2\sum_{i=1}^nc_i^2} \right).
+$$
+Si de plus $\alpha,\beta>0$ vérifient $\sum_{i=1}^nc_i^2\leq n^{2\alpha-\beta}$, alors on en déduit que presque sûrement*
+$$
+\frac{\left|S_n\right|}{n^\alpha}\to 0.
+$$
+:::
+
+## Démonstration
+
+**Étape 1.** On commence par voir que si $X$ est centrée et $\left|X\right|\leq 1$ presque sûrement, alors
+$$
+\forall \lambda\in\mathbb{R},~~\mathbb{E}\left[e^{\lambda X} \right] \leq e^{\frac{\lambda^2}{2}}.
+$$
+Soit en effet $x\in[-1,1]$, alors on écrit $\lambda x = \frac{1+x}{2}(\lambda)+\frac{1-x}{2}(-\lambda),$ avec $\frac{1\pm x}{2}\in[0,1]$, sommant à $1$. Par convexité de l’exponentielle, on a donc
+$$
+e^{\lambda x}\leq \frac{1+x}{2}e^\lambda+\frac{1-x}{2}e^{-\lambda}.
+$$
+Comme $|X|\leq 1$ presque sûrement et est centrée, par croissance/linéarité de l’espérance, il vient
+$$
+\mathbb{E}\left[e^{\lambda X} \right]\leq \frac{e^\lambda+e^{-\lambda}}{2}.
+$$
+Or on a
+$$
+\frac{e^\lambda+e^{-\lambda}}{2} = \sum_{n}\frac{\lambda^{2n}}{(2n)!} \leq \sum_{n}\frac{(\lambda^2)^n}{2^nn!} = e^{\frac{\lambda^2}{2}}.
+$$
+
+**Étape 2.** Passons à l’inégalité de Hoeffding à proprement parler. Soit $t\geq 0$ fixé, et $\lambda\geq0$ que l’on choisira plus tard. Par inégalité de Markov:
+$$
+\mathbb{P}[S_n\geq t] = \mathbb{P}\left[e^{\lambda S_n}\geq e^{\lambda t} \right]\leq e^{-\lambda t}\mathbb{E}\left[e^{\lambda S_n} \right].
+$$
+Par indépendance des $(X_i)$ et via l’étape 1 appliquée à $\frac{X_i}{c_i}$ on a
+$$
+\mathbb{E}\left[e^{\lambda S_n} \right] = \prod_{i=1}^n\mathbb{E}\left[e^{\lambda c_i \frac{X_i}{c_i}} \right]\leq \exp\left(\frac{\lambda^2\sum_{i=1}^nc_i^2}{2} \right).
+$$
+En optimisant notre majorant $\exp\left(-\lambda t+\frac{\lambda^2\sum_{i=1}^nc_i^2}{2} \right)$ en $\lambda\geq 0$, on voit qu’en prenant $\lambda = \frac{t}{\sum_{i=1}^nc_i^2}$, on parvient à
+$$
+\mathbb{P}\left[S_n\geq t \right] \leq \exp\left(-\frac{t^2}{2\sum_{i=1}^nc_i^2} \right).
+$$
+Enfin remarquons que les $(-X_i)$ vérifiant les mêmes hypothèses que les $(X_i)$ on a la même majoration pour
+$$
+\mathbb{P}\left[S_n\leq -t \right] = \mathbb{P}\left[-S_n\geq t \right],
+$$
+ce qui conclut.
+
+**Étape 3.** Soit $\epsilon>0$. Par l’inégalité de Hoeffding appliquée en $t=\epsilon n^\alpha$, il vient
+$$
+\mathbb{P}\left[\frac{|S_n|}{n^\alpha}\geq \epsilon \right]\leq 2\exp\left(-\frac{\epsilon^2n^{2\alpha}}{2\sum_{i=1}^nc_i^2} \right)\leq 2\exp\left(-\frac{\epsilon^2n^\beta}{2} \right).
+$$
+En particulier comme $\beta>0$, on a $\sum\mathbb{P}\left[\frac{|S_n|}{n^\alpha}\geq \epsilon \right] <+\infty$, et par le premier lemme de Borel-Cantelli, on en conclut que
+$$
+\mathbb{P}\left[\limsup \left\{\frac{|S_n|}{n^\alpha}\geq \epsilon \right\} \right] = 0.
+$$
+Ainsi par réunion dénombrable de négligeables, on a
+$$
+\mathbb{P}\left[\bigcup_{\epsilon\in\mathbb{Q}\cap[0,1]}\bigcap_{N}\bigcup_{n\geq N}\left\{\frac{|S_n|}{n^\alpha}\geq \epsilon \right\} \right]=0,
+$$
+et en passant au complémentaire, on a exactement montré que
+$$
+\mathbb{P}\left[\frac{|S_n|}{n^\alpha}\to 0 \right]=1.
+$$
+[□]{.qed}
+
+## Remarques
+
+Il faut bien sûr savoir démontrer le lemme de Borel-Cantelli, qui est: si $(A_n)$ sont des événements tels que $\sum \mathbb{P}[A_n]<\infty$, alors $\mathbb{P}[\limsup A_n] = 0$ (c’est-à-dire $A_n$ se réalise un nombre fini de fois presque sûrement). En effet par convergence monotone et sous-additivité:
+$$
+\mathbb{P}\left[\limsup A_n \right] = \mathbb{P}\left[\bigcap_N\bigcup_{n\geq N}A_n \right]=\lim_N\mathbb{P}\left[\bigcup_{n\geq N}A_n \right] \leq \lim_N \sum_{n\geq N} \mathbb{P}[A_n] = 0.
+$$
+La valeur de la dernière limite est justifiée par le fait que ce soit le reste d’une série convergente.
+
+Si on veut une application, on prend la marche aléatoire simple sur $\mathbb{Z}$, c’est-à-dire $X_i$ de loi uniforme sur $\left\{\pm 1 \right\},$ avec donc $c_i=1$. Soit $\alpha>\frac{1}{2}$ et $\beta = 2\alpha-1>0$. Alors on a $\sum_{i=1}^n c_i^2 = n = n^{2\alpha-1}$, donc par ce qui précède, on sait que $\frac{|S_n|}{n^\alpha}\to 0$ presque sûrement. Par contre le cas $\alpha =\tfrac{1}{2}$ est le cas critique, puisqu’on peut montrer que
+$$
+\mathbb{P}\left[\limsup \frac{S_n}{\sqrt{n}}=+\infty \right] =\mathbb{P}\left[\liminf \frac{S_n}{\sqrt{n}}=-\infty \right] = 1.
+$$
+Pour cela on écrit:
+$$
+\mathbb{P}\left[\limsup \frac{S_n}{\sqrt{n}}\geq K \right] \geq\mathbb{P}\left[\limsup \left\{\frac{S_n}{\sqrt{n}}\geq K \right\} \right] = \lim_N\mathbb{P}\left[\bigcup_{n\geq N}\left\{\frac{S_n}{\sqrt{n}}\geq K \right\} \right]\geq \lim_N \mathbb{P}\left[\frac{S_N}{\sqrt{N}}\geq K \right].
+$$
+La dernière quantité vaut, par le théorème central limite, $\mathbb{P}\left[G\geq K \right]$, pour $G\sim\mathcal{N}(0,1)$. Comme cette quantité est strictement positive, alors la loi du $0-1$ de Kolmogorov implique que
+$$
+\mathbb{P}\left[\limsup \frac{S_n}{\sqrt{n}}\geq K \right] =1,
+$$
+ce qui conclut.
+
+## Références
+
+- Ouvrard, *Probabilité 2*, p. 133.

@@ -1,0 +1,70 @@
+# Dénombrement de $\mathcal{D}_n(\mathbb{F}_q)$
+
+::: {.theoreme}
+**Théorème.** *Soit $g_n = \left|\mathrm{GL}_n(\mathbb{F}_q)\right|$ et posons $g_0 = 1$. Si $\mathcal{D}_n(\mathbb{F}_q)$ est l’ensemble des matrices diagonalisables de $\mathcal{M}_n(\mathbb{F}_q)$, et $d_n= \left|\mathcal{D}_n(\mathbb{F}_q)\right|$ alors on a
+$$
+d_n= \sum_{m_1+\ldots+m_q = n}\frac{g_n}{g_{m_1}\ldots g_{m_q}},
+$$
+où la somme porte sur l’ensemble des $q$-uplets d’entiers positifs ou nuls dont la somme vaut $n.$*
+:::
+
+**Lemme.** *Si $n\geq1$, $g_n =\prod_{k=0}^{n-1}(q^n-q^k).$*
+
+*Preuve.* On forme la bijection donnant l’équivalence entre base de l’espace vectoriel $\mathbb{F}_q^n$ et matrice inversible dans une base fixée (ici la base canonique de $\mathbb{F}_q^n$) :
+$$
+\left\{\begin{array}{ccc} \{\mathrm{bases~de~ } \mathbb{F}_q^n\} &\to & \mathrm{GL}_n(\mathbb{F}_q) \\ (x_1,\ldots,x_n) & \mapsto & \mathrm{mat}(x_1,\ldots,x_n) \end{array}\right . .
+$$
+
+Il suffit donc de dénombrer les bases de $\mathbb{F}_q^n$. Pour cela on choisit successivement les vecteurs $(x_1,\ldots,x_n)$ de la base. On a $q^n-1$ choix pour $x_1$ (n’importe quel vecteur sauf le vecteur nul), $q^n-q$ choix pour $x_2$ (on enlève $\mathrm{Vect}(x_1)$), puis $q^n -q^2$ choix pour $x_3$ (on enlève $\mathrm{Vect}(x_1,x_2)$), etc. Cela donne bien la formule décrite ci-dessus. [□]{.qed}
+
+## Démonstration du théorème
+
+On considère l’action de conjugaison décrite par
+$$
+\left\{ \begin{array}{ccc} \mathrm{GL}_n(\mathbb{F}_q)\times \mathcal{D}_n(\mathbb{F}_q) & \to & \mathcal{D}_n(\mathbb{F}_q)\\ (P,D) & \mapsto& PDP^{-1} \end{array} \right..
+$$
+Décrivons les orbites pour cette action. Toute matrice de $\mathcal{D}_n(\mathbb{F}_q)$ est semblable à une matrice diagonale par blocs, $D_m:=\mathrm{diag}(\alpha_1 I_{m_1},\ldots,\alpha_q I_{m_q})$, où l’on a noté $\mathbb{F}_q=\{\alpha_1,\ldots,\alpha_q\}$, $m_i\geq 0$ (on s’autorise $0$) entiers tels que $m_1+\ldots+m_q = n$. On note $m= (m_1,\ldots,m_q)$. Ainsi
+$$
+\mathcal{D}_n(\mathbb{F}_q)= \bigcup_{m}\mathrm{Orb}(D_m).
+$$
+
+Par ailleurs cette réunion est disjointe. En effet, si $D_{m'}\in\mathrm{Orb}(D_m)$, alors en particulier
+$$
+\chi _{D_{m'}} = \chi _{D_m} = \prod_{i=1}^q(X-\alpha_i)^{m_i}
+$$
+et donc en particulier $m=m'$ (le polynôme caractéristique est un invariant total pour les matrices diagonalisables). Ainsi, en prenant les cardinaux:
+$$
+d_n = \sum_{m}\left|\mathrm{Orb}(D_m)\right|.
+$$
+
+Mais par ailleurs
+$$
+\left|\mathrm{Orb}(D_m)\right|\left|\mathrm{Stab}(D_m)\right| = \left|\mathrm{GL}_n(\mathbb{F}_q)\right| = g_n.
+$$
+Reste à déterminer $\mathrm{Stab}(D_m) =\{P\in \mathrm{GL}_n(\mathbb{F}_q),~ P D_m = D_mP\}$, qui est donc le commutant de $D_m$. Si $P$ commute avec $D_m$, les sous-espaces propres de $D_m$ sont stables par $P$, de sorte que $P$ est diagonale par blocs, donc de la forme $\mathrm{diag}(P_1,\ldots,P_q)$ où $P_i\in\mathrm{GL}_{m_i}(\mathbb{F}_q)$. Réciproquement, une matrice de cette forme commute bien sûr avec $D_m$. Ainsi
+$$
+\left|\mathrm{Stab}(D_m)\right| = g_{m_1}\ldots g_{m_q},
+$$
+et cela donne la formule voulue. [□]{.qed}
+
+**Bonus de l’équivalent.** *On a l’équivalent $d_n\sim \frac{q^{n^2}}{n!}$ lorsque $q\to+\infty$.*
+
+On voit que $g_n$ est un polynôme en $q$, donc $d_n$ est une fraction rationnelle en $q$. On a $g_k\sim q^{k^2}$ lorsque $q\to +\infty$, son terme dominant. En particulier pour un multi-coefficient $m$, on a
+$$
+\frac{g_n}{g_{m_1}\ldots g_{m_q}} \sim q^{n^2-m_1^2-\ldots-m_q^2}.
+$$
+Ce terme est de degré $n^2-m_1^2-\ldots-m_q^2\leq n^2-m_1-\ldots-m_q = n^2-n$, donc est maximal lorsque $m_i^2=m_i$, c’est-à-dire $m_i\in\{0,1\}$, avec $m_1+\ldots+m_q = n$, donc il y a $n$ termes $(m_i)$ égaux à 1, les autres étant nuls. Il y a $\binom{q}{n}$ termes dans la somme vérifiant cela, donc $d_n$ est équivalent à
+$$
+\binom{q}{n}q^{n^2-n} = \frac{q(q-1)\ldots(q-n+1)}{n!}q^{n^2-n} \sim \frac{q^{n^2}}{n!}.
+$$
+[□]{.qed}
+
+## Remarques
+
+En particulier, la probabilité qu’une matrice de $\mathcal{M}_n(\mathbb{F}_q)$ choisie au hasard soit diagonalisable est environ $\frac{1}{n!}$ lorsque le corps est grand. En fait, il y a pas tant de matrices diagonalisables que ça ! Lorsque $\mathbb{K} = \mathbb{C}$, ça forme un ensemble dense.
+
+Par ailleurs et plus précisément, $d_n$ est un polynôme en $q$: notons $d_n =\frac{A}{B}$, $A,B\in\mathbb{Z}[X]$. Comme $B$ est unitaire, on peut toujours diviser dans $\mathbb{Z}[X]$: $A = BQ+R$, soit $\frac{A}{B}= Q +\frac{R}{B}.$ Alors $\frac{R}{B}$ ne prend que des valeurs entières, et tend vers $0$ en $+\infty$ (puisque $\deg\frac{R}{B}\leq -1$). En particulier $\frac{R}{B} = 0$.
+
+## Références
+
+- Rombaldi, *Algèbre et géométrie*, p. 150.

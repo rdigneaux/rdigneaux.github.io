@@ -1,0 +1,196 @@
+# Oraux blancs
+
+Chaque planche comporte deux exercices. Certains reviennent dans plusieurs sujets, associés à un exercice différent.
+
+::: {.raccourcis}
+[Planche 1](#oraux-blancs/planche-1) [Planche 2](#oraux-blancs/planche-2) [Planche 3](#oraux-blancs/planche-3) [Planche 4](#oraux-blancs/planche-4) [Planche 5](#oraux-blancs/planche-5) [Planche 6](#oraux-blancs/planche-6) [Planche 7](#oraux-blancs/planche-7) [Planche 8](#oraux-blancs/planche-8) [Planche 9](#oraux-blancs/planche-9)
+:::
+
+## Planche 1
+
+### Exercice 1
+
+Soient $n\in\mathbb N^*$ et $A,B\in\mathfrak M_n(\mathbb C)$. On suppose que $B$ est nilpotente et que $AB=BA$.
+
+1. Si $A$ est inversible, démontrer que $A^{-1}B$ est nilpotente et que $\det(A+B)=\det A$.
+2. On ne suppose plus $A$ inversible. Démontrer que $\chi_{A+B}=\chi_A$.
+
+### Exercice 2
+
+Un générateur tire successivement, indépendamment et uniformément des entiers entre $1$ et $n$. On note $X$ le rang du premier tirage donnant un entier déjà obtenu.
+
+1. Déterminer la loi de $X$.
+2. Quelle est la valeur la plus probable de $X$ ?
+
+## Planche 2
+
+### Exercice 1
+
+Soit $x\in{]}-1,1{[}$. Démontrer que
+$$
+\sum_{k=1}^{+\infty}\frac{x^k}{1-x^k}
+=\sum_{n=1}^{+\infty}a_nx^n
+$$
+et identifier les coefficients $a_n$.
+
+### Exercice 2
+
+Soient $a_1,\ldots,a_n$ et $b_1,\ldots,b_n$ des nombres complexes tels que $a_i+b_j\ne0$ pour tous $i,j$. Trouver et démontrer une formule pour le déterminant de la matrice
+$$
+\left(\frac{1}{a_i+b_j}\right)_{1\le i,j\le n}.
+$$
+
+## Planche 3
+
+### Exercice 1
+
+Pour $x$ réel, on considère
+$$
+\Gamma(x)=\int_0^{+\infty}e^{-t}t^{x-1}\,\mathrm dt.
+$$
+
+1. Déterminer le domaine de définition de $\Gamma$ et exprimer $\Gamma(x+1)$ en fonction de $x$ et de $\Gamma(x)$.
+2. Démontrer que $\Gamma$ est de classe $\mathcal C^\infty$.
+3. Démontrer que $\log\circ\Gamma$ est convexe.
+
+### Exercice 2
+
+Soit $E$ un espace euclidien de dimension $n$. Pour $a,b\in E$, on définit l’endomorphisme $f$ par
+$$
+\forall x\in E,\qquad f(x)=\langle a\mid x\rangle b.
+$$
+Déterminer une condition nécessaire et suffisante sur $(a,b)$ pour que $f$ soit diagonalisable.
+
+## Planche 4
+
+### Exercice 1
+
+Soit $E$ un espace euclidien de dimension $n$. Pour $a,b\in E$, on définit l’endomorphisme $f$ par
+$$
+\forall x\in E,\qquad f(x)=\langle a\mid x\rangle b.
+$$
+Déterminer une condition nécessaire et suffisante sur $(a,b)$ pour que $f$ soit diagonalisable.
+
+### Exercice 2
+
+1. Démontrer que
+   $$
+   \int_0^{1/2}\frac{\log(1-t)}{t}\,\mathrm dt
+   =\int_{1/2}^1\frac{\log t}{1-t}\,\mathrm dt.
+   $$
+2. En déduire la valeur de $\displaystyle\sum_{n=1}^{+\infty}\frac{1}{2^n n^2}$.
+
+## Planche 5
+
+### Exercice 1
+
+Dans l’espace euclidien usuel $\mathbb R^n$, on pose
+$$
+\mathrm{Gram}(x_1,\ldots,x_k)
+=\det\left(\langle x_i\mid x_j\rangle\right)_{1\le i,j\le k}.
+$$
+
+1. Démontrer que ce déterminant est nul si et seulement si la famille $(x_1,\ldots,x_k)$ est liée.
+2. Soit $V$ un sous-espace de base $(e_1,\ldots,e_k)$. Montrer que, pour tout $x\in\mathbb R^n$,
+   $$
+   d(x,V)^2\,\mathrm{Gram}(e_1,\ldots,e_k)
+   =\mathrm{Gram}(e_1,\ldots,e_k,x).
+   $$
+
+### Exercice 2
+
+1. Démontrer que
+   $$
+   \int_0^{1/2}\frac{\log(1-t)}{t}\,\mathrm dt
+   =\int_{1/2}^1\frac{\log t}{1-t}\,\mathrm dt.
+   $$
+2. En déduire la valeur de $\displaystyle\sum_{n=1}^{+\infty}\frac{1}{2^n n^2}$.
+
+## Planche 6
+
+### Exercice 1
+
+Pour $x$ réel, on considère
+$$
+\Gamma(x)=\int_0^{+\infty}e^{-t}t^{x-1}\,\mathrm dt.
+$$
+
+1. Déterminer le domaine de définition de $\Gamma$ et exprimer $\Gamma(x+1)$ en fonction de $x$ et de $\Gamma(x)$. Démontrer que $\Gamma$ est de classe $\mathcal C^\infty$.
+2. Démontrer que $\log\circ\Gamma$ est convexe.
+
+### Exercice 2
+
+On cherche à calculer le déterminant de $S=(\gcd(i,j))_{1\le i,j\le n}$.
+
+1. Si $\varphi$ désigne l’indicatrice d’Euler, justifier que $m=\sum_{d\mid m}\varphi(d)$ pour tout $m\in\mathbb N^*$.
+2. Soit $T=(\delta_{i\mid j})_{1\le i,j\le n}$, où $\delta_{i\mid j}$ vaut $1$ si $i$ divise $j$ et $0$ sinon. Utiliser la question précédente pour factoriser $S$ à l’aide de $T$ et d’une matrice diagonale.
+3. En déduire $\det S$.
+
+## Planche 7
+
+### Exercice 1
+
+Soit $E$ un espace vectoriel complexe de dimension finie $n$.
+
+1. Démontrer que toute famille $(u_i)_{i\in I}$ d’endomorphismes diagonalisables de $E$ qui commutent deux à deux est diagonalisable dans une base commune.
+2. En déduire, à isomorphisme près, les sous-groupes abéliens finis de $\mathrm{GL}_n(\mathbb C)$.
+
+### Exercice 2
+
+1. Pour $x>0$ et $n\in\mathbb N^*$, calculer
+   $$
+   I_n(x)=\int_0^n t^{x-1}\left(1-\frac tn\right)^n\,\mathrm dt.
+   $$
+2. En faisant tendre $n$ vers $+\infty$, en déduire
+   $$
+   \Gamma(x)=\lim_{n\to+\infty}\frac{n^x n!}{x(x+1)\cdots(x+n)}.
+   $$
+3. En déduire, en notant $\gamma$ la constante d’Euler,
+   $$
+   \frac1{\Gamma(x)}=xe^{\gamma x}\prod_{n=1}^{+\infty}\left(1+\frac xn\right)e^{-x/n}.
+   $$
+
+## Planche 8
+
+### Exercice 1
+
+Déterminer les polynômes $P\in\mathbb C[X]$ tels que $P(\mathbb C)\subseteq\mathbb R$.
+
+### Exercice 2
+
+Soient $X_1,X_2,\ldots$ des variables aléatoires réelles indépendantes, centrées et telles que $|X_i|\le C$ presque sûrement, avec $C>0$. On note $S_n=X_1+\cdots+X_n$.
+
+1. Pour $x\in[-1,1]$ et $\lambda\in\mathbb R$, démontrer que
+   $$
+   e^{\lambda x}\le\frac{1+x}{2}e^\lambda+\frac{1-x}{2}e^{-\lambda}.
+   $$
+2. En déduire que si $X$ est centrée et vérifie $|X|\le1$ presque sûrement, alors
+   $$
+   \mathbb E[e^{\lambda X}]\le\cosh(\lambda)\le e^{\lambda^2/2}.
+   $$
+3. En déduire que, pour tout $t\ge0$,
+   $$
+   \mathbb P(S_n\ge t)\le\exp\left(-\frac{t^2}{2C^2n}\right).
+   $$
+   Majorer enfin $\mathbb P(|S_n|\ge t)$.
+
+## Planche 9
+
+### Exercice 1
+
+Déterminer les polynômes $P\in\mathbb C[X]$ tels que $P(\mathbb C)\subseteq\mathbb R$.
+
+### Exercice 2
+
+1. Pour $x>0$ et $n\in\mathbb N^*$, calculer
+   $$
+   I_n(x)=\int_0^n t^{x-1}\left(1-\frac tn\right)^n\,\mathrm dt.
+   $$
+2. En faisant tendre $n$ vers $+\infty$, en déduire
+   $$
+   \Gamma(x)=\lim_{n\to+\infty}\frac{n^x n!}{x(x+1)\cdots(x+n)}.
+   $$
+3. En déduire, en notant $\gamma$ la constante d’Euler,
+   $$
+   \frac1{\Gamma(x)}=xe^{\gamma x}\prod_{n=1}^{+\infty}\left(1+\frac xn\right)e^{-x/n}.
+   $$

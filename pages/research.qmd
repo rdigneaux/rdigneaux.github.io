@@ -1,0 +1,51 @@
+# [Research]{lang="en"}[Recherche]{lang="fr"}
+
+::: {lang="en"}
+Since September 2024, I’ve been a PhD student at Université de Lille under the supervision of [David Dereudre](https://pro.univ-lille.fr/david-dereudre). My thesis is titled *Rigidity of Riesz gas and dependent perturbed lattices*.
+:::
+
+::: {lang="fr"}
+Depuis septembre 2024, je suis doctorant à l’Université de Lille sous la direction de [David Dereudre](https://pro.univ-lille.fr/david-dereudre). Ma thèse s’intitule *Rigidity of Riesz gas and dependent perturbed lattices*.
+:::
+
+::: {lang="en"}
+The goal of my thesis is to rigorously establish rigidity properties (number-rigidity, hyperuniformity and crystallization) for Riesz gases.
+:::
+
+::: {lang="fr"}
+L’objectif de ma thèse est d’établir rigoureusement des propriétés de rigidité (rigidité en nombre, hyperuniformité et cristallisation) pour les gaz de Riesz.
+:::
+
+::: {lang="en"}
+Riesz gases are infinite point processes in dimension $d$. For a given homogeneity parameter $s \ne 0$, the pair interaction potential is $|x|^{-s}$ if $s > 0$ (singular case) and $-|x|^{-s}$ if $s < 0$ (non-singular case).
+:::
+
+::: {lang="fr"}
+Les gaz de Riesz sont des processus ponctuels infinis en dimension $d$. Pour un paramètre d’homogénéité $s \ne 0$ donné, le potentiel d’interaction entre deux particules vaut $|x|^{-s}$ si $s > 0$ (cas singulier) et $-|x|^{-s}$ si $s < 0$ (cas non singulier).
+:::
+
+::: {lang="en"}
+Right now, I’m particularly interested in the links between the DLR equations and number-rigidity, or the absence of number-rigidity.
+:::
+
+::: {lang="fr"}
+En ce moment, je m’intéresse tout particulièrement aux liens entre les équations DLR et la rigidité en nombre, ou son absence.
+:::
+
+## [Research interests]{lang="en"}[Thèmes de recherche]{lang="fr"}
+
+::: {lang="en"}
+Probability, stochastic geometry, point processes and statistical physics.
+:::
+
+::: {lang="fr"}
+Probabilités, géométrie stochastique, processus ponctuels et physique statistique.
+:::
+
+::: {lang="en"}
+*Keywords* — Number-rigidity, hyperuniformity, crystallization, Riesz gases, Gibbs measures and DLR equations.
+:::
+
+::: {lang="fr"}
+*Mots-clés* — Rigidité en nombre, hyperuniformité, cristallisation, gaz de Riesz, mesures de Gibbs et équations DLR.
+:::

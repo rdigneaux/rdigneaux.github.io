@@ -1,0 +1,113 @@
+# Suites et asymptotique
+
+## Suites récurrentes
+
+### 1. Développement asymptotique d’une récurrence à racine
+
+Trouver un équivalent simple de la suite définie par $u_1=1$ et $u_{n+1}=\sqrt{n+u_n}$ pour $n\geq 1$. Trouver ensuite un développement asymptotique à deux termes.
+
+### 2. Paramétrage trigonométrique de sommes partielles
+
+Soit $u_0 > 0$ et pour $n \in \mathbb{N},\quad u_{n+1}=\sqrt{1+\left(\sum_{k=0}^nu_k\right)^2}$.
+
+1. Montrer que pour tout $n \in \mathbb{N}^*$, il existe un unique $\theta_n \in ]0,\frac{\pi}{2}]$ tel que
+   $$
+   u_n=\frac{1}{\sin(\theta_n)}.
+   $$
+
+2. Montrer que pour tout $n \in \mathbb{N}^*$,
+   $$
+   \frac{1}{\tan(\theta_{n+1})}-\frac{1}{\tan(\theta_n)}=\frac{1}{\sin(\theta_n)}.
+   $$
+
+3. Déterminer $\theta_n$ pour $n \in \mathbb{N}^*$ puis trouver un équivalent de $\left(u_n\right)$.
+
+### 3. Itération d’une fonction quadratique
+
+Soit $\lambda \in ]0,1]$, et $f(x)=1-\lambda x^2$. Soit $\left(u_n\right)$ la suite définie par $u_0 \in I=]0,1[$, et $u_{n+1}=f\left(u_n\right)$ pour $n \in \mathbb{N}$. Étudier $\left(u_n\right)$ en fonction de $\lambda$.
+
+### 4. Trois termes pour une récurrence exponentielle
+
+Trouver un équivalent, puis un développement asymptotique à deux, et enfin à trois termes, de la suite définie par $u_0 \in \mathbb{R}$ et
+$$
+\forall n \in \mathbb{N},\quad u_{n+1}=u_n+e^{- u_n}.
+$$
+
+### 5. Accroissements de limite nulle et itération
+
+Soit $I=[a,b]$ un intervalle compact de $\mathbb{R}$, soit $f:I \to I$ continue. Soit $\left(u_n\right)$ définie par $u_0 \in I$ et $u_{n+1}=f\left(u_n\right)$ pour $n \in \mathbb{N}$. Si $\left(u_n\right)$ converge alors $\lim_{n \to +\infty}\left(u_{n+1}-u_n\right)=0$. Montrons la réciproque. Supposons donc $\lim_{n \to +\infty}\left(u_{n+1}-u_n\right)=0$.
+
+1. Démontrer que toute valeur d’adhérence de $\left(u_n\right)$ est point fixe de $f$.
+
+2. Démontrer que si $l < l'$ sont deux valeurs d’adhérence de $\left(u_n\right)$, alors tout élément de $[l,l']$ est valeur d’adhérence de $\left(u_n\right)$.
+
+3. Conclure.
+
+4. Est-ce vrai si $\left(u_n\right)$ n’est pas de la forme $u_{n+1}=f\left(u_n\right)$ ?
+
+## Limites et équivalents
+
+### 6. Suites adjacentes et irrationalité de e
+
+Soient $\left(u_n\right)$ et $\left(v_n\right)$ deux suites réelles définies pour $n\geq 1$ par
+$$
+u_n=\sum_{k=0}^n\frac{1}{k!},\quad v_n=u_n+\frac{1}{n \cdot n!}.
+$$
+Démontrer que ces suites forment un couple de suites adjacentes, puis que la limite commune est irrationnelle.
+
+### 7. Approximation d’un irrationnel par des rationnels
+
+Soit $\alpha > 0$ irrationnel. Soient $\left(p_n\right)$ une suite de $\mathbb{Z}$ et $\left(q_n\right)$ une suite de $\mathbb{N}^*$, telles que $\lim_{n \to +\infty}\frac{p_n}{q_n}=\alpha$. Démontrer
+$$
+\lim_{n \to +\infty}p_n=\lim_{n \to +\infty}q_n =+\infty.
+$$
+
+### 8. Sous-additivité et sous-multiplicativité
+
+Soit $\left(u_n\right)$ une suite réelle telle que
+$$
+\forall m,n \in \mathbb{N},\quad u_{m+n} \leq u_m+u_n.
+$$
+Démontrer que la suite $\left(\frac{u_n}{n}\right)$ converge vers $\inf_{n\geq1}\left(\frac{u_n}{n}\right) \in \mathbb{R} \cup \left\{-\infty\right\}$. En déduire une information sur les suites positives $\left(v_n\right)$ vérifiant
+$$
+\forall m,n \in \mathbb{N},\quad v_{m+n} \leq v_mv_n.
+$$
+
+### 9. Première racine de la dérivée d’un polynôme
+
+Soit $P_n=X(X-1)\ldots(X-n)$ pour $n \in \mathbb{N}^*$. Montrer que $P_n'$ s’annule en un unique $r_n$ sur $]0,1[$, puis trouver un équivalent de $\left(r_n\right)$.
+
+### 10. Deux suites et la somme de leurs exponentielles
+
+Soient $\left(u_n\right)$ et $\left(v_n\right)$ deux suites réelles telles que
+$$
+\lim_{n \to +\infty}\left(u_n+v_n\right)=0,\quad \lim_{n \to +\infty}\left(e^{u_n}+e^{v_n}\right)=2.
+$$
+Étudier les convergences de ces suites.
+
+## Sommes de Riemann
+
+### 11. Sommes de puissances inverses et de sinus
+
+Soit $\alpha \geq 1$. Calculer
+$$
+\lim_{n \to +\infty}\sum_{k=n+1}^{2n}\frac{1}{k^{\alpha}}.
+$$
+En déduire la valeur de
+$$
+\lim_{n \to +\infty}\sum_{k=n+1}^{2n}\sin(\frac{1}{k}).
+$$
+
+### 12. Limites de moyennes géométriques
+
+Trouver les limites des suites définies par
+$$
+u_n=\left(\prod_{k=1}^n\left(1+\frac{k}{n}\right)\right)^{\frac{1}{n}},\quad v_n=\left(\prod_{k=1}^n\left(1+\frac{k}{n^2}\right)\right)^{\frac{1}{n}}.
+$$
+
+### 13. Deux sommes trigonométriques
+
+Trouver les limites des suites définies par
+$$
+u_n=\sum_{k=1}^n\sin(\frac{k}{n})\sin(\frac{k}{n^2}),\quad v_n=\sum_{k=1}^n\sin^2\left(\frac{1}{\sqrt{k+n}}\right).
+$$

@@ -1,0 +1,211 @@
+# Topologie des espaces normés
+
+## Normes et équivalence
+
+### 1. Normes de fonctions et constantes optimales
+
+Considérons l’espace $E=C\left([0,1];\mathbb{R}\right)$, muni des normes $\left\| \cdot \right\|_{\infty},\left\| \cdot \right\|_{L^1},\left\| \cdot \right\|_{L^2}$. Comparer toutes ces normes, et lorsque l’une domine l’autre, trouver la constante optimale. Bien justifier si une ne domine pas l’autre.
+
+### 2. Norme pondérée sur les fonctions continues
+
+Soit $E=C\left([0,1];\mathbb{R}\right)$ muni de $\left\| \cdot \right\|_{\infty}$. Soit $g \in E$ fixé et
+$$
+\forall f \in E,\quad N_g(f)=\left\| {fg} \right\|_{\infty}.
+$$
+
+1. Déterminer une condition nécessaire et suffisante portant sur $g$ pour que $N_g$ définisse une norme sur $E$.
+
+2. Déterminer une condition nécessaire et suffisante portant sur $g$ pour que $N_g$ soit équivalente à $\left\| \cdot \right\|_{\infty}$.
+
+### 3. Norme sur les polynômes avec évaluation en un point
+
+Dans $E=\mathbb{R}[X]$, on note pour $a \in \mathbb{R}$ fixé,
+$$
+\forall P \in \mathbb{R}[X],\quad N_a(P)=\left| {P(a)} \right|+\int_0^1\left| {P'(t)} \right|dt.
+$$
+
+1. Démontrer que $N_a$ définit une norme pour tout $a \in \mathbb{R}$.
+
+2. Soit $a,b \in \mathbb{R}_+$ avec $a < b$ et $b > 1$. Démontrer que $N_a$ et $N_b$ ne sont pas des normes équivalentes.
+
+3. Supposons $a,b \in [0,1]$. Démontrer que $N_a$ et $N_b$ sont équivalentes.
+
+### 4. Continuité du produit matriciel
+
+Munissons $\mathcal{M}_n(\mathbb{R})$ d’une norme $N$ quelconque. Démontrer qu’il existe $c > 0$ tel que $N(AB) \leq cN(A)N(B),\quad \forall A,B \in \mathcal{M}_n(\mathbb{R})$.
+
+## Suites et valeurs d’adhérence
+
+### 5. Extraction diagonale
+
+Soient $\left(x_n^{(1)}\right)_{n \in \mathbb{N}},\ldots,\left(x_n^{(p)}\right)_{n \in \mathbb{N}}$ des suites bornées de $\mathbb{R}^d$. Démontrer que l’on peut trouver $\varphi$ une extraction telle que pour tout $1 \leq j \leq p$, la suite $\left(x_{\varphi(n)}^{(j)}\right)_{n \in \mathbb{N}}$ converge. Montrer que l’on peut généraliser cela pour une famille dénombrable $\left(\left(x_n^p\right)_{n \in \mathbb{N}},p \in \mathbb{N}\right)$ de suites bornées de $\mathbb{R}^d$.
+
+### 6. Valeurs d’adhérence des composantes
+
+Une suite $\left(u_n\right)_{n \in \mathbb{N}}$ de $\left(\mathbb{R}^d,\left\| \cdot \right\|_{\infty}\right)$ telle que chacune des suites composantes admet une valeur d’adhérence admet-elle une valeur d’adhérence ? Justifier.
+
+### 7. Valeur d’adhérence unique sans convergence
+
+Déterminer une suite non convergente de $\left(\mathbb{R},| \cdot |\right)$ n’admettant qu’une seule valeur d’adhérence.
+
+### 8. Valeurs d’adhérence et queues d’une suite
+
+Soit $\left(u_n\right)$ une suite à valeurs dans $\mathbb{R}^d$. Notons $A_p=\left\{u_n,n \geq p\right\}$. Démontrer que l’ensemble des valeurs d’adhérence de la suite $\left(u_n\right)$ est
+$$
+\mathcal{V}=\bigcap_{p \in \mathbb{N}}\overline{A_p}.
+$$
+En déduire que si la suite $\left(u_n\right)$ converge, alors l’ensemble $\mathcal{V}$ est compact.
+
+## Fermés et densité
+
+### 9. Fermés dans les suites bornées
+
+Soit $E$ l’ensemble des suites réelles bornées, muni de la norme $\left\| \left(u_n\right) \right\|_{\infty}=\sup_{n \in \mathbb{N}}\left| u_n \right|$. Déterminer si les ensembles suivants sont fermés :
+$$
+\begin{aligned} A &=\left\{\text{suites croissantes}\right\}, \\ B &=\left\{\text{suites de limite nulle}\right\}, \\ C &=\left\{\text{suites périodiques}\right\} \end{aligned}.
+$$
+
+### 10. Fermé comme intersection décroissante d’ouverts
+
+Montrer que tout fermé d’un espace vectoriel normé peut s’écrire comme une intersection décroissante d’ouverts.
+
+### 11. Somme de deux fermés
+
+Soit $E$ un espace vectoriel normé, $A,B$ deux ensembles de $E$. Notons $A+B=\left\{a+b,(a,b) \in A \times B\right\}$.
+
+1. Démontrer que si $A$ est ouvert, alors $A+B$ est ouvert.
+
+2. Démontrer que si $A$ est compact et $B$ est fermé, alors $A+B$ est fermée.
+
+3. Démontrer que si $A,B$ sont compacts, $A+B$ est compact.
+
+4. Trouver $A,B$ fermés tels que $A+B$ ne soit pas fermé.
+
+### 12. Fermeture de l’ensemble des projecteurs
+
+Soit $E$ un $\mathbb{R}$-espace vectoriel normé de dimension finie. Justifier que l’ensemble $\mathcal{P}$ des projecteurs de $E$ est fermé.
+
+### 13. Ensemble défini par une identité de traces
+
+Soit $E$ un $\mathbb{R}$-espace vectoriel normé de dimension finie. Justifier que
+$$
+\left\{u \in \mathcal{L}(E),\operatorname{tr}(u^2)=\operatorname{tr}(u)\right\}
+$$
+est un ensemble fermé.
+
+### 14. Densité des suites à support fini
+
+Soit $\mathbb{R}^{(\mathbb{N})}$ l’ensemble des suites nulles à partir d’un certain rang. Démontrer que $\mathbb{R}^{(\mathbb{N})}$ est dense dans l’ensemble des suites sommables normé par $\left\| \cdot \right\|_{L^1}$. Est-ce vrai si on se place dans l’ensemble des suites bornées, normé par $\left\| \cdot \right\|_{\infty}$ ?
+
+## Compacité
+
+### 15. Boule et sphère compactes
+
+Soit $E$ un espace vectoriel normé. Notons $B$ la boule unité fermée et $S$ la sphère unité dans $E$. Démontrer que $B$ est compacte si et seulement si $S$ est compacte.
+
+### 16. Somme de compacts
+
+Soit $E$ un espace vectoriel normé et soient $K,L$ deux compacts de $E$. Montrer que $K+L=\left\{k+l,(k,l) \in K \times L\right\}$ est un compact de $E$.
+
+### 17. Suite convergente et sa limite
+
+Soit $E$ un espace vectoriel normé. Soit $\left(u_n\right)$ une suite de $E$ convergente vers $l \in E$. Montrer que
+$$
+K=\left\{l\right\} \cup \left\{u_n,n \in \mathbb{N}\right\}
+$$
+est un ensemble compact.
+
+### 18. Fermé borné non compact
+
+Donner un exemple d’ensemble fermé, borné, et non compact, dans un espace vectoriel normé.
+
+### 19. Segment maximal dans un compact
+
+Soit $E$ un espace vectoriel normé, et $K$ un compact non vide de $E$. Montrer qu’il existe un segment de longueur maximale inclus dans $K$.
+
+### 20. Compacts emboîtés
+
+Soit $E$ un espace vectoriel normé, et $\left(K_n\right)_{n \in \mathbb{N}}$ une suite décroissante de compacts non vides. Démontrer que
+$$
+K=\bigcap_{n \in \mathbb{N}}K_n \neq \varnothing.
+$$
+En déduire que si un ouvert $O$ contient $K$ alors il existe $n$ tel que $K_n \subseteq O$.
+
+### 21. Cube dénombrable et distance pondérée
+
+Pour toute suite réelle bornée $u=(u_n)_{n\in\mathbb N}$, on pose
+$$
+N(u)=\sum_{n=0}^{+\infty}\frac{|u_n|}{2^n}.
+$$
+Montrer que $N$ définit une norme sur l’espace des suites bornées et que $[0,1]^{\mathbb N}$ est compact pour la distance induite par cette norme.
+
+### 22. Minimum et limite à l’infini
+
+Soit $E$ un espace vectoriel normé de dimension finie. Soit $f:E\to\mathbb R$ continue telle que $f(x)\to 0$ lorsque $\|x\|\to+\infty$. Montrer que $f$ est minorée. Atteint-elle nécessairement sa borne inférieure ? Qu’en est-il si $f$ prend une valeur strictement négative ?
+
+## Continuité et point fixe
+
+### 23. Formes d’évaluation sur les polynômes
+
+Munissons $\mathbb{R}[X]$ de la norme $N\left(\sum_ka_kX^k\right)=\max_k\left| a_k \right|$. Soit
+$$
+\Phi_c:P \in \mathbb{R}[X] \longmapsto P(c),
+$$
+pour $c \in \mathbb{R}$. Déterminer les $c$ pour lesquelles $\Phi_c$ est continue, et pour ces valeurs de $c$, déterminer la norme d’opérateur de $\Phi_c$. Y a-t-il une norme sur $\mathbb{R}[X]$ telle que $\Phi_c$ soit continue pour tout $c \in \mathbb{R}$ ?
+
+### 24. Dérivation et choix d’une norme
+
+Soit $\mathcal{C}=\mathcal{C}^{\infty}\left([0,1],\mathbb{R}\right)$. Démontrer que l’application
+$$
+\Phi:f \in \mathcal{C} \longmapsto f' \in \mathcal{C}
+$$
+est un endomorphisme de $\mathcal{C}$ qui n’est continu pour aucune norme sur $\mathcal{C}$.
+
+### 25. Équation de Jensen
+
+Soit $f:\mathbb{R} \to \mathbb{R}$ continue vérifiant
+$$
+f\left(\frac{x+y}{2}\right)=\frac{f(x)+f(y)}{2},\quad \forall x,y \in \mathbb{R}.
+$$
+
+1. Démontrer que l’ensemble $\mathcal{D}=\left\{p2^{- n},p \in \mathbb{Z},n \in \mathbb{N}\right\}$ est dense dans $\mathbb{R}$.
+
+2. Démontrer que si $f(0)=f(1)=0$ alors $f=0$.
+
+3. Conclure que $f$ est une fonction affine.
+
+### 26. Continuité du supremum et de l’infimum
+
+Soit $E=\mathcal C([0,1],\mathbb R)$ muni de la norme uniforme. Démontrer que l’application $f\mapsto\sup_{[0,1]} f$ est continue. Est-ce encore vrai si l’on remplace le supremum par l’infimum ? Généraliser au cas des fonctions continues bornées sur un intervalle non vide.
+
+### 27. Point fixe d’une contraction
+
+Soit $E$ un espace vectoriel normé de dimension finie. Soit $f:E \to E$ une application $k$-lipschitzienne avec $0 \leq k < 1$.
+
+1. Montrer que $f$ admet au plus un point fixe.
+
+2. Soit $x_0 \in E$ et $x_{n+1}=f\left(x_n\right)$ pour $n \in \mathbb{N}$. Démontrer que $\left(x_n\right)$ converge.
+
+3. En déduire que $f$ admet un unique point fixe.
+
+## Connexité par arcs
+
+### 28. Somme de parties connexes par arcs
+
+Soient $A,B$ deux parties connexes par arcs d’un espace vectoriel normé $E$. Démontrer que $A+B=\left\{a+b,(a,b) \in A \times B\right\}$ est une partie connexe par arcs.
+
+### 29. Complémentaire d’une hyperbole
+
+Déterminer les composantes connexes par arcs de l’ensemble $\Omega=\left\{(x,y) \in \mathbb{R}^2:xy \neq 1\right\}$ dans $\mathbb{R}^2$.
+
+### 30. Parties ouvertes et fermées
+
+Soit $A$ ouvert et fermé dans un espace vectoriel normé $E$. Montrer que $\mathbf{1}_A$ est continue sur $E$, puis en déduire que $A$ est vide ou $A=E$.
+
+### 31. Injection continue et monotonie
+
+Soit $f:\mathbb{R} \to \mathbb{R}$ continue et injective. Justifier que l’ensemble $X=\left\{(x,y) \in \mathbb{R}^2:x < y\right\}$ est connexe par arcs, et en construisant une application judicieuse $V:X \to \mathbb{R}$, en déduire que $f$ est strictement monotone.
+
+### 32. Injection continue du carré dans la droite
+
+Montrer, en raisonnant par l’absurde, qu’il n’existe pas d’application continue injective de $[0,1]^2$ dans $\mathbb{R}$.

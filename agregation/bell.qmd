@@ -1,0 +1,49 @@
+# Nombres de Bell
+
+::: {.theoreme}
+**Proposition.** *Soit $B_n$ le nombre de partitions de $\{1,\ldots,n\}$. Alors*
+$$
+B_n = \frac{1}{e}\sum_{k\in\mathbb{N}}\frac{k^n}{k!}.
+$$
+:::
+
+## Démonstration de la proposition
+
+Voir que
+$$
+B_{n+1} = \sum_{k=0}^n \binom{n}{k}B_k,
+$$
+en partitionnant selon la taille $k$ de l’unique ensemble de la partition contenant $n+1$. Si $\mathcal{B}_{n}$ est l’ensemble des partitions de $\{1,\ldots,n\}$, on note ses éléments $(E_0,\ldots,E_r)$ où $E_0$ est l’unique ensemble de la partition contenant $n+1$. On forme la bijection
+$$
+\left\{\begin{array}{ccc} \mathcal{B}_{n+1} &\to & \bigcup_{k=0}^n\mathcal{P}_k\times\mathcal{B}_{n-k}\\ (E_0,\ldots,E_r) & \mapsto & E_0\setminus\{n+1\}, (E_1,\ldots,E_r) \end{array}\right . .
+$$
+
+Montrons que $B_n\leq n!,~\forall n\in\mathbb{N}$. Soit par récurrence, ou de manière plus astucieuse, en injectant $\mathcal{B}_n$ dans $\mathfrak{S}_n$, via $(E_1,\ldots,E_r)\mapsto \sigma_{E_1}\circ \ldots \circ \sigma_{E_r}$, avec $\sigma_E$ cycle sur les éléments de $E$ dans l’ordre croissant, mais en vrai n’importe quoi fonctionne, de toutes façons c’est toujours à supports disjoints donc c’est bien injectif. On peut donc définir
+$$
+f(x) = \sum_{n=0}^\infty \frac{B_n}{n!}x^n,~\forall |x|< R_f.
+$$
+On a $R_f\geq 1>0$ (sinon on pourrait rien faire). Sur le disque ouvert de convergence on peut dériver sans problème, on reconnaît un produit de Cauchy:
+$$
+f'(x) = \sum_{n=0}^\infty \frac{B_{n+1}}{n!}x^{n} = \sum_{n=0}\sum_{k=0}^n\frac{B_k}{k!}\frac{1}{(n-k)!}x^n = f(x)e^x.
+$$
+Cela implique donc $f(x) = e^{-1}e^{e^{x}}$ puisque $f(0) = B_0 = 1$.
+
+Voir que $e^{e^{x}} = \sum_{n,k}\frac{x^nk^n}{n!k!},$ et identifier les développements en série entière. [□]{.qed}
+
+## Remarques
+
+Cela s’appelle la formule de Dobinski. Si on note $D_n$ le nombre de dérangement (permutation dans point fixe) de $\mathfrak{S}_n$, alors on a
+$$
+B_n = \frac{1}{n!}\sum_{k=1}^n\binom{n}{k}D_{n-k}k^n .
+$$
+Pour cela, on fait agir $\mathfrak{S}_n$ sur $\{1,\ldots,n\}^n$ via $\sigma\cdot x = (\sigma(x_1),\ldots,\sigma(x_n))$ et Burnside. Ensuite, calculer $D_n$ (crible de Poincaré), redonne quasiment la même formule, en version finie !
+$$
+B_n = \sum_{k=1}^n\frac{k^n}{k!}\sum_{j=0}^{n-k}\frac{(-1)^j}{j!}.
+$$
+
+## Références
+
+- FGN, *X-ENS algèbre 1*.
+- Caldero, *Carnet de voyage en Analystan*, p. 78.
+- Bernis/Bernis, *Analyse pour l’agrégation*, p. 267.
+- Lavigne, *70 développements*, p. 125.

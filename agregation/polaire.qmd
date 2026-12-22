@@ -1,0 +1,39 @@
+# Décomposition polaire
+
+::: {.theoreme}
+**Théorème.** *L’application
+$$
+\left\{ \begin{array}{ccc} \mathrm{O}_n(\mathbb{R}) \times \mathrm{S}_n^{++}(\mathbb{R}) & \to & \mathrm{GL}_n(\mathbb{R}) \\ (\Omega,S) & \mapsto & \Omega S \end{array}\right.
+$$
+forme un homéomorphisme. De plus il existe une décomposition polaire dans $\mathcal{M}_n(\mathbb{R})$ définie sur $\mathrm{O}_n(\mathbb{R})\times\mathrm{S}_n^{+}(\mathbb{R})$ (a priori non unique).*
+:::
+
+## Préliminaires
+
+**Lemme 1.** *Existence et unicité de la racine carrée d’une matrice de $\mathrm{S}_n^{+}(\mathbb{R})$.*
+
+*Preuve.* L’existence est conséquence du théorème spectral, puisque si $S = P^\top \mathrm{diag}(\lambda_1,\ldots,\lambda_n) P$, $P\in\mathrm{O}_n(\mathbb{R})$, $\lambda_i\geq0$, alors $R = P^\top \mathrm{diag}(\sqrt{\lambda_1},\ldots,\sqrt{\lambda_n})P$ convient car $P\in\mathrm{O}_n(\mathbb{R}).$ De plus si $f\in\mathbb{R}[X]$ vérifie $f(\lambda_i) = \sqrt{\lambda_i}$ pour tout $i$ (par interpolation de Lagrange), alors $R = P^\top f(\mathrm{diag}(\lambda_1,\ldots,\lambda_n))P = f(S)$ soit $R\in\mathbb{R}[S]$. Soit $R'\in\mathrm{S}_n^{+}(\mathbb{R})$ une autre racine de $S$, alors $R'S = R'^3=SR'$ donc $R'$ commute avec $S$, a fortiori avec $R$ (car $R\in\mathbb{R}[S]$) ainsi, en co-diagonalisant, il existe $P\in\mathrm{GL}_n(\mathbb{R})$ telle que $R = P^{-1}\mathrm{diag}(r_1,\ldots,r_n)P$, $R' = P^{-1}\mathrm{diag}(r_1',\ldots,r_n')P$, où les $r_i,r_i'$ sont $\geq 0$. Ainsi $R^2= R'^2$ implique $r_i^2= r_i'^2$ soit $r_i = r_i'$ et $R = R'.$ [□]{.qed}
+
+**Lemme 2.** *Rappelons que $\mathrm{O}_n(\mathbb{R})$ est un compact de $\mathcal{M}_n(\mathbb{R})$.*
+
+*Preuve.* En effet c’est un fermé (antécédent de $\{I_n\}$ par l’application continue $M\in\mathcal{M}_n(\mathbb{R})\mapsto M^\top M$), et borné (si on choisit la norme euclidienne sur $\mathbb{R}^n$, alors les matrices conservent la norme donc leurs normes induites valent $1$). [□]{.qed}
+
+## Démonstration du théorème
+
+Montrons déjà qu’il y a existence et unicité de la décomposition. Soit $M = \Omega S$, alors $M^\top M = S\Omega^\top\Omega S = S^2$ car $\Omega\in\mathrm{O}_n(\mathbb{R})$, soit donc $S = \sqrt{M^\top M}$ par le lemme précédent, puisque $M^\top M\in\mathrm{S}_n^{++}(\mathbb{R})$. $\Omega = MS^{-1}$ est donc unique aussi. Pour l’existence, posons donc $S\in\mathrm{S}_n^{++}(\mathbb{R})$ la racine carrée de $M^\top M\in\mathrm{S}_n^{++}(\mathbb{R})$, soit $\Omega=MS^{-1}$. Alors $\Omega^\top\Omega = S^{-1}M^\top MS^{-1} = S^{-1}S^2S^{-1} = I_n$, soit $\Omega\in\mathrm{O}_n(\mathbb{R})$, ce qui conclut.
+
+L’application proposée est continue par produit matricielle (c’est une fonction polynomiale en les antédécents). Reste à montrer la continuité de l’inverse. Soit $A_k\in\mathrm{GL}_n(\mathbb{R})$, suite convergent vers $A \in\mathrm{GL}_n(\mathbb{R})$. Il existe des uniques $(\Omega_k,S_k)\in\mathrm{O}_n(\mathbb{R})\times\mathrm{S}_n^{++}(\mathbb{R})$ tels que $A_k = \Omega_k S_k$ et de même $A = \Omega S$. Comme $(\Omega_k)$ est une suite du compact $\mathrm{O}_n(\mathbb{R})$, on peut extraire $\Omega_{\phi(k)}\to \Omega'\in\mathrm{O}_n(\mathbb{R})$, auquel cas $S_{\phi(k)} = \Omega_{\phi(k)}^\top A_{\phi(k)}\to \Omega'^\top A =: S'$. On a $S'$ appartient à l’adhérence de $\mathrm{S}_n^{++}(\mathbb{R})$, c’est-à-dire $\mathrm{S}_n^{+}(\mathbb{R})$, et comme $S'\in\mathrm{GL}_n(\mathbb{R})$, on a $S\in\mathrm{S}_n^{++}(\mathbb{R}).$ L’écriture $A = \Omega' S'$ donne $(\Omega',S') = (\Omega,S)$. En particulier on a montré que $(\Omega_k)$ admettait une unique valeur d’adhérence dans le compact $\mathrm{O}_n(\mathbb{R})$, donc $\Omega_k\to \Omega$, et $S_k = \Omega_k^\top A_k\to \Omega^\top A = S$, ce qui conclut sur la continuité de la réciproque.
+
+Extension à $\mathcal{M}_n(\mathbb{R})$: par densité de $\mathrm{GL}_n(\mathbb{R})$ dans $\mathcal{M}_n(\mathbb{R})$, soit $A_k\in\mathrm{GL}_n(\mathbb{R})$, $A_k\to A$, il existe $A_k = \Omega_k S_k$. Comme $\mathrm{O}_n(\mathbb{R})$ est compact, on extrait $\Omega_{\phi(k)}\to \Omega\in\mathrm{O}_n(\mathbb{R}).$ Alors $S_{\phi(k)} = \Omega_{\phi(k)}^\top A_{\phi(k)} \to \Omega^\top A\in\mathrm{S}_n^{+}(\mathbb{R})$ et soit donc $A = \Omega S$. [□]{.qed}
+
+## Remarques
+
+Dans le cas $\mathcal{M}_n(\mathbb{R})$, il n’y a pas unicité, cf. $0 = \Omega\times 0$, avec $\Omega\in\mathrm{O}_n(\mathbb{R})$ quelconque. Par contre $S$ est unique de même que dans le cas $\mathrm{GL}_n(\mathbb{R})$, puisque si $A = \Omega S \in\mathcal{M}_n(\mathbb{R})$, alors $A^\top A = S^2\in\mathrm{S}_n^{+}(\mathbb{R})$ et $S$ est l’unique racine carrée dans $\mathrm{S}_n^{+}(\mathbb{R})$ de $A^\top A\in \mathrm{S}_n^{+}(\mathbb{R})$.
+
+Un exemple d’application: $\mathrm{O}_n(\mathbb{R})$ est un sous-groupe compact-maximal de $\mathrm{GL}_n(\mathbb{R})$. En effet, soit $G$ un groupe compact tel que $\mathrm{O}_n(\mathbb{R})\leq G\leq \mathrm{GL}_n(\mathbb{R})$. Montrons que $G = \mathrm{O}_n(\mathbb{R})$. Soit donc $M\in G$, et $M = \Omega S$, $\Omega\in\mathrm{O}_n(\mathbb{R})$, $S\in \mathrm{S}_n^{++}(\mathbb{R})$. Par théorème spectral, $S= PDP^\top$, $D$ étant diagonale, avec coefficients $>0$. Alors on a $D\in G$, donc $D^k\in G$ pour tout $k\in\mathbb{N}$. Comme $G$ est compact, on peut extraire de sorte que $D^{\phi(k)}$ converge vers un élément de $G$. Cela impose $D = I_n$ donc $M=\Omega\in \mathrm{O}_n(\mathbb{R}).$ On peut démontrer que tous les sous-groupes compacts maximaux de $\mathrm{GL}(E)$ sont en fait des de la forme $\mathrm{O}(q)$ où $q$ est une forme quadratique définie positive (cela utilise les ellipsoïdes de John-Loewner).
+
+Propriétés topologiques sur $\mathrm{O}_n(\mathbb{R})$ ? C’est un compact. De $\mathrm{S}_n(\mathbb{R})$ ? C’est un espace vectoriel de dimension $n(n+1)/2$. De $\mathrm{S}_n^{+}(\mathbb{R})$ ? C’est un convexe fermé. De $\mathrm{S}_n^{++}(\mathbb{R})$ ? C’est un convexe ouvert, l’intérieur de $\mathrm{S}_n^{+}(\mathbb{R}).$
+
+## Références
+
+- Rombaldi, *Algèbre et géométrie*, p. 740.

@@ -1,0 +1,66 @@
+# Théorème de Banach-Steinhaus, série de Fourier divergente
+
+::: {.theoreme}
+**Théorème.** *Soit $(E,\left|\cdot\right|)$ un espace de Banach, $(F,\left|\cdot\right|)$ un espace vectoriel normé, soit $(u_i)_{i\in I}$ famille de $\mathcal{L}_c(E,F)$ telle que $\forall x\in E,~\sup_I \left|u_i(x)\right|<+\infty.$ Alors on a $\sup_I \left\lVert u_i\right\rVert _{\mathcal{L}_c}<+\infty.$*
+
+**Application.** Il existe une fonction de $C(\mathbb{T})$ dont la série de Fourier diverge en $0$.
+:::
+
+## Démonstration
+
+On utilise le théorème de Baire. Par hypothèse, pour tout $x\in E$, il existe $k\in\mathbb{N}$ tel que $\forall i\in I,~\left|u_i(x)\right|\leq k$. Si on pose $E_k = \bigcap_{i\in I} u_i^{-1}\left(\overline{B}_F(0,k) \right)$, $E_k$ est un fermé comme intersection quelconque de fermés (chacun antécédent d’un fermé par une application continue), et $E = \bigcup_{k\in\mathbb{N}}E_k$. Par théorème de Baire, il existe $k\in\mathbb{N}$ tel que $E_k$ soit d’intérieur non-vide (sinon $E$ serait d’intérieur non-vide). Ainsi il existe $\overline{B}_E(a,r)\subseteq E_k$ soit
+$$
+\forall x\in E,~\left|x-a\right|\leq r \implies \forall i\in I,~\left|u_i(x)\right|\leq k.
+$$
+
+Soit $x\in E$, poser $y = \frac{r}{\left|x\right|}x+a$ donne $\left|y-a\right| = r$ donc pour tout $i\in I$,
+$$
+\left|u_i(x)\right| \leq \frac{\left|x\right|}{r}\left(\left|u_i(y)\right|+\left|u_i(a)\right| \right) \leq \frac{\left|x\right|}{r}2k,
+$$
+ce qui implique
+$$
+\sup_I\left\lVert u_i\right\rVert _{\mathcal{L}_c}\leq \frac{2k}{r}<+\infty,
+$$
+et ce qui conclut. [□]{.qed}
+
+**Application.** Rappels, la série de Fourier de $f\in C(\mathbb{T})$ est $x\mapsto S_N f(x) = \sum_{\left|n\right|\leq N}c_n(f)e^{inx}$, où les coefficients sont $c_n(f) = \int_{-\pi}^{\pi}f(t)e^{-int}\frac{\mathrm{d} t}{2\pi}$. Cela s’écrit $S_Nf = D_N\ast f$ en posant
+$$
+D_N(t) = \sum_{\left|n\right|\leq N}e^{int} = \frac{\sin\left(N+1/2 \right)t}{\sin t/2}.
+$$
+Posons
+$$
+u_N = \left\{\begin{array}{ccc} \left(C(\mathbb{T}),\left\lVert \cdot\right\rVert _\infty \right)& \to & (\mathbb{C},\left|\cdot\right|) \\ f & \mapsto & S_Nf(0) = D_N\ast f(0) \end{array}\right .
+$$
+
+Alors $u_N$ est une application linéaire continue, car
+$$
+\left|u_N(f)\right| \leq \left\lVert D_N\right\rVert _{L^1}\left\lVert f\right\rVert _\infty.
+$$
+On a donc $\left\lVert u_N\right\rVert _{\mathcal{L}_c} \leq \left\lVert D_N\right\rVert _{L^1}.$ En posant $f_\epsilon = \frac{D_N}{\left|D_N\right|+\epsilon}$, on a par parité de $D_N$, à valeurs dans $\mathbb{R}$:
+$$
+u_N(f_\epsilon) = \int_{-\pi}^\pi\frac{\left|D_N(t)\right|^2}{\left|D_N(t)\right|+\epsilon}\frac{\mathrm{d} t}{2\pi}\xrightarrow[\epsilon\to0^+]{} \left\lVert D_N\right\rVert _{L^1}.
+$$
+On a utilisé un théorème de convergence dominée. Passer à la limite en $\epsilon\to 0^+$ dans l’inégalité $\left|u_N(f_\epsilon)\right|\leq \left\lVert u_N\right\rVert _{\mathcal{L}_c}$ donne $\left\lVert u_N\right\rVert _{\mathcal{L}_c} = \left\lVert D_N\right\rVert _{L^1}.$
+
+Ainsi si on montre $\sup_{N\in\mathbb{N}} \left\lVert u_N\right\rVert _{\mathcal{L}_c} = +\infty$, la contraposée de Banach-Steinhaus implique qu’il existe $f\in C(\mathbb{T})$ telle que $\sup_{N\in\mathbb{N}}\left|S_Nf(0)\right| = +\infty$ (cela est vrai car $C(\mathbb{T})$ est un espace de Banach). Or:
+$$
+\left\lVert D_N\right\rVert _{L^1} = \int_{-\pi}^\pi \frac{\left|\sin\left(N+1/2 \right)t\right|}{\left|\sin t/2\right|}\frac{\mathrm{d} t}{2\pi}\geq \frac{2}{\pi}\int_0^{(N+1/2)\pi}\frac{\left|\sin u\right|}{u}\mathrm{d} u,
+$$
+en ayant utilisé successivement: une parité, le fait que $\left|\sin x\right| \leq \left|x\right|,~\forall x\in\mathbb{R}$, puis le changement de variable $u = (N+1/2)t$. Le terme de droite tend vers $+\infty$ en $N\to+\infty$, par exemple en reconnaissant l’intégrale semi-convergente de Dirichlet.
+
+## Remarques
+
+Comme cela correspond à une méthode non-constructiviste, mieux vaut savoir un exemple de construction explicite. Cf. Zuily-Queffélec pour ça. Ou Gourdon p.264. Par ailleurs, la même démonstration montre que si on a $\sup_I\left\lVert u_i\right\rVert _{\mathcal{L}_c}=+\infty$, alors l’ensemble des $x\in E$ tels que $\sup_I\left|u_i(x)\right|=+\infty$ est un $G_\delta$-dense, donc un ensemble dense.
+
+Le théorème de Banach-Steinhaus permet de manière générale de construire des objets cas limite, de manière non-constructiviste. Un autre exemple: sur $(C([0,1]),\left\lVert \cdot\right\rVert _\infty)$ espace de Banach, on pose
+$$
+u_n(f) = n\int_0^1f(t)\mathrm{d} t-\sum_{k=1}^ nf(\tfrac{k}{n}).
+$$
+$\frac{u_n(f)}{n}$ est l’erreur commise, et on sait que c’est un $\mathcal{O}\left(\frac{1}{n} \right)$ si $f\in C^1([0,1])$. On montre que l’on a $\left\lVert u_n\right\rVert _{\mathcal{L}_c} = 2n\to +\infty$, cela donne l’existence d’une fonction $f$ continue telle que $\frac{u_n(f)}{n}$ n’est pas un $\mathcal{O}\left(\frac{1}{n} \right)$. Autre exemple, sur le même espace, soit $u_n(f)$ le polynôme d’interpolation de degré $n$ donnée par des points équidistants, alors on montre que $\left\lVert u_n\right\rVert _{\mathcal{L}_c} = \Lambda_n = \sup \sum_{i=0}\left|l_i(x)\right|\geq \frac{2^n}{4n^2}\to +\infty$ (cf. Demailly), donc il existe $f$ continue sur $[0,1]$ telle que $\left\lVert u_n(f)\right\rVert _{\infty}\to +\infty.$
+
+Existe-t-il des conditions simple sur $f$ pour que celle-ci soit égale partout à sa série de Fourier ? Oui, c’est le théorème de Jordan-Dirichlet, $f\in C^1(\mathbb{T})$ suffit.
+
+## Références
+
+- Daniel Li, *Analyse fonctionnelle*, p. 112.
+- Gourdon, *Analyse*, p. 425.

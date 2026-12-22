@@ -1,0 +1,42 @@
+# Réarrangement de Riemann
+
+::: {.theoreme}
+**Théorème.** *Soit $\sum a_n$ une série réelle semi-convergente. Alors pour tout $l\in\mathbb{R}$, il existe $\sigma:\mathbb{N}\to\mathbb{N}$ bijective telle que $\sum a_{\sigma(n)}$ soit semi-convergente, de limite $l$.*
+:::
+
+## Démonstration
+
+Partitionnons $\mathbb{N}$ via $E_+ = \{n\in\mathbb{N}, a_n \geq 0\}$, $E_- = \{n\in\mathbb{N}, a_n<0\}.$ Remarquons que $E_+$ et $E_-$ sont infinis. En effet, si l’un était fini, alors la série serait de signe constant à partir d’un certain rang, et sa convergence absolue serait équivalente à sa convergence, absurde par hypothèse.
+
+On a $\sum_{n\in E_+}a_n= \sum_n a_n^{+} = +\infty$ et $\sum_{n\in E_-}a_n = -\sum_{n}a_n^- = -\infty.$ Cela découle par exemple de $a_n^+ = \frac{|a_n|+a_n}{2}$, $a_n^-=\frac{|a_n|-a_n}{2}$, soit somme d’une série convergente et une divergente.
+
+On construit $\sigma$ par récurrence. Posons $\sigma(0) = 0$, puis si $k\geq 0$, disjonction de cas.
+
+Soit $\sum_{i=0}^{k}a_{\sigma(i)}\geq l$, auquel cas posons $\sigma(k+1)$ le plus petit élément de $E_-\setminus\{\sigma(0),\ldots,\sigma(k)\}$ (partie non vide de $\mathbb{N}$, car $E_+$ est infini).
+
+Soit $\sum_{i=0}^ka_{\sigma(i)}<l$, auquel cas posons $\sigma(k+1)$ le plus petit élément de $E_+\setminus\{\sigma(0),\ldots,\sigma(k)\}$ (de même).
+
+Par construction $\sigma$ est injective.
+
+Comme les séries des termes négatifs et positifs divergent, on tombe une infinité de fois dans chaque cas, donc $\sigma$ est surjective. Si on veut préciser ça, allons-y. Soit $N$ non-atteint, par exemple $N\in E_+$. On en déduit que $\sigma(\mathbb{N})\cap E_+$ est fini. Cela signifie qu’à partir d’un certain rang, $a_{\sigma(n)} < 0$ et à partir d’un certain rang $\sum_{i=0}^ka_{\sigma(i)}\geq l.$ La série est à termes négatifs à partir d’un certain rang et minorée, donc converge. Malheureusement elle coïncide à partir d’un certain rang avec la série $\sum_n a_n^-$ qui elle n’est pas convergente: absurde. De même si $N\in E_-$.
+
+Reste à démontrer que $\sum_na_{\sigma(n)}$ converge effectivement vers $l.$ D’abord, on a bien $a_{\sigma(n)}\to 0$. En effet si $\epsilon>0$, il existe $n_0$ tel que $|a_n|\leq\epsilon$ pour $n\geq n_0$, et comme $\{n\in\mathbb{N}, \sigma(n)< n_0\}$ est fini (par injectivité de $\sigma$), on a $\sigma(n)\geq n_0$ et donc $|a_{\sigma(n)}|\leq\epsilon$ si $n\geq n_1.$
+
+Notons $S_n = \sum_{i=0}^na_{\sigma(i)}.$ On sait qu’on a $N\geq n_1$ tel que $\sigma(N)\in E_+$ et $\sigma(N+1)\in E_-.$ En particulier on a $S_{N-1}\leq l < S_N$ et comme $|S_N-S_{N-1}| = \left|a_{\sigma(n)}\right|\leq \epsilon$, il vient
+$$
+l<S_N\leq S_{N-1}+\epsilon\leq l+\epsilon.
+$$
+
+Montrons que l’on a $\left|S_n-l\right|\leq\epsilon$ pour $n\geq N$. Supposons par exemple $S_n>l+\epsilon.$ Toujours comme $|a_{\sigma(n)}|\leq \epsilon$, il vient $S_{n-1}>l$, donc $a_{\sigma(n)}<0$, et $S_n \leq S_{n-1}.$ En itérant cela:
+$$
+l+\epsilon<S_n\leq S_{n+1}\leq \ldots \leq S_N,
+$$
+ce qui est absurde. De même si $S_n<l-\epsilon.$ [□]{.qed}
+
+## Remarques
+
+Cela fonctionne aussi si $l=\pm\infty$, mais il faut adapter. Ce développement me semble impossible à recaser mais il nous en apprend beaucoup sur la différence entre convergence des sommes partielles et convergence absolue.
+
+## Références
+
+- FGN, *Analyse 1*, p. 206.

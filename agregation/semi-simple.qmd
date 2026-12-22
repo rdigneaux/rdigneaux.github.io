@@ -1,0 +1,39 @@
+# Endomorphismes semi-simples
+
+::: {.theoreme}
+**Théorème.** *Soit $E$ un $\mathbb{K}$-espace vectoriel de dimension finie. Alors $u\in\mathcal{L}(E)$ est semi-simple si et seulement si le polynôme minimal $\Pi_u$ est sans facteur carré.*
+:::
+
+## Démonstration
+
+**Sens direct**: par l’absurde, supposons $u$ semi-simple, $\Pi_u$ avec un facteur carré. Si on a $\Pi_u = P^2Q$ dans $\mathbb{K}[X]$, posons $F = \ker P(u)$, c’est bien un sous-espace vectoriel stable par $u$. S’il admettait un supplémentaire $G$, soit $x\in G$, alors $PQ(u)(x)\in G$ (par stabilité) mais par ailleurs $0 = P^2Q(u)(x) = P(u)PQ(u)(x)$, c’est-à-dire $PQ(u)(x)\in \ker P(u) = F.$ Ainsi $PQ(u)(x) \in F\cap G = \{0\}.$ Par ailleurs si $x\in F$, on a aussi $PQ(u)(x) = Q(u)P(u)(x) = 0$, ainsi $PQ(u) = 0.$ Le polynôme $PQ$ annule $u$ mais est de degré $<\deg\Pi_u$, absurde par définition même de $\Pi_u$.
+
+**Sens indirect: un cas particulier**. Supposons que $\Pi_u$ est irréductible. Dans ce cas, $\mathbb{L} := \mathbb{K}[X]/(\Pi_u)$ est un corps. On munit $E$ d’une structure de $\mathbb{L}$-espace vectoriel via $\overline{P}\cdot x = P(u)(x).$ C’est bien défini car cela ne dépend du choix de $P$. Il y a seulement les axiomes pour la loi externe à vérifier, et c’est trivial:
+$$
+\left\{ \begin{array}{ccc} (\overline{P}+\overline{Q})\cdot x & = &\overline{P}\cdot x + \overline{Q}\cdot x \\ \overline{P}\cdot (x+y) & = &\overline{P}\cdot x+\overline{P}\cdot y\\ \overline{P}\cdot\left(\overline{Q}\cdot x \right) & = & \overline{PQ}\cdot x \\ \overline{1}_{\mathbb{L}}\cdot x & =& x \end{array}\right..
+$$
+On vérifie de plus que $F$ est $\mathbb{K}$-sous-espace vectoriel de $E$ $u$-stable si et seulement si c’est un $\mathbb{L}$-sous-espace vectoriel de $E$. En effet, si $F$ est $u$-stable et si $x,y \in F$, on a $x+\overline{P}\cdot y = x+P(u)(y)\in F$ par $u$-stabilité de $F$ donc $F$ est un $\mathbb{L}$-sous-espace vectoriel de $E$. Réciproquement, si $F$ est un $\mathbb{L}$-sous-espace vectoriel de $E$, on a $\overline{X}\cdot x = u(x)\in F$ et $F$ est $u$-stable, ce qui conclut. En particulier si $F$ est $u$-stable alors $F$ est un $\mathbb{L}$-sous-espace vectoriel de $E$, et donc dans ce cadre, $F$ admet un $\mathbb{L}$-supplémentaire $G$. Comme $G$ est un $\mathbb{L}$-sous-espace vectoriel, c’est un $\mathbb{K}$-sous-espace vectoriel $u$-stable, ce qui conclut.
+
+**Sens indirect: cas général**. Notons $\Pi_u = P_1\ldots P_r$ en produits d’irréductibles deux à deux distincts. Par le lemme des noyaux,
+$$
+E = \bigoplus_{k=1}^r\ker P_k(u)=:\bigoplus_{k=1}^r F_k.
+$$
+Chaque $F_k$ étant stable par $u$, notons $u_k = u\big|_{F_k}$ sa restriction. Le polynôme minimal de $u_k$ est $P_k$, polynôme irréductible, de sorte que par ce qui précède, $u_k$ est semi-simple. Soit $F$ sous-espace vectoriel de $E$ $u$-stable. Posons $G_k$ un supplémentaire de $F_k\cap F$, possible car $u_k$ est semi-simple, et $G =\bigoplus_{k=1}^rG_k$, qui est stable par $u$. On a
+$$
+E = \bigoplus_{k=1}^r F_k=\bigoplus_{k=1}^r\left(F_k\cap F \right)\oplus G_k.
+$$
+
+Mais on a $F = \bigoplus_{k=1}^r F_k\cap F.$ En effet, si $v$ est la restriction de $u$ à $F$, alors on a $\Pi_u(v) = 0$, et par lemme des noyaux
+$$
+F= \bigoplus_{k=1}^r\ker P_k(v)=\bigoplus_{k=1}^r\ker P_k(u)\cap F=\bigoplus_{k=1}^rF_k\cap F.
+$$
+Finalement, on a bien $E = F\oplus G$, ce qui conclut. [□]{.qed}
+
+## Remarques
+
+Si $\mathbb{K}$ algébriquement clos, c’est équivalent à $u$ diagonalisable , cela motive la définition de semi-simple. Sur les matrices, $A$ est semi-simple sur $\mathbb{K}$ si et seulement si il existe une extension $\mathbb{L}$ de $\mathbb{K}$ tel que $A$ est diagonalisable sur $\mathbb{L}$ (cela n’a pas de sens pour un endomorphisme). Dans $\mathbb{R}$, ce sont des matrices semblables à $\begin{bmatrix}D&0\\0&B\end{bmatrix}$, avec $D$ diagonale, $B$ diagonale par blocs de $\begin{bmatrix}a&-b\\b& a\end{bmatrix}.$
+
+## Références
+
+- Rombaldi, *Algèbre et géométrie*, p. 623.
+- Gourdon, *Algèbre*, p. 225.

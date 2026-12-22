@@ -1,0 +1,90 @@
+# Groupes et permutations
+
+## Ordre d’un élément
+
+### 1. Groupes d’exposant deux
+
+Soit $(G, \cdot)$ un groupe ne contenant que des éléments d’ordre $1$ ou $2$. Démontrer que $G$ est un groupe abélien. En déduire que tout groupe de cardinal $4$ est abélien.
+
+### 2. Ordre fini des applications affines complexes
+
+Pour $(a,b) \in \mathbb{C}^* \times \mathbb{C}$, on note $f_{a,b}:\mathbb{C} \to \mathbb{C}$ la fonction définie par $f_{a,b}(z)=az+b$. Démontrer que $\left\{f_{a,b},(a,b) \in \mathbb{C}^* \times \mathbb{C}\right\}$ forme un groupe pour la composition. En déterminer les éléments d’ordre fini.
+
+### 3. Élément d’ordre deux dans un groupe d’ordre pair
+
+Soit $G$ un groupe fini de cardinal pair. Démontrer que la relation définie par $x\sim y$ si et seulement si $x=y$ ou $x=y^{-1}$ est une relation d’équivalence. En déduire qu’il existe un élément d’ordre $2$ dans $G$.
+
+### 4. Sous-groupe de torsion
+
+Soit $(G, \cdot)$ un groupe abélien. Montrer que l’ensemble des éléments d’ordre fini de $G$ forme un sous-groupe de $G$.
+
+### 5. Ordre d’une puissance
+
+Soit $(G, \cdot)$ un groupe. Si $x \in G$ est d’ordre $n$, vérifier que $x^d$ est d’ordre $\frac{n}{d}$ si $d$ divise $n$. Plus généralement, vérifier que $x^m$ est d’ordre $\frac{n}{m \land n}$ pour $m \in \mathbb{Z}$ quelconque.
+
+### 6. Produit d’éléments d’ordres premiers entre eux
+
+Soit $(G, \cdot)$ un groupe abélien. Si $x,y \in G$ sont d’ordres respectifs $p$ et $q$ premiers entre eux, démontrer que l’ordre de $xy$ est $pq$. Est-ce vrai si $p$ et $q$ sont quelconques ?
+
+### 7. Ordre d’un produit et rôle de la commutativité
+
+Soit $(G, \cdot)$ un groupe abélien. Si $x,y \in G$ sont d’ordres finis respectifs $p$ et $q$, démontrer que $xy$ est d’ordre fini divisant $p \vee q$. Vérifier ce contre-exemple si $G$ n’est pas abélien :
+$$
+G=\mathrm{GL}_2(\mathbb{R}),\quad x=\begin{pmatrix} 0 &-1 \\ 1 & 0 \end{pmatrix},\quad y=\begin{pmatrix} 0 & 1 \\ -1 &-1 \end{pmatrix}.
+$$
+
+## Sous-groupes et morphismes
+
+### 8. Somme d’un caractère non trivial
+
+Soient $G$ un groupe fini et $f:(G, \cdot) \to \left(\mathbb{C}^*, \times\right)$ un morphisme de groupe non constant. Calculer $\sum_{x \in G}f(x)$. Retrouver une somme classique si $G=\mathbb{U}_n$.
+
+### 9. Morphismes entre groupes cycliques
+
+Déterminer tous les morphismes de $\mathbb{Z}/3\mathbb{Z}$ dans $\mathbb{Z}/4\mathbb{Z}$, puis ceux de $\mathbb{Z}/6\mathbb{Z}$ dans $\mathbb{Z}/8\mathbb{Z}$.
+
+### 10. Ordre et cyclicité dans un produit direct
+
+Soient $K,H$ deux groupes notés multiplicativement.
+
+1. Si $x \in K$ est d’ordre $p$ et $y \in H$ est d’ordre $q$, démontrer que $(x,y)$ est d’ordre $p \vee q$ dans le groupe produit $K \times H$.
+
+2. Supposons $K$ et $H$ cycliques. Démontrer que $K \times H$ est cyclique si et seulement si les ordres de $K$ et $H$ sont premiers entre eux.
+
+### 11. Groupes multiplicatifs réel et complexe
+
+Démontrer que les groupes multiplicatifs $\left(\mathbb{C}^*, \cdot\right)$ et $\left(\mathbb{R}^*, \cdot\right)$ ne sont pas isomorphes (on pourra considérer l’élément $i \in \mathbb{C}^*$).
+
+### 12. Sous-groupe engendré par les nombres premiers
+
+Dans $\left(\mathbb{C}^*, \cdot\right)$ déterminer le sous-groupe engendré par les nombres premiers $\mathcal{P}=\left\{2,3,5,\ldots\right\}$.
+
+### 13. Réunion de deux sous-groupes
+
+Soit $(G, \cdot)$ un groupe et $H,K$ deux sous-groupes de $G$. Démontrer que $H \cup K$ est un sous-groupe de $G$ si et seulement si $H \subseteq K$ ou $K \subseteq H$.
+
+### 14. Sous-groupe monogène des rationnels
+
+Vérifier que $\frac{1}{3}\mathbb{Z}+\frac{3}{5}\mathbb{Z}$ est un sous-groupe monogène de $(\mathbb{Q},+)$.
+
+### 15. Idempotent dans un ensemble associatif fini
+
+Soit $E$ un ensemble fini non vide muni d’une loi de composition interne, associative. Montrer qu’il existe $s \in E$ vérifiant $s^2=s$.
+
+### 16. Nombre de sous-groupes et finitude
+
+Démontrer qu’un groupe est fini si et seulement si l’ensemble de ses sous-groupes est fini.
+
+## Générateurs du groupe symétrique
+
+### 17. Un cycle et une transposition
+
+Dans $\mathfrak{S}_n$, considérons
+$$
+\tau=(1\,2),\,\text{ et }\,\sigma=(1\,2\,\ldots\,n).
+$$
+Calculer $\sigma^k\tau\sigma^{- k}$ pour $0 \leq k \leq n-2$, et en déduire que le sous-groupe engendré par $\left\{\tau,\sigma\right\}$ coïncide avec $\mathfrak{S}_n$.
+
+### 18. Deux familles de transpositions
+
+Démontrer que $\left\{(1\,k),2 \leq k \leq n\right\}$ forme un ensemble générateur de $\mathfrak{S}_n$. En déduire ensuite que $\left\{(k\,k+1),1 \leq k \leq n-1\right\}$ est générateur.

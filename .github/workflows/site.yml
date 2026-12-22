@@ -1,0 +1,38 @@
+name: Publication du site
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Installer Pandoc et LaTeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends pandoc python3-yaml texlive-latex-base texlive-latex-recommended texlive-fonts-recommended lmodern
+      - name: Générer le site et vérifier les liens
+        run: |
+          /usr/bin/python3 rendu.py
+          /usr/bin/python3 verifier.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Mettre en ligne
+        id: deployment
+        uses: actions/deploy-pages@v4

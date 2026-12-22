@@ -1,0 +1,43 @@
+# $\exp:\mathrm{S}_n(\mathbb{R})\to\mathrm{S}_n^{++}(\mathbb{R})$ est un homéomorphisme
+
+::: {.theoreme}
+**Proposition.** *$\exp:S_n(\mathbb{R})\to S_n^{++}(\mathbb{R})$ définit un homéomorphisme.*
+:::
+
+## Démonstration de la proposition
+
+**Étape 1.** L’application est bien définie car si $A\in\mathrm{S}_n(\mathbb{R})$,
+$$
+\exp(A) = \exp(A^\top) = \sum_{k=0}^\infty\tfrac{1}{k!} (A^\top)^k = \sum_{k=0}^\infty\tfrac{1}{k!} (A^k)^\top = \left(\sum_{k=0}^\infty \tfrac{1}{k!}A^k \right)^\top = \exp(A)^\top,
+$$
+puisque la transposition étant linéaire continue, on peut intervertir la transposée et la limite définissant la série. Ainsi $\exp(A)\in\mathrm{S}_n(\mathbb{R})$. Par le théorème spectral appliqué en $A$, on peut écrire $A = P^\top\mathrm{diag}(\lambda_1,\ldots,\lambda_n)P$ où $P\in\mathrm{O}_n(\mathbb{R})$ et $\lambda_1,\ldots,\lambda_n\in\mathbb{R}$. Ainsi
+$$
+\exp(A) = \sum_{k=0}^\infty \tfrac{1}{k!}(P^\top\mathrm{diag}(\lambda_1,\ldots,\lambda_n)P)^k= \sum_{k=0}^\infty \tfrac{1}{k!}P^\top\mathrm{diag}(\lambda_1^k,\ldots,\lambda_n^k)P = P^\top\mathrm{diag}(e^{\lambda_1},\ldots,e^{\lambda_n})P,
+$$
+cette fois puisque la conjugaison par $P$ est linéaire continue donc on peut intervertir la limite et la conjugaison. En particulier les valeurs propres de $\exp(A)$ sont $e^{\lambda_1},\ldots,e^{\lambda_n}$ donc dans $\mathbb{R}_+^*$, et ainsi $\exp(A)\in\mathrm{S}_n^{++}(\mathbb{R}).$
+
+**Étape 2.** Montrons la surjectivité de l’application. Si $A= P^\top\mathrm{diag}(\lambda_1,\ldots,\lambda_n)P\in S_n^{++}(\mathbb{R})$, avec $P\in\mathrm{O}_n(\mathbb{R}),~\lambda_1,\ldots,\lambda_n>0$ alors $B = P^\top\mathrm{diag}(\ln\lambda_1,\ldots,\ln\lambda_n)P$ est symétrique réelle et $\exp(B) = A$, ce qui conclut la surjectivité.
+
+**Étape 3.** Montrons l’injectivité de l’application. Si $\exp(A) = \exp(B)$, notons toujours $A = P^\top\mathrm{diag}(\lambda_1,\ldots,\lambda_n)P$. Soit alors $f$ un polynôme tel que
+$$
+f(e^{\lambda_i}) = \lambda_i,~~i=1,\ldots,n.
+$$
+Cela est possible via une interpolation de Lagrange (potentiellement à un degré plus faible que $n$ si les $(\lambda_i)$ ne sont pas distincts). Alors
+$$
+f(\exp(A)) = P^\top f(\mathrm{diag}(e^{\lambda_1},\ldots,e^{\lambda_n}))P = P^\top\mathrm{diag}(\lambda_1,\ldots,\lambda_n)P = A.
+$$
+Ainsi $B$ commute avec $f(\exp(B)) = f(\exp(A)) = A$ (c’est un polynôme en $B$). Comme ces deux matrices sont diagonalisables via le théorème spectral, on peut co-diagonaliser $A$ et $B$. Si note
+$$
+A = Q^{-1}\mathrm{diag}(\lambda_1,\ldots,\lambda_n)Q,~B = Q^{-1}\mathrm{diag}(\mu_1,\ldots,\mu_n)Q,~Q\in\mathrm{GL}_n(\mathbb{R}),
+$$
+alors $\exp(A) = \exp(B)$ fournit $e^{\lambda_i} = e^{\mu_i},~i=1,\ldots,n$ et donc par injectivité de l’exponentielle réelle, $\lambda_i = \mu_i,~i=1\ldots,n$, c’est-à-dire $A = B$, ce qui conclut l’injectivité.
+
+**Étape 4.** L’application considérée est bien sûr continue. Reste à démontrer que l’application réciproque est continue. Soit $(B_k)_k$ une suite de $\mathrm{S}_n^{++}(\mathbb{R})$, on note $B_k = \exp(A_k)$ avec $A_k\in\mathrm{S}_n(\mathbb{R}).$ Supposons $B_k\to B = \exp(A)\in\mathrm{S}_n^{++}(\mathbb{R})$ (pour n’importe quelle norme). Rappelons déjà que la norme $\left\lVert \cdot\right\rVert _2$ induite par la norme euclidienne sur $\mathbb{R}^n$ coïncide avec le rayon spectral sur les matrices symétriques. Comme $(B_k)_k$ est suite convergente de $\mathrm{S}_n^{+}(\mathbb{R})$, on sait que $(\rho(B_k))_k$ est une suite bornée de $\mathbb{R}_+$. Par ailleurs, comme $B_k^{-1}\to B$, et par continuité de l’inverse matricielle (par exemple via la formule avec la comatrice), on a aussi $(\rho(B_k^{-1}))_k$ borné dans $\mathbb{R}_+$. Comme pour $S\in\mathrm{S}_n^{++}(\mathbb{R})$, $\rho(S) = \max\mathrm{Sp}(S)>0$ et $\rho(S^{-1}) = \min\mathrm{Sp}(S)>0$, on en conclut que le spectre de $B_k$ est inclus dans un compact $[a,b]$ avec $0<a\leq b$, et ce pour tout $k$. Comme $\exp(A_k) = B_k$, le spectre de $A_k$ est inclus dans $[\ln a,\ln b]$, en particulier $(\rho(A_k))_k$ est une suite bornée. Par théorème de Bolzano-Weierstrass, on sait que $A_k$ possède une valeur d’adhérence $A'$. Par continuité et unicité de la limite, on a donc $\exp(A) = \exp(A')$ et par l’étape 3, on sait que $A = A'$. De même, on montre que toute sous-suite convergente de $(A_k)$ converge vers $A$, et ainsi $(A_k)$ possède une unique valeur d’adhérence, et donc $A_k\to A.$ [□]{.qed}
+
+## Remarques
+
+Savoir expliquer pourquoi $\left\lVert A\right\rVert _2=\rho(A)$ lorsque $A$ symétrique. Par exemple (c’est plus fort) savoir qu’on a $\left\lVert A\right\rVert _2 = \sqrt{\rho(AA^*)}$. Sinon c’est une conséquence directe du théorème spectrale.
+
+## Références
+
+- Rombaldi, *Algèbre et géométrie*, p. 771 et p. 780.

@@ -1,0 +1,51 @@
+# Processus de Galton-Watson
+
+::: {.theoreme}
+**Théorème.** *Soit $(X_{i,n})$ une famille de variables aléatoires indépendantes de même loi que $X$, à valeurs dans $\mathbb{N}$ et d’espérance finie $m$, $Z_0=1$ et $Z_{n+1} = \sum_{i=1}^{Z_n} X_{i,n+1}.$ Notons $p_k = \mathbb{P}[X = k]$. Supposons $0<p_0<1$. Alors*
+
+*si $m\leq 1$, alors il y a extinction presque sûrement,*
+
+*si $m>1$, alors la probabilité d’extinction est strictement comprise entre $0$ et $1$.*
+:::
+
+## Démonstration
+
+**Étape 1.** Montrons d’abord que trouver cette probabilité d’extinction revient à trouver un certain point fixe de la fonction génératrice de $X$. Notons $G_X(t) = \sum_{k\geq0}p_kt^k = \mathbb{E}\left[t^X \right]$ pour $t\in[0,1]$. Comme $Z_n$ est indépendant des $X_{i,n+1}$, et les $(X_{i,n})$ étant indépendantes et de même loi:
+$$
+G_{Z_{n+1}}(t) = \mathbb{E}\left[\sum_{k=0}^\infty\mathbf{1}_{Z_{n} = k}t^{\sum_{i=1}^k X_{i,n+1}} \right] = \sum_{k=0}^\infty\mathbb{P}\left[Z_n=k \right]\mathbb{E}\left[t^X \right]^k = G_{Z_n}(G_X(t)) .
+$$
+
+Cela prouve donc $G_{Z_n} = G_X\circ\ldots\circ G_X$, et en particulier $G_{Z_{n+1}} = G_X\circ G_{Z_n}$.
+
+La probabilité d’extinction vaut la limite de la suite croissante majorée $u_n:=\mathbb{P}\left[Z_n=0 \right]= G_{Z_n}(0)$, par théorème de convergence monotone:
+$$
+\mathbb{P}\left[\bigcup_{n=0}^\infty \{Z_n = 0\} \right] = \lim\limits_{n\to+\infty} \mathbb{P}\left[Z_n = 0 \right].
+$$
+Ainsi trouver la limite revient à étudier la suite récurrente $u_{n+1} = G_X(u_n)$ où $u_0=0$.
+
+**Étape 2.** On étudie la monotonie et la convexité de $G_X$. C’est une série entière de rayon de convergence $\geq1$, en particulier $C^\infty$ sur $[0,1[$. Comme $X$ est $L^1$, $G_X$ est même $C^1$ sur $[0,1]$, vérifie $G_X(1) = 1,~G_X'(1) = m$. En calculant les dérivées successives, on montre qu’elle est strictement croissante sur $]0,1[$, conxeve sur $]0,1[$, et strictement convexe lorsque $p_0+p_1<1$. Si jamais $p_0+p_1=1$: $G_X$ est fonction affine et on a $m = p_1<1$. En particulier $m\geq 1$ implique $G_X$ strictement convexe.
+
+**Étape 3.** Montrons que $u_n$ converge vers le plus petit point fixe $x$ de $G_X$, notée $l_0\in[0,1]$. En effet $l_0\geq 0$, donc par croissance (cf. étape 2), $G_{Z_n}(l_0) \geq G_{Z_n}(0)$ soit $l_0\geq u_n$. Comme $u_n$ converge vers un point fixe de $G_X$, $u_n$ converge vers $l_0$.
+
+**Étape 4.** On conclut quant à la nature de ce plus petit point fixe en distinguant selon les valeurs prises par $m$, en utilisant la convexité (cf. étape 2). Il faut faire des dessins !
+
+Si $m<1$: la simple convexité en $(1,1)$ donne $G_X(t) \geq m(t-1)+1 \geq t$ avec inégalité stricte si $t<1$, donc $l_0 = 1$ est la probabilité d’extinction.
+
+Si $m=1$: la convexité en $(1,1)$ aboutit de même, cette fois car $G_X$ est strictement convexe.
+
+Si $m>1$: on a $G_X(t) < t$ pour $t$ proche de $1$, ainsi par théorème des valeurs intermédiaires, $G_X$ admet un point fixe $l\in]0,1[$, a priori différent de $l_0$. Utilisons la stricte convexité: le point $(l,l)$ devrait être strictement en dessous de la corde entre $(l_0,l_0)$ et $(1,1)$ si $l>l_0$. C’est absurde, donc $l= l_0$, et la probabilité d’extinction est l’unique point fixe de $G_X$ sur $[0,1[.$ [□]{.qed}
+
+## Remarques
+
+Par ailleurs notre relation de récurrence sur $G_{Z_n}$ permet d’avoir $\mathbb{E}[Z_n] = m^n$. En effet dériver une fois la relation $G_{Z_{n+1}} = G_{Z_n}\circ G_X$ donne
+$$
+G'_{Z_{n+1}}(t) = G'_X(t)~G'_{Z_n}(G_X(t)),
+$$
+soit pour $t\to 1^-$:
+$$
+\mathbb{E}\left[Z_{n+1} \right] = \mathbb{E}\left[Z_n \right]m.
+$$
+
+## Références
+
+- Caldero, *Carnet de voyage en Analystan*, p. 226.

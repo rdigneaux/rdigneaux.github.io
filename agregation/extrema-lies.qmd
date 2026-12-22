@@ -1,0 +1,78 @@
+# Théorème des extrema liés (version sous-variété)
+
+::: {.theoreme}
+**Théorème.** *Soit $\Omega$ un ouvert de $\mathbb{R}^n$, $f:\Omega\to \mathbb{R}$ et $g=(g_1,\ldots,g_r) :\Omega\to \mathbb{R}^r$ tous deux de classe $C^1$. Supposons que $g$ soit une submersion en tout point, de sorte que $M = g^{-1}(\{0\})$ soit une sous-variété. Si $f$ restreint à $M$ admet un extremum relatif en $a\in M$, alors il existe $(\lambda_1,\ldots,\lambda_r)$ réels, uniques, appelés les multiplicateurs de Lagrange, tels que*
+$$
+Df(a) = \lambda_1Dg_1(a)+\ldots \lambda_rDg_r(a).
+$$
+:::
+
+## Préliminaires
+
+**Lemme (dualité).** *Soit $u,v_1,\ldots,v_r\in (\mathbb{R}^n)^*$ avec $(v_1,\ldots,v_r)$ famille libre de $(\mathbb{R}^n)^*$ et telle que
+$$
+\bigcap_{i=1}^r\ker v_i \subseteq \ker u.
+$$
+Alors $u$ est combinaison linéaire des $v_1,\ldots,v_r$.*
+
+*Preuve.* En effet, posons
+$$
+V = \mathrm{Vect}(v_1,\ldots,v_r),~~ U= \mathrm{Vect}(u).
+$$
+Alors
+$$
+\bigcap_{i=1}^r\ker v_i = \left\{x\in \mathbb{R}^n,~\forall v\in V,~v(x) = 0 \right\} = V^\circ,~\ker u = U^\circ.
+$$
+Alors par les résultats sur le dual:
+$$
+V^\circ \subseteq U^\circ \iff (U^\circ)^\perp \subseteq (V^\circ)^\perp \iff U \subseteq V.
+$$
+[□]{.qed}
+
+## Démonstration du théorème
+
+**Étape 1.** Remarquons que $M$ est une sous-variété de dimension $n-r$ par la caractérisation via les submersions (sûrement à mettre dans le plan...). Il faut utiliser la forme normale des submersions ...
+
+**Étape 2.** Montrons que $T_aM$ est de même dimension que $M$. Par définition des sous-variétés, il existe $h$ difféomorphisme, $\mathcal{U}$ voisinage de $a$, tel que
+$$
+h(\mathcal{U}\cap M) = h(\mathcal{U})\cap(\mathbb{R}^{n-r}\times\{0_r\}).
+$$
+Il suffit de montrer que
+$$
+T_aM = (Dh(a))^{-1}(\mathbb{R}^{n-r}\times \{0_r\}).
+$$
+Soit donc $v\in T_aM$, et $\gamma:]-\epsilon,\epsilon[\to M$ de classe $C^1$ telle que $\gamma(0) = a$, $\gamma'(0) = v$. Localement autour de $t=0$, $\gamma(t)\in\mathcal{U}\cap M$ donc $h(\gamma(t))\in\mathbb{R}^{n-r}\times\{0_r\}$. En particulier en dérivant
+$$
+Dh(\gamma(t))(\gamma'(t))\in\mathbb{R}^{n-r}\times\{0_r\},
+$$
+donc en $t=0$, $Dh(a)v\in\mathbb{R}^{n-r}\times\{0_r\}.$ Réciproquement, soit $w\in\mathbb{R}^{n-r}\times\{0_r\}.$ Alors pour $|t|<\epsilon$ avec $\epsilon$ assez petit, on a $tw+h(a)\in h(\mathcal{U})\cap(\mathbb{R}^{n-r}\times\{0_r\})$. Soit donc $\gamma(t) = h^{-1}(tw+h(a))\in M,$ alors $\gamma(0) = a$ et
+$$
+\gamma'(0) = D(h^{-1})(h(a))w =(Dh(a))^{-1}w.
+$$
+Ainsi $(Dh(a))^{-1}w \in T_aM$, ce qui conclut.
+
+**Étape 3.** Montrons que l’espace tangent $T_aM$ coïncide avec
+$$
+\ker Dg(a) = \bigcap_{k=1}^r\ker Dg_k(a).
+$$
+Par l’étape 2, $T_aM$ est de dimension $n-r$. Or
+$$
+\dim \ker Dg(a) = n - \mathrm{rg} Dg(a) = n-r
+$$
+par théorème du rang. Il suffit donc de montrer une inclusion. Soit $v\in T_aM$, notons $\gamma$ de même que précédemment. Comme $\gamma$ est à valeurs dans $M$, on a pour tout $k$, $Dg_k(a)(\gamma(t)) = 0$ pour tout $t\in I.$ En différentiant:
+$$
+\forall t\in I,~Dg_k(\gamma(t))(\gamma'(t)) = 0.
+$$
+En $t=0$, on a $v\in\ker Dg_k(a)$ pour tout $k$, soit $v\in T$, ce qui conclut l’égalité $\ker Dg(a)= T_aM.$
+
+**Étape 4.** Montrons finalement que $T_aM \subseteq \ker Df(a)$. Soit $v\in T_aM$, et $\gamma$ noté de même que précédemment. Alors $f\circ \gamma$ possède un extremum local en $t=0$, donc en différentiant et en évaluant en $t=0$, il vient $v\in\ker Df(a)$, de même que précédemment. En appliquant le lemme sur la dualité, cela conclut. [□]{.qed}
+
+**Application.** Le théorème spectral. Soit $E$ un $\mathbb{R}$-espace vectoriel de dimension finie, et $u\in\mathcal{L}(E)$ symétrique. Montrons que $u$ est diagonalisable. Par récurrence, il suffit de montrer qu’on peut trouver un vecteur propre. Pour cela, on prend $f:x\in E \mapsto \left\langle u(x) \big\vert x \right\rangle$ et $g:x\in E\mapsto \left\langle x \big\vert x \right\rangle -1.$ On a $g(x) = 0$ dans $\Gamma = \mathbb{S}$ sphère unité de $E$, compact, donc $f$ continue y admet un maximum, atteint en $e\in\mathbb{S}$. Par le théorème, on a $Df(e) = \lambda Dg(e)$ c’est-à-dire $2\lambda\left\langle e \big\vert h \right\rangle = 2\left\langle u(e) \big\vert h \right\rangle$ pour tout $h\in\mathbb{R}^n.$ Ainsi $u(e) = \lambda e$, ce qui conclut.
+
+## Remarques
+
+En réalité il suffit que $g$ soit une submersion en le point $a$, cela implique que $M$ est une sous-variété localement autour de $a$. En effet si $g$ est une submersion en $a$, c’est-à-dire que la jacobienne de $g$ en $a$ est de rang $r$, alors cette propriété est vraie localement en $a$ puisque le fait d’être de rang $r$ est équivalent à "il existe un mineur non-nul d’ordre $r$".
+
+## Références
+
+- Lafontaine, *Variétés différentielles*, p. 28 (pour des détails sur les sous-variétés et les submersions).

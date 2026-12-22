@@ -1,0 +1,124 @@
+# Agrégation
+
+J’ai préparé l’agrégation de mathématiques à l’ENS Paris-Saclay. Je rassemble ici mes développements et les leçons dans lesquelles je les avais prévus pour l’oral.
+
+Si vous repérez une erreur, une coquille ou un lien qui ne fonctionne pas, n’hésitez pas à [me contacter](mailto:rafael.digneaux@univ-lille.fr).
+
+::: {.raccourcis}
+[Algèbre](#agregation/dev-algebre) [Analyse](#agregation/dev-analyse) [Compléments](#agregation/complements) [Recasage par leçon](#agregation/recasage)
+:::
+
+## Algèbre {#dev-algebre}
+
+::: {.sommaire}
+SOMMAIRE0
+:::
+
+## Analyse {#dev-analyse}
+
+::: {.sommaire}
+SOMMAIRE1
+:::
+
+## Compléments {#complements}
+
+Ces six développements ne figurent pas dans mon tableau de recasage.
+
+::: {.sommaire}
+SOMMAIRE2
+:::
+
+## Recasage par leçon {#recasage}
+
+::: {.raccourcis}
+[Algèbre · 35 leçons](#agregation/algebre) [Analyse · 35 leçons](#agregation/analyse) [Retour au sommaire](#agregation)
+:::
+
+### Algèbre {#algebre}
+
+| N° | Sujet | Dév. 1 | Dév. 2 | Dév. 3 |
+|:---|:------|:-------|:-------|:-------|
+| 101 | Action de groupe | [Card. $\mathcal{D}_n(\mathbb F_q)$](#diagonalisables) | [Réciprocité](#reciprocite) | [Proba commute](#commutation) |
+| 102 | Groupe $\mathbb U_n$ | [Cyclotomie](#cyclotomie) | [Burnside](#burnside) | [Suite de polygones](#polygones) |
+| 103 | Conjugaison et sous-groupes distingués | [$\mathfrak A_n$ simple](#alterne) | [Brauer](#brauer) | [Proba commute](#commutation) |
+| 104 | Groupes finis | [$\mathfrak A_n$ simple](#alterne) | [Proba commute](#commutation) |  |
+| 105 | Groupe $\mathfrak S_n$ | [$\mathfrak A_n$ simple](#alterne) | [Brauer](#brauer) |  |
+| 106 | Groupe $\mathrm{GL}(E)$ | [Card. $\mathcal{D}_n(\mathbb F_q)$](#diagonalisables) | [Burnside](#burnside) | [$\mathrm{SO}$ simple](#rotations) |
+| 108 | Parties génératrices | [$\mathfrak A_n$ simple](#alterne) | [$\mathrm{SO}$ simple](#rotations) |  |
+| 120 | Anneaux $\mathbb Z/n\mathbb Z$ | [Réciprocité](#reciprocite) | [Chinois](#chinois) | [Cyclotomie](#cyclotomie) |
+| 121 | Nombres premiers | [Deux carrés](#fermat) | [Cyclotomie](#cyclotomie) | [Réciprocité](#reciprocite) |
+| 122 | Anneaux principaux | [Deux carrés](#fermat) | [Chinois](#chinois) | [Semi-simple](#semi-simple) |
+| 123 | Corps finis | [Irréd. de $\mathbb F_p[X]$](#irreductibles) | [Réciprocité](#reciprocite) |  |
+| 125 | Extensions de corps | [Irréd. de $\mathbb F_p[X]$](#irreductibles) | [Cyclotomie](#cyclotomie) |  |
+| 126 | Équations arithmétiques | [Deux carrés](#fermat) | [Réciprocité](#reciprocite) | [Chinois](#chinois) |
+| 141 | Polynômes irréductibles | [Irréd. de $\mathbb F_p[X]$](#irreductibles) | [Cyclotomie](#cyclotomie) |  |
+| 142 | PGCD et PPCM | [Brauer](#brauer) | [Chinois](#chinois) |  |
+| 144 | Racines d’un polynôme | [Gauss-Lucas](#gauss-lucas) | [Cyclotomie](#cyclotomie) |  |
+| 148 | Décomposition matricielle | [Décomposition polaire](#polaire) | [Frobenius](#frobenius) |  |
+| 149 | Valeurs et vecteurs propres | [Suite de polygones](#polygones) | [Burnside](#burnside) |  |
+| 151 | Dimension et rang | [Commutant](#commutant) | [Frobenius](#frobenius) | [Extrema liés](#extrema-lies) |
+| 152 | Déterminant | [Müntz](#muntz) | [John-Loewner](#john-loewner) | [Brauer](#brauer) |
+| 153 | Polynômes d’endomorphismes et réduction | [Semi-simple](#semi-simple) | [Burnside](#burnside) | [Frobenius](#frobenius) |
+| 154 | Sous-espaces stables | [Semi-simple](#semi-simple) | [Frobenius](#frobenius) | [Card. $\mathcal{D}_n(\mathbb F_q)$](#diagonalisables) |
+| 155 | Endomorphismes diagonalisables | [Card. $\mathcal{D}_n(\mathbb F_q)$](#diagonalisables) | [Burnside](#burnside) | [Semi-simple](#semi-simple) |
+| 156 | Exponentielle matricielle | [$\exp$ sur $\mathcal S_n$](#exp-sym) | [Images de $\exp$](#images-exp) |  |
+| 157 | Trigonalisation et nilpotence | [Burnside](#burnside) | [Commutant](#commutant) |  |
+| 158 | $S_n(\mathbb R)$, $H_n(\mathbb C)$ | [$\exp$ sur $\mathcal S_n$](#exp-sym) | [John-Loewner](#john-loewner) | [Décomposition polaire](#polaire) |
+| 159 | Formes linéaires et dualité | [Frobenius](#frobenius) | [Extrema liés](#extrema-lies) |  |
+| 160 | Endomorphismes d’un espace euclidien | [$\mathrm{SO}$ simple](#rotations) | [Décomposition polaire](#polaire) |  |
+| 161 | Distances et isométries | [$\mathrm{SO}$ simple](#rotations) | [Isométries cubes](#isometries) |  |
+| 162 | Systèmes d’équations | [Commutant](#commutant) | [Brauer](#brauer) | [Suite de polygones](#polygones) |
+| 170 | Formes quadratiques et orthogonalité | [John-Loewner](#john-loewner) | [Morse](#morse) | [Réciprocité](#reciprocite) |
+| 171 | Formes quadratiques réelles et coniques | [John-Loewner](#john-loewner) | [Morse](#morse) |  |
+| 181 | Barycentres et convexité | [Suite de polygones](#polygones) | [Gauss-Lucas](#gauss-lucas) |  |
+| 190 | Combinatoire et dénombrement | [Card. $\mathcal{D}_n(\mathbb F_q)$](#diagonalisables) | [Réciprocité](#reciprocite) | [Brauer](#brauer) |
+| 191 | Algèbre en géométrie | [Suite de polygones](#polygones) | [John-Loewner](#john-loewner) |  |
+
+[Retour au sommaire](#agregation){.retour}
+
+### Analyse {#analyse}
+
+| N° | Sujet | Dév. 1 | Dév. 2 | Dév. 3 |
+|:---|:------|:-------|:-------|:-------|
+| 201 | Espaces de fonctions | [Stone-Weierstrass](#stone-weierstrass) | [Bergman](#bergman) | [Müntz](#muntz) |
+| 203 | Compacité | [Stone-Weierstrass](#stone-weierstrass) | [John-Loewner](#john-loewner) |  |
+| 204 | Connexité | [$\mathrm{SO}$ simple](#rotations) | [Images de $\exp$](#images-exp) |  |
+| 205 | Espaces complets | [Bergman](#bergman) | [Banach-Steinhaus](#banach-steinhaus) | [Lax-Milgram](#lax-milgram) |
+| 206 | Dimension finie en analyse | [Müntz](#muntz) | [Extrema liés](#extrema-lies) |  |
+| 208 | Espaces vectoriels normés et applications linéaires | [Banach-Steinhaus](#banach-steinhaus) | [Müntz](#muntz) | [Lax-Milgram](#lax-milgram) |
+| 209 | Approximation d’une fonction | [Stone-Weierstrass](#stone-weierstrass) | [Müntz](#muntz) |  |
+| 213 | Espaces de Hilbert | [Bergman](#bergman) | [Lax-Milgram](#lax-milgram) |  |
+| 214 | Inversion locale et fonctions implicites | [Extrema liés](#extrema-lies) | [Morse](#morse) |  |
+| 215 | Applications différentiables | [Extrema liés](#extrema-lies) | [Morse](#morse) |  |
+| 219 | Extremums | [Extrema liés](#extrema-lies) | [John-Loewner](#john-loewner) |  |
+| 220 | EDO | [Lax-Milgram](#lax-milgram) | [Cauchy-Lipschitz](#cauchy-lipschitz) |  |
+| 221 | EDO linéaires | [Lax-Milgram](#lax-milgram) | [Cauchy-Lipschitz](#cauchy-lipschitz) |  |
+| 223 | Suites | [Stirling](#stirling) | [Suite dynamique](#dynamique) | [Galton-Watson](#galton-watson) |
+| 224 | Développements asymptotiques | [Euler-Maclaurin](#euler-maclaurin) | [Laplace](#laplace) |  |
+| 226 | Suites $u_{n+1}=f(u_n)$ | [Galton-Watson](#galton-watson) | [Suite dynamique](#dynamique) |  |
+| 228 | Continuité et dérivabilité | [Euler-Maclaurin](#euler-maclaurin) | [Laplace](#laplace) | [Lax-Milgram](#lax-milgram) |
+| 229 | Fonctions monotones et convexes | [Galton-Watson](#galton-watson) | [Bohr-Mollerup](#bohr-mollerup) |  |
+| 230 | Séries de nombres | [Euler-Maclaurin](#euler-maclaurin) | [Abel/Tauber](#abel-tauber) | [$\zeta(2k)$](#zeta) |
+| 234 | Espaces $L^p$ | [Inversion de Fourier](#inversion-fourier) | [Bergman](#bergman) | [Laplace](#laplace) |
+| 235 | Interversion | [Abel/Tauber](#abel-tauber) | [Banach-Steinhaus](#banach-steinhaus) |  |
+| 236 | Calcul d’intégrales | [Stirling](#stirling) | [Inversion de Fourier](#inversion-fourier) |  |
+| 239 | Intégrales à paramètres | [Inversion de Fourier](#inversion-fourier) | [Laplace](#laplace) | [Paley-Wiener](#paley-wiener) |
+| 241 | Suites et séries de fonctions | [Abel/Tauber](#abel-tauber) | [Inversion de Fourier](#inversion-fourier) |  |
+| 243 | Séries entières | [Abel/Tauber](#abel-tauber) | [Galton-Watson](#galton-watson) |  |
+| 245 | Fonctions holomorphes | [Paley-Wiener](#paley-wiener) | [Bergman](#bergman) |  |
+| 246 | Séries de Fourier | [Banach-Steinhaus](#banach-steinhaus) | [$\zeta(2k)$](#zeta) |  |
+| 250 | Transformation de Fourier | [Inversion de Fourier](#inversion-fourier) | [Paley-Wiener](#paley-wiener) |  |
+| 253 | Convexité | [Galton-Watson](#galton-watson) | [Bohr-Mollerup](#bohr-mollerup) | [John-Loewner](#john-loewner) |
+| 261 | Loi d’une variable aléatoire | [TCL](#tcl) | [Galton-Watson](#galton-watson) |  |
+| 262 | Convergence de variables aléatoires | [TCL](#tcl) | [Hoeffding](#hoeffding) |  |
+| 264 | Variables aléatoires discrètes | [Marche aléatoire](#marche-aleatoire) | [Galton-Watson](#galton-watson) |  |
+| 265 | Fonctions usuelles | [Bohr-Mollerup](#bohr-mollerup) | [Euler-Maclaurin](#euler-maclaurin) | [$\zeta(2k)$](#zeta) |
+| 266 | Indépendance | [Galton-Watson](#galton-watson) | [TCL](#tcl) | [Marche aléatoire](#marche-aleatoire) |
+| 267 | Courbes | [Paley-Wiener](#paley-wiener) | [Extrema liés](#extrema-lies) | [$\mathrm{SO}$ simple](#rotations) |
+
+[Retour au sommaire](#agregation){.retour}
+
+## Documents d’origine
+
+- [Recueil complet et tableau des couplages](https://drive.google.com/file/d/1oyLSfNsGak0XM7tU6gyZlOHgyf5aSLyu/view?usp=sharing){target="_blank" rel="noopener"} · PDF sur Google Drive
+- [Retour sur les oraux](https://drive.google.com/file/d/1LyKitizrVAXQ0SOechI4-b2MoopUB4Zs/view?usp=sharing){target="_blank" rel="noopener"} · PDF sur Google Drive

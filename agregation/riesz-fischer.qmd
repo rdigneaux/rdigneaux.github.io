@@ -1,0 +1,69 @@
+# Théorème de Riesz-Fischer
+
+::: {.theoreme}
+**Théorème.** *Soit $(X,\mu)$ un espace mesuré. Pour tout $p\in[1,+\infty]$, $L^p(X,\mu)$ est un espace de Banach.*
+:::
+
+## Démonstration
+
+Commençons par le cas $p=+\infty.$ Rappelons que c’est ici un supremum essentiel ($\left\lVert f\right\rVert _{\infty} = \inf\{M\geq 0,~\left|f\right|\leq M~\mu-\mathrm{pp}\}$). Soit $(f_n)$ une suite de Cauchy de $L^{\infty}(X,\mu)$. Par définition:
+$$
+\forall k\in\mathbb{N}^*,\exists N\geq 0,~\forall m,n\geq N,~\left\lVert f_n-f_m\right\rVert _{\infty}\leq \tfrac{1}{k}.
+$$
+En particulier par réunion dénombrable des ensembles négligeables associés aux couples $(m,n)$, on a $\mathcal{N}_k$ tel que $\mu(\mathcal{N}_k) = 0$ et
+$$
+\forall k\in\mathbb{N}^*,\exists N\geq 0,~\forall m,n\geq N,~\forall x\in X\setminus \mathcal{N}_k, ~\left|f_n(x)-f_m(x)\right|\leq \tfrac{1}{k}.
+$$
+Par union dénombrable de négligeables, $\mathcal{N} = \bigcup_k\mathcal{N}_k$ vérifie
+$$
+\forall x\in X\setminus\mathcal{N},~\forall k\in\mathbb{N}^*,~\exists N\geq0,~\forall m,n\geq N,~\left|f_n(x)-f_m(x)\right|\leq \tfrac{1}{k}.
+$$
+Ainsi $\mu$-presque partout, $(f_n(x))$ est de Cauchy dans $\mathbb{R}$ complet, soit donc $f(x)$ sa limite. Passer à la limite en $m\to+\infty$ en fixant $n$ donne
+$$
+\forall k\in\mathbb{N}^*,~\exists N\geq0,~\forall n\geq N,\forall x\in X\setminus\mathcal{N},~\left|f_n(x)-f(x)\right|\leq \tfrac{1}{k},
+$$
+c’est-à-dire
+$$
+\forall k\in\mathbb{N}^*,~\exists N\geq0,~\forall n\geq N,~\left\lVert f_n-f\right\rVert _{\infty}\leq \tfrac{1}{k}.
+$$
+Cela montre que $f\in L^{\infty}(X,\mu)$ (en $k=1$, on a $\left\lVert f\right\rVert _{\infty} \leq 1+\left\lVert f_N\right\rVert _{\infty}<+\infty$) et $\left\lVert f_n-f\right\rVert _{\infty}\to 0.$
+
+Soit $p\in[1,+\infty[$. Si
+$$
+\forall\epsilon>0,~\exists N\geq0,~\forall m,n\geq N,~\lVert f_n-f_m\rVert_{p}\leq\epsilon.
+$$
+Alors on construit par récurrence une suite d’entiers $(\phi(k))$ telle que
+$$
+\forall k\geq1,~ \lVert f_{\phi(k+1)}-f_{\phi(k)}\rVert_{p}\leq \tfrac{1}{2^k}.
+$$
+Si on note $g_n = \sum_{k=1}^n\left|f_{\phi(k+1)}-f_{\phi(k)}\right|$, alors $g_n\in L^p(X,\mu)$ forme une suite (définie $\mu$-presque partout) croissante de fonction à valeurs dans $[0,+\infty]$. Elle admet une limite simple $g$, a priori juste mesurable. Mais le lemme de Fatou (tout est positif) indique
+$$
+\int_X g^p\mathrm{d}\mu = \int_X \liminf g_n^p\mathrm{d}\mu \leq \liminf\int_X g^p_n\mathrm{d}\mu =\liminf \lVert g_n\rVert_{p}^p\leq 1,
+$$
+puisque par inégalité de Minkowski
+$$
+\lVert g_n\rVert_{p} \leq \sum_{k=1}^n\lVert f_{\phi(k+1)}-f_{\phi(k)}\rVert_{p}\leq \sum_{k=1}^n\frac{1}{2^k}\leq 1.
+$$
+En particulier $(g_n)$ converge $\mu$-presque partout simplement vers $g$, et $g$ est dans $L^p(X,\mu)$, donc est finie $\mu$-presque partout.
+
+Finalement, pour $\mu$-presque partout tout $x$, on a
+$$
+\forall m\geq n,~\left|f_{\phi(m)}(x)-f_{\phi(n)}(x)\right| \leq \sum_{k=n}^{m-1}\left|f_{\phi(k+1)}(x)-f_{\phi(k)}(x)\right| \leq g(x)-g_{n-1}(x).
+$$
+Ainsi $(f_{\phi(n)})$ forme une suite de Cauchy dans $\mathbb{R}$ complet, donc converge vers une limite $f(x)$ (définie $\mu$-presque partout). Ensuite, si on fait tendre $m\to+\infty$, il vient $\left|f(x)-f_{\phi(n)}(x)\right| \leq g(x)$. Cela donne $f\in L^p(X,\mu)$ (en $n=1$ par exemple). Cela fournit également une domination permettant d’appliquer le théorème de convergence dominée et de conclure: la suite $(f_{\phi(n)})$ est une sous-suite convergente de $(f_n)$ dans $L^p$.
+
+Une suite de Cauchy admettant une valeur d’adhérence est convergente donc c’est fini. En effet
+$$
+\lVert f-f_n\rVert_{p}\leq \lVert f-f_{\phi(m)}\rVert_{p}+\lVert f_{\phi(m)}-f_n\rVert_{p},
+$$
+le premier terme est $\leq\epsilon$ lorsque $\phi(m)$ est grand, et le second aussi lorsque $\phi(m)$ et $n$ sont grands, ce qui conclut. [□]{.qed}
+
+## Remarques
+
+On a démontré un corollaire important: la convergence $L^p$ implique la convergence $\mu$-presque partout d’une sous-suite. Par contre ça ne marche pas avec la suite elle-même ! Cf. l’exemple classique, sur $[0,1]$, $(f_n)$ définie par $f_{2^k+j} = 2^{-k}\mathbf{1}_{[j 2^{-k},(j+1)2 ^{-k}]}$ pour $k\in\mathbb{N},~j<2^{k}$. C’est une indicatrice dont la norme $L^p$ tend vers $0$, mais qui fait des aller-retours dans $[0,1]$, donc ne converge nulle-part. Par contre $(f_{2^n})$ est une sous-suite qui converge presque partout.
+
+## Références
+
+- Rudin, p. 83.
+- Lesevre, *131 développements*, p. 303.
+- Daniel Li, *Analyse fonctionnelle*, p. 10.

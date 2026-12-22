@@ -1,0 +1,83 @@
+# Polynômes irréductibles sur $\mathbb{F}_p$
+
+::: {.theoreme}
+**Théorème.** *Il existe des polynômes irréductibles unitaires de degré $n$ dans $\mathbb{F}_p[X]$, et leur nombre $I_p(n)$ vérifie*
+$$
+nI_p(n) = \sum_{d|n}p^d\mu(\tfrac{n}{d}),~~I_p(n)\mathop{\sim}\limits_{n\to\infty} \frac{p^n}{n}.
+$$
+
+*En particulier on peut toujours construire $\mathbb{F}_{p^n}$ comme un corps de rupture.*
+:::
+
+## Préliminaires
+
+**Rappel.** *(Inversion de Möbius) Si $f(n) = \sum_{d|n} g(d)$, alors $g(n) = \sum_{d|n} f(d)\mu(\tfrac{n}{d}).$*
+
+*Preuve.* La fonction $\mu$ est définie par $\mu(1)=1,~\mu(p_1\ldots p_r) = (-1)^r$, et $\mu(n) = 0$ ailleurs. Alors soit $\mu(1) = 1$, soit, si $n=p_1^{\alpha_1}\ldots p_r^{\alpha_r}$:
+
+$$
+\sum_{d|n}\mu(d) = \sum_{\epsilon_1,\ldots\epsilon_r\in\{0,1\}}(-1)^{\epsilon_1+\ldots+\epsilon_r}=\sum_{i=0}^r\binom{r}{i}(-1)^i = 0.
+$$
+Enfin
+$$
+\begin{array}{ll} \sum_{d|n}\mu(d)f(\tfrac{n}{d}) & = \sum_{d|n}\sum_{d'|\frac{n}{d}}g(d') \\ & = \sum_{dd'|n}\mu(d)g(d') \\ & = \sum_{d'|n}g(d')\sum_{d|\frac{n}{d'}}\mu(d)\\ & = \sum_{d'|n}g(d')\mathbf{1}_{d'=n} \\ & = g(n). \end{array}
+$$
+[□]{.qed}
+
+**Lemme.** *Si $P_n=X^{p^n}-X$, alors
+$$
+P_n = X^{p^n}-X = \prod_{d|n}\prod_{P\in\mathcal{U}_p(d)}P,
+$$
+où $\mathcal{U}_p(d)$ est l’ensemble des polynômes irréductibles unitaires de degré $d$ dans $\mathbb{F}_p[X].$*
+
+*Preuve.* Soit $P$ un facteur irréductible de $P_n$, de degré $d$. Montrons que $d|n.$ Le corps de rupture $\mathbb{F}_p[X]/(P)\cong \mathbb{F}_{p^d}$ est une extension de $\mathbb{F}_p.$ Par ailleurs ce corps de rupture est inclus dans le corps de décomposition $D_{\mathbb{F}_p}(X^{p^n}-X) \cong \mathbb{F}_{p^n}$. En particulier $\mathbb{F}_{p^n}$ est un $\mathbb{F}_{p^d}$-espace vectoriel, donc en prenant les cardinaux, $p^n = (p^d)^r = p^{dr}$, et $d|n$. Si on veut faire apparaître des extensions de corps, la suite d’extension $\mathbb{F}_p\subseteq \mathbb{F}_{p^d}\subseteq \mathbb{F}_{p^n}$ donne avec le théorème de la base téléscopique:
+$$
+[\mathbb{F}_{p^n}:\mathbb{F}_p] = [\mathbb{F}_{p^n}:\mathbb{F}_{p^d}][\mathbb{F}_{p^d}:\mathbb{F}_p],
+$$
+c’est-à-dire $n= [\mathbb{F}_{p^n}:\mathbb{F}_{p^d}]d$ donc $d|n$.
+
+Réciproquement, soit $d|n$, et $P\in\mathcal{U}_p(d).$ Montrons que $P|P_n.$ Alors $\mathbb{F}_p[X]/(P) \cong \mathbb{F}_{p^d}$ est le corps à $p^d$ éléments. Par définition de $\mathbb{F}_{p^d}$, si $x= \overline{X},$ on a $x^{p^d} = x$. Comme $d|n$, on a
+$$
+x^{p^n} = x^{p^{kd}} = x^{p^{d+(k-1)d}} = \left(x^{p^d} \right)^{p^{(k-1)d}} = x^{p^{(k-1)d}} = \ldots = x.
+$$
+Ainsi $x$ est une racine de $P_n$. Comme $P$ est le polynôme minimal de $x$ sur $\mathbb{F}_p$, on a $P|P_n$.
+
+Les facteurs irréductibles de $P_n$ sont donc exactement les éléments des $\mathcal{U}_p(d)$, où $d$ parcourt les diviseurs de $n$. Comme $P_n' = -1$, on a $P_n'\wedge P_n= 1$ et ces facteurs sont simples ce qui conclut. [□]{.qed}
+
+## Démonstration du théorème
+
+Passons aux degrés dans le produit donnant $P_n$ dans le lemme:
+$$
+p^n = \sum_{d|n}dI_p(d).
+$$
+Via le rappel:
+$$
+nI_p(n) = \sum_{d|n}p^d\mu(\tfrac{n}{d}).
+$$
+Ainsi
+
+$$
+\left|\frac{nI_p(n)}{p^n}-1\right| \leq \sum_{d|n,~d\ne n}p^{d-n}\left|\mu(\tfrac{n}{d})\right| \leq \sum_{d=1}^{\left[\frac{n}{2} \right]} p^{d-n} = \frac{p(p^{\left[\frac{n}{2} \right]}-1)}{(p-1)p^{n}}\leq \frac{p^{\tfrac{n}{2}+1}}{p^{n}},
+$$
+Cela fournit d’une part, lorsque $n\to+\infty$,
+$$
+I_p(n)\sim \frac{p^n}{n},
+$$
+mais aussi que $I_p(n)>0$ pour tout $n$, puisque si $I_p(n) = 0$, alors $p^n\leq p^{\tfrac{n}{2}+1}$ et donc nécessairement $n\leq 2$. Or pour $n=1$ et $2$, on a $I_p(1) >0$, $I_p(2) = \frac{p(p-1)}{2}>0$, ce qui conclut. [□]{.qed}
+
+## Remarques
+
+En particulier, la proportion de polynômes irréductibles se comporte comme $\frac{1}{n}$ pour $n$ grand. Comparer cela aux comportements des irréductibles sur d’autres corps, $\mathbb{K} = ~\mathbb{Q},~\mathbb{R},~\mathbb{C}.$
+
+Par ailleurs, il faut savoir appliquer la lemme 2 dans des cas particuliers (cf. Tauvel). Par exemple, sur $\mathbb{F}_2$ ou $\mathbb{F}_3$:
+
+$$
+\left\{ \begin{array}{ccl} X^4-X & = & X(X-1)(X^2+X+1) \\ X^8-X & = & X(X-1)(X^3+X+1)(X^3+X^2+1) \\ X^{16}-X & = & X(X^3+1)(X^4+X^3+1)(X^4+X+1)(X^4+X^3+X^2+X+1) \\ X^9-X & =& X(X^2-1)(X^2+1)(X^4+1) \end{array} \right . .
+$$
+
+Il faut aussi savoir construire explicitemment des corps finis à partir de polynômes irréductibles.
+
+## Références
+
+- Rombaldi, *Algèbre et géométrie*, p. 425 et p. 331 (fonction de Möbius).
+- Tauvel, *Corps commutatifs et théorie de Galois*, p. 121.

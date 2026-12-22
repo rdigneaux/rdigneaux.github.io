@@ -1,0 +1,79 @@
+# Théorème de Paley-Wiener
+
+::: {.theoreme}
+**Théorème.** *Soit $\phi\in C_c^\infty(\mathbb{R})$, avec $\mathrm{supp}~\phi\subseteq [-r,r]$. Il existe $F:\mathbb{C}\to \mathbb{C}$, holomorphe sur $\mathbb{C}$ telle que $F(\xi) = \widehat{\phi}(\xi)$ pour tout $\xi\in\mathbb{R}$ et vérifiant*
+$$
+\forall N\in\mathbb{N},~\exists C_N>0:~\left|F(z)\right|\leq C_N(1+|z|)^{-N}e^{r\left|\mathfrak{Im} z\right|},~\forall z\in\mathbb{C}.
+$$
+
+*Réciproquement, si une fonction holomorphe $F$ vérifie cela pour une certain $r>0$, il existe $\phi\in C_c^\infty(\mathbb{R})$ telle que $F(\xi) = \widehat{\phi}(\xi)$ pour tout $\xi\in\mathbb{R}.$*
+:::
+
+## Démonstration
+
+**Étape 1: montrons le sens direct**. Posons bien sûr
+$$
+\forall z\in\mathbb{C},~F(z) = \int_{\mathbb{R}} \phi(t)e^{-itz}\mathrm{d} t.
+$$
+Cette fonction est bien définie puisque $\phi$ est à support compact, il reste à voir que c’est une fonction entière vérifiant l’inégalité voulue. On utilise le théorème d’holomorphie sous le signe intégrale, en posant $f(t,z) = \phi(t)e^{-itz}.$ On a $f(t,\cdot)$ holomorphe pour tout $t\in\mathbb{R}$ et $f(\cdot,z)$ mesurable pour tout $z\in\mathbb{C}$, avec la domination , si $\left|z\right|\leq R$,
+$$
+\left|f(t,z)\right|\leq \left|\phi(t)\right|e^{\left|t \mathfrak{Im} z\right|}\mathbf{1}_{\left|t\right|\leq r} \leq \left|\phi(t)\right|e^{rR}\mathbf{1}_{\left|t\right|\leq r},
+$$
+fonction de $t$ intégrable sur $\mathbb{R}$ et indépendante de $z$.
+
+Pour l’inégalité voulue, on fait des intégrations par parties:
+$$
+F(z) = \int_{\mathbb{R}} \phi(t) e^{-itz}\mathrm{d} t = (-1)^N\int_{\mathbb{R}}\phi^{(N)}(t)\frac{e^{-itz}}{(-iz)^N}\mathrm{d} t.
+$$
+Ainsi
+$$
+\left|z\right|^N\left|F(z)\right| \leq \int_{\mathbb{R}}\left|\phi^{(N)}(t)\right|e^{\left|t\mathfrak{Im} z\right|}\mathrm{d} t \leq \left\lVert \phi^{(N)}\right\rVert _{L^1}~e^{r\left|\mathfrak{Im} z\right|}.
+$$
+Finalement
+$$
+(1+\left|z\right|)^N\left|F(z)\right| = \sum_{n=0}^N\binom{N}{n}\left|z\right|^n\left|F(z)\right| \leq C_N~e^{r\left|\mathfrak{Im} z\right|},
+$$
+où $C_N = \sum_{n=0}^N\binom{N}{n}\left\lVert \phi^{(n)}\right\rVert _{L^1}>0$.
+
+**Étape 2: montrons la réciproque**. On va bien sûr poser (l’idée est l’inversion de Fourier)
+$$
+\forall t\in\mathbb{R},~\phi(t) = \frac{1}{2\pi}\int_{\mathbb{R}} F(x)e^{itx}\mathrm{d} x.
+$$
+Les inégalités que $F$ vérifie indique que $F$ est à décroissance rapide sur $\mathbb{R}$, en particulier $\phi$ est définie et $C^\infty$. Il s’agit de montrer que $\phi$ est à support compact. Une fois montré, on a $\phi = \overline{\mathcal{F}}F\in L^1(\mathbb{R})$ avec $F\in L^1(\mathbb{R})$ donc par inversion de Fourier, $F(\xi) = \widehat{\phi}(\xi)$ pour $\xi\in\mathbb{R}$.
+
+Pour cela, voyons d’abord que
+$$
+\forall t\in\mathbb{R},~\forall y\in\mathbb{R},~\phi(t) = \frac{1}{2\pi}\int_{\mathbb{R}} F(x+iy)e^{it(x+iy)}\mathrm{d} x.
+$$
+Il suffit d’intégrer sur le contour rectangulaire suivant $(-R,R,R+iy,-R+iy)$ en appliquant le théorème de Cauchy à $g_t(z) = F(z)e^{itz}$ qui est entière. Cela donne
+$$
+\int_{-R}^RF(x)e^{itx}\mathrm{d} x -\int_{-R}^R F(x+iy)e^{it(x+iy)}\mathrm{d} x +\int_0^y g_t(R+iu)i\mathrm{d} u-\int_0^yg_t(-R+iu)i\mathrm{d} u = 0.
+$$
+Utiliser l’inégalité en $N=1$ donne
+$$
+\left|g_t(R+iu)i\right|\leq C_1(1+R)^{-1}e^{(r-t)u}\to 0,
+$$
+et de même pour le terme en $-R+iu$. Pour $R\to+\infty$, on a le résultat.
+
+Via l’inégalité en $N=2$, $\left|g_t(x+iy)\right|\leq C_2(1+\left|x\right|)^{-2}e^{(r-t)y},$ donc
+$$
+\left|\phi(t)\right|\leq \frac{C_2}{2\pi}~e^{(r-t)y}\int_{\mathbb{R}}\frac{\mathrm{d} x}{(1+\left|x\right|)^2},
+$$
+donc pour $t>r$, on a, pour $y\to+\infty,$ $\phi(t) =0$. De même en $x-iy$, on a $\phi(t) =0$ lorsque $t<-r$. [□]{.qed}
+
+## Remarques
+
+Cela permet de voir qu’on ne peut avoir une fonction $\phi\in C_c^\infty(\mathbb{R})$ à support compact avec $\widehat{\phi}$ à support compact. En effet si c’est le cas, $F$ holomorphe sur $\mathbb{C}$ est nulle sur un ouvert non vide de $\mathbb{R}$, et par les zéros isolés, $F = 0$ et $\widehat{\phi} = 0$. Par injectivité de la transformée de Fourier, $\phi = 0.$
+
+Il faut savoir démontrer le théorème d’holomorphie sous le signe intégrale. Cela peut se voir avec le théorème de Morera et un théorème de Fubini. Soit $f:\Omega\times I\to\mathbb{C}$, telle que $f(\cdot,t)$ soit holomorphe pour presque tout $t$, $f(z,\cdot)$ soit mesurable, et avec une domination $\left|f(z,t)\right|\leq g(t)\in L^1(I)$. Alors $F(z) = \int_If(z,t)\mathrm{d} t$ est holomorphe. En effet soit $\Delta\subseteq \Omega$ un triangle, on utilise le théorème de Fubini pour montrer que
+$$
+\int_{\partial\Delta}F(z)\mathrm{d} z = 0.
+$$
+Cela est justifié car
+$$
+\int_{\partial\Delta}\int_I \left|f(z,t)\right|\mathrm{d} t\mathrm{d} z \leq \left\lVert g\right\rVert _{L^1}L(\partial\Delta)<+\infty.
+$$
+
+## Références
+
+- Zuily, *Éléments de distributions et EDP*, p. 124.

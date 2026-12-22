@@ -1,0 +1,9 @@
+# Blog
+
+::: {lang="fr"}
+Aucun billet pour le moment.
+:::
+
+::: {lang="en"}
+No posts yet.
+:::

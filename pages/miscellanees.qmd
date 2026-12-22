@@ -1,0 +1,9 @@
+# [Miscellanées]{lang="fr"}[Miscellaneous]{lang="en"}
+
+::: {lang="fr"}
+Je réunirai ici quelques découvertes que j’ai envie de partager, de la vulgarisation scientifique aux chaînes YouTube, en passant par les livres et la musique.
+:::
+
+::: {lang="en"}
+A place for things I’d like to share, from popular science and YouTube channels to books and music.
+:::

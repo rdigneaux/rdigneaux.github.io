@@ -1,0 +1,7 @@
+::: {lang="en"}
+In one dimension, we give a sufficient condition for number rigidity and the existence of a cyclic factor in terms of $L^1$ transport. We apply it to Riesz gases with $-2 < s \le -1$, including the classical one-dimensional Coulomb gas.
+:::
+
+::: {lang="fr"}
+En dimension un, nous donnons une condition suffisante de rigidité en nombre et d’existence d’un facteur cyclique en termes de transport $L^1$. Nous l’appliquons aux gaz de Riesz pour $-2 < s \le -1$, ce qui inclut le gaz de Coulomb unidimensionnel.
+:::

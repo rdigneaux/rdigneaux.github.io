@@ -1,0 +1,78 @@
+# Théorème de Bohr-Mollerup
+
+::: {.theoreme}
+**Théorème.** *La fonction
+$$
+\Gamma:x>0\mapsto \int_0^{+\infty}t^{x-1}e^{-t}\mathrm{d} t
+$$
+est l’unique fonction à valeurs dans $]0,+\infty[$ vérifiant $\Gamma(1) = 1$, $\Gamma(x+1)=x\Gamma(x),~\forall x>0$ et étant logarithmiquement convexe (c’est-à-dire telle que $\ln\circ f$ est convexe).*
+:::
+
+## Démonstration
+
+**Étape 1.** Déjà $\Gamma$ vérifie ces conditions. En effet $\Gamma$ vérifie les 2 premiers points (le premier par calcul direct et le second par une intégration par parties), et par une inégalité de Hölder en $\frac{1}{p}+\frac{1}{q} = \alpha+(1-\alpha)=1$:
+$$
+\Gamma\left(\alpha x+(1-\alpha)y \right) = \int_0^{+\infty}t^{\alpha(x-1)}e^{-\alpha t}t^{(1-\alpha)(y-1)}e^{-(1-\alpha)t}\mathrm{d} t\leq \Gamma(x)^\alpha\Gamma(y)^{1-\alpha}.
+$$
+Sinon on peut admettre que $\Gamma\in C^\infty(]0,+\infty[)$ et qu’on peut intervertir la dérivée et l’intégrale, on dérive $\ln\circ\Gamma$ deux fois, cela fournit
+$$
+(\ln \circ \Gamma)'' = \frac{\Gamma ''\Gamma-\Gamma '^2}{\Gamma^2},
+$$
+mais par inégalité de Cauchy-Schwarz
+$$
+\Gamma'^2(x) = \left\{\int_0^\infty (\ln t)t^{x-1}e^{-t}\mathrm{d} t \right\}^2 \leq \int_0^\infty t^{x-1}e^{-t}\mathrm{d} t\int_0^\infty (\ln t)^2 t^{x-1}e^{-t}\mathrm{d} t = \Gamma''(x)\Gamma(x).
+$$
+
+**Étape 2.** Soit $f$ vérifiant ces conditions, il faut montrer que $f= \Gamma$. On a par récurrence sur $n$:
+$$
+\forall x>0,\forall n\in\mathbb{N},~ f(x+n) = (x+n-1)\ldots (x+1)xf(x).
+$$
+En particulier, si $f$ coïncide avec $\Gamma$ sur $]0,1]$, alors on a $f=\Gamma$ sur $]0,+\infty[.$ Par ailleurs cela montre $f(n) = (n-1)!$ pour tout $n\in\mathbb{N}.$
+
+Par inégalité des trois pentes pour les fonctions convexes, appliquée deux fois, avec les points $(n,n+1,n+1+x,n+2)$, pour $n\in\mathbb{N}$, $0<x\leq 1$ (il faut faire un dessin):
+$$
+\frac{\ln f(n+1)-\ln f(n)}{(n+1)-n} \leq \frac{\ln f(n+1+x)-\ln f(n+1)}{(n+1+x)-(n+1)}\leq \frac{\ln f(n+2)-\ln f(n+1)}{(n+2)-(n+1)},
+$$
+c’est-à-dire
+$$
+\ln n\leq \frac{\ln f(n+1+x)-\ln n!}{x}\leq \ln(n+1),
+$$
+puis par croissance de $\exp$,
+$$
+\frac{n!n^x}{(x+n)\ldots x}\leq f(x)\leq \frac{n!n^x}{(x+n)\ldots x}\left(1+\frac{1}{n} \right)^x.
+$$
+En renversant ces inégalités, on aboutit à
+$$
+f(x)\left(1+\frac{1}{n} \right)^{-x}\leq \frac{n!n^x}{(x+n)\ldots x} \leq f(x) .
+$$
+Comme $\left(1+\frac{1}{n} \right)^x\to 0$ lorsque $n\to+\infty$, ces inégalités montre que la suite encadrée admet une limite. Comme $f$ et $\Gamma$ vérifient tout deux ces inégalités:
+$$
+\Gamma(x) = \lim\limits_{n\to+\infty}\frac{n!n^x}{(x+n)\ldots x} = f(x)
+$$
+pour $0<x\leq 1$ fixé (la même formule se généralise aisément à $x>0$ quelconque). [□]{.qed}
+
+**Des applications.** La formule de duplication de Legendre. On a
+$$
+2^{x-1}\Gamma(\tfrac{x}{2})\Gamma(\tfrac{x+1}{2}) = \sqrt{\pi}\Gamma(x),~\forall x>0,
+$$
+en vérifiant que le membre de gauche vaut $\sqrt{\pi}$ en $1$ (c’est l’intégrale de Gauss), qu’il est $\log$-convexe et vérifie l’équation fonctionnelle.
+
+Une autre application: si on note $\mathrm{B}(x,y)$ la fonction Bêta d’Euler, alors on peut montrer
+$$
+\mathrm{B}(x,y)\Gamma(x+y) = \Gamma(x)\Gamma(y).
+$$
+Pour cela il faut savoir démontrer (cf. Gourdon) que
+$$
+\mathrm{B}(x+1,y)=\frac{x}{x+y}\mathrm{B}(x,y).
+$$
+
+## Remarques
+
+Etre au point sur la log-convexité. Par exemple: être $\log$-convexe implique convexe mais pas la réciproque (cf. fonction affine).
+
+Est-ce que vous avez des contre-exemples si on enlève la log-convexité ? Soit $g$ n’importe quelle fonction $1$-périodique telle que $g(1) = 1$, alors $g\Gamma$ vérifie l’équation fonctionnelle.
+
+## Références
+
+- Rudin, p. 95 (la fin n’est pas dedans).
+- Caldero, *Carnet de voyage en Analystan*, p. 136 (avec 2 méthodes dans 2 exercices!).

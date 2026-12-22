@@ -1,0 +1,112 @@
+# Séries et familles sommables
+
+## Séries numériques
+
+### 1. Deux séries logarithmiques
+
+Déterminer la nature des séries suivantes :
+$$
+\sum_n\frac{1}{\left(\ln n\right)^{\ln n}},\quad \sum_n\frac{1}{\left(\ln n\right)^{\ln(\ln n)}}.
+$$
+
+### 2. Série d’intégrales sur des intervalles mobiles
+
+Soit $\alpha > 0$. Déterminer la nature de la série de terme général
+$$
+u_n=\int_n^{2n}\frac{dt}{1+t^{\alpha}}.
+$$
+
+### 3. Transformation d’Abel et série exponentielle
+
+Soit $\left(u_n\right)$ suite complexe et $\left(\alpha_n\right)$ suite réelle positive, décroissante vers $0$. Notons $S_n=\sum_{k=0}^nu_k$, et supposons $\left(S_n\right)$ bornée.
+
+1. Démontrer
+   $$
+   \sum_{k=0}^n\alpha_ku_k=\sum_{k=0}^{n-1}\left(\alpha_k-\alpha_{k+1}\right)S_k+\alpha_nS_n.
+   $$
+
+2. Prouver que la série $\sum_n\alpha_nu_n$ converge.
+
+3. Quel théorème est un cas particulier de ce résultat ? En donner l’énoncé.
+
+4. Soit $\alpha > 0$ et $\theta \in \mathbb{R}\backslash 2\pi\mathbb{Z}$. Montrer que la série suivante converge :
+   $$
+   \sum_{n \in \mathbb{N}^*}\frac{e^{in\theta}}{n^{\alpha}}.
+   $$
+
+### 4. Série alternée à dénominateur oscillant
+
+Discuter, selon la valeur de $\alpha > 0$, de la convergence de la série
+$$
+\sum_{n\geq 2}\frac{(-1)^n}{n^{\alpha}+(-1)^n}.
+$$
+
+### 5. Série géométrique pondérée et sommes partielles
+
+Soient $a>0$ et $b\in\mathbb R$. Donner une condition nécessaire et suffisante sur $(a,b)$ pour que la série $\sum_{n\geq 1}a^n n^b$ diverge. Lorsque cette condition est satisfaite, donner un équivalent des sommes partielles.
+
+### 6. Puissances de sommes de sinus
+
+Soit $\alpha > 1$. Déterminer la nature de la série
+$$
+\sum_n\left(\frac{1}{\alpha}\sin(n)+\alpha\sin(\frac{1}{n})\right)^n.
+$$
+
+### 7. Série normalisée par ses sommes partielles
+
+Soit $\sum_nu_n$ une série réelle à termes $> 0$, divergente. Notons $S_n=\sum_{k=0}^nu_k$. Discuter, selon la valeur de $\alpha > 0$, de la nature de la série
+$$
+\sum_{n \in \mathbb{N}^*}\frac{u_n}{S_n^{\alpha}}.
+$$
+
+## Dénombrabilité
+
+### 8. Parties finies et ensemble des parties
+
+Démontrer que l’ensemble des parties finies de $\mathbb{N}$ est dénombrable. Démontrer que l’ensemble des parties de $\mathbb{N}$ ne l’est pas.
+
+### 9. Discontinuités d’une fonction monotone
+
+Soit $f$ une fonction monotone $\mathbb{R} \to \mathbb{R}$.
+
+1. Soit $\left(I_j\right)_{j \in J}$ une famille d’intervalles de $\mathbb{R}$ ouverts, non vides, et deux à deux disjoints. Démontrer que $J$ est au plus dénombrable.
+
+2. En déduire que $f$ admet au plus un nombre dénombrable de points de discontinuité.
+
+### 10. Suites entières stationnaires
+
+Démontrer que l’ensemble des suites d’entiers relatifs stationnaires forme un ensemble dénombrable.
+
+## Familles sommables
+
+### 11. Somme double rationnelle
+
+Justifier et calculer la somme
+$$
+\sum_{p,q \geq 1}\frac{1}{pq(p+q-1)}.
+$$
+
+### 12. Série alternée de valeurs de zêta
+
+Soit $\zeta(s)=\sum_{n \in \mathbb{N}^*}\frac{1}{n^s}$ si $s > 1$. Justifier et calculer la somme
+$$
+\sum_{k=2}^{+ \infty}(-1)^k\left(\zeta(k)-1\right).
+$$
+
+### 13. Carré de la fonction zêta
+
+Soit $s > 1$ et $\zeta(s)=\sum_{n \in \mathbb{N}^*}\frac{1}{n^s}$. Trouver une suite $\left(d_n\right)$ telle que
+$$
+{\zeta(s)}^2=\sum_{n \in \mathbb{N}^*}\frac{d_n}{n^s}.
+$$
+
+### 14. Points séparés du plan complexe
+
+Soit $(z_n)$ une suite de complexes non nuls telle que $|z_n-z_m|\geq 1$ pour tous $m\ne n$. Pour $\alpha>2$, démontrer que la série $\sum_n |z_n|^{-\alpha}$ converge.
+
+### 15. Somme géométrique et phase complexe
+
+Soit $r \in [0,1[$ et $\theta \in \mathbb{R}$. Justifier et calculer la somme
+$$
+\sum_{n \in \mathbb{N}}r^{|n|}e^{in\theta}.
+$$

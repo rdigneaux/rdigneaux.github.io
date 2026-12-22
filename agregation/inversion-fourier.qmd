@@ -1,0 +1,76 @@
+# Inversion de Fourier dans $L^1(\mathbb{R})$
+
+::: {.theoreme}
+**Théorème.** *Soit $f\in L^1(\mathbb{R})$ telle que $\widehat{f}\in L^1(\mathbb{R})$. Alors pour presque tout $x\in\mathbb{R}$:*
+$$
+f(x) = \frac{1}{2\pi}\int_{\mathbb{R}} \widehat{f}(\xi)e^{ix\xi }\mathrm{d} \xi.
+$$
+:::
+
+## Préliminaires
+
+**Lemme.** *Transformée de Fourier d’une gaussienne. Soit pour $\sigma>0$,*
+$$
+g_\sigma(t) = \frac{1}{\sqrt{2\pi\sigma^2}}e^{-\frac{t^2}{2\sigma^2}}.
+$$
+
+*Preuve.* C’est l’unique fonction vérifiant $g_\sigma'(t) = -\frac{t}{\sigma^2}g_\sigma(t)$, à constante multiplicative près (théorème de Cauchy-Lipschitz linéaire). Cette fonction est dans l’espace de Schwartz donc tout est licite, mais on peut le redémontrer. Pour tout $\xi$, $t\mapsto g_\sigma(t)e^{-it\xi}$ est mesurable sur $\mathbb{R}$ car continue. Pour tout $t$, $\xi\mapsto g_\sigma(t)e^{-it\xi}$ est $C^1$ sur $\mathbb{R}$. On a de plus les dominations $L^1$, indépendante de $\xi$:
+$$
+\left|g_\sigma(t)e^{-it\xi}\right| \leq g_\sigma(t),~~ \left|(-it)g_\sigma(t)e^{-it\xi}\right| \leq \left|t\right|g_\sigma(t).
+$$
+On peut ainsi dériver terme à terme et
+$$
+\widehat{g}'_\sigma(\xi) = \int_{\mathbb{R}} (-it)g_\sigma(t)e^{-it\xi}\mathrm{d} t = i\sigma^2\int_{\mathbb{R}} g_\sigma'(t)e^{-it\xi}\mathrm{d} t.
+$$
+En faisant une intégration par parties sur $[a,b]$, puis $(a,b)\to(-\infty,+\infty)$:
+$$
+\widehat{g}'_\sigma(\xi) =(-i)^2\xi\sigma^2\int_{\mathbb{R}} g_\sigma(t)e^{-it\xi}\mathrm{d} t = -\sigma^2\xi \widehat{g}_\sigma(\xi).
+$$
+Ainsi il existe $C\in\mathbb{R}$ tel que $\widehat{g}_\sigma(\xi) = Cg_{\sigma^{-1}}(\xi).$ Comme $\widehat{g}_\sigma(0) = \int_{\mathbb{R}} g_\sigma = 1$,
+$$
+\widehat{g}_\sigma(\xi) = e^{-\frac{\sigma^2\xi^2}{2}}.
+$$
+En particulier $\widehat{g}_\sigma = \sqrt{2\pi\sigma^{-2}}g_{\sigma^{-1}}$ donc $\widehat{\widehat{g_\sigma}}= 2\pi g_\sigma$ et l’inversion de Fourier est valable pour les gaussiennes (par parité). [□]{.qed}
+
+## Démonstration du théorème
+
+L’idée est de régulariser la fonction en convolant par un noyau gaussien, formant une approximation de l’unité. Posons
+$$
+F_\sigma(x) = \int_{\mathbb{R}} \widehat{g}_\sigma(\xi)\widehat{f}(\xi)e^{ix\xi}\mathrm{d} \xi.
+$$
+Cela est bien défini car $\left|\widehat{g}_\sigma(\xi)e^{ix\xi}\right|\leq1$ et $\widehat{f}$ est $L^1$ par hypothèse. Cette domination, indépendante de $\sigma$, permet d’appliquer le théorème de convergence dominée, et donne
+$$
+\lim\limits_{\sigma\to 0^+}F_\sigma(x) = \int_{\mathbb{R}} \widehat{f}(\xi)e^{ix\xi}\mathrm{d} \xi.
+$$
+
+Trouvons une autre expression pour $F_\sigma(x)$, en utilisant le théorème de Fubini,
+$$
+F_\sigma(x) = \int_{\mathbb{R}} f(t)\int_{\mathbb{R}}\widehat{g}_\sigma(\xi)e^{-i(t-x)\xi}\mathrm{d} \xi\mathrm{d} t = f\ast\widehat{\widehat{g_\sigma}}(x) = 2\pi f\ast g_\sigma(x).
+$$
+Or $(g_\sigma)$ forme une approximation de l’unité, en effet, on peut écrire $g_\sigma = \tfrac{1}{\sigma}g_1(\tfrac{\cdot}{\sigma})$, avec $g_1\geq0$, et $\int_{\mathbb{R}} g_1 = 1$. Ainsi, on a convergence $L^1$ de $F_\sigma$ vers $2\pi f$, donc (par Riesz-Fischer!) convergence presque partout sur une sous-suite $(\sigma_n)$ convergente vers $0$. Identifier la limite presque partout donne le résultat voulu. [□]{.qed}
+
+**Application.** En particulier, la transformée de Fourier est injective: si $f\in L^1(\mathbb{R})$ vérifie $\widehat{f} = 0$ alors comme $0\in L^1(\mathbb{R})$, on a $f=0$ par inversion de Fourier.
+
+## Remarques
+
+Les calculs se généralisent sans problème à $\mathbb{R}^d$. Sinon: en $\sigma=1$, $g_\sigma$ est un vecteur propre pour la transformée de Fourier, pour la valeur propre $\sqrt{2\pi}$ (dans $L^1(\mathbb{R})$, cette nomenclature n’a pas de sens, mais dans $L^2(\mathbb{R})$ ou $\mathcal{S}(\mathbb{R})$ oui car la transformée de Fourier est un isomorphisme).
+
+Pourquoi est-ce que $g_\sigma\ast f$ converge vers $f$ dans $L^1$ si $f\in L^1$ ? Il faut écrire
+$$
+\left\lVert g_\sigma\ast f-f\right\rVert _{L^1}\leq \int_{\mathbb{R}^2} g_\sigma(t)\left|f(x-t)-f(x)\right|\mathrm{d} x \mathrm{d} t = \int_{\mathbb{R}} g_\sigma(t)\left\lVert \tau_tf-f\right\rVert _{L^1}\mathrm{d} t,
+$$
+puis pour $\epsilon>0$:
+$$
+\left\lVert g_\sigma\ast f-f\right\rVert _{L^1}\leq 2\left\lVert f\right\rVert _{L^1}\int_{|t|>\epsilon}g_\sigma(t)\mathrm{d} t+\sup_{|t|\leq \epsilon}\left\lVert \tau_tf-f\right\rVert _{L^1}.
+$$
+Cela fournit
+$$
+\limsup_{\sigma\to 0^+} \left\lVert g_\sigma\ast f-f\right\rVert _{L^1} \leq \lim_{t\to0^+}\left\lVert \tau_tf-f\right\rVert _{L^1} = 0,
+$$
+par continuité de la translation dans $L^1$ (pour ce résultat c’est clair sur les fonctions continues à support compact, puis par densité).
+
+Que dire d’une fonction de $L^1(\mathbb{R})$ dont la transformée de Fourier est $L^1(\mathbb{R})$ ? Par le théorème, elle admet un représentant dans $C^0_0(\mathbb{R})$
+
+## Références
+
+- Briane Pagès, *Intégration*, p. 304 (approximation de l’unité).

@@ -1,0 +1,73 @@
+# Théorème de Lax-Milgram et application
+
+::: {.theoreme}
+**Théorème.** *Soit $H$ un espace de Hilbert, $a$ une forme bilinéaire continue et coercive sur $H$, et $L$ forme linéaire continue sur $H$. Alors
+$$
+\exists! u\in H,~\forall v\in H,~a(u,v) = L(v).
+$$
+Dans le cas où $a$ est symétrique, $u$ est l’unique minimum de $J(u) = \frac{1}{2}a(u,u)-L(u).$*
+
+**Application.** On utilise ce théorème pour étudier l’équation $-(pu')'+qu = f$ dans $H_0^1(I)$.
+:::
+
+## Démonstration
+
+**Étape 1.** On commence par reformuler le problème en utilisant le fameux théorème de représentation de Riesz. Comme $L$ est une forme linéaire continue sur $H$, il existe un unique $f$ tel que $L(v) = \left\langle f \big\vert v \right\rangle$. De même, on écrit $a(u,v) = \left\langle a_u \big\vert v \right\rangle$. Notons $A:u\in H\mapsto a_u\in H$. Cela revient donc à montrer que
+$$
+\forall f\in H,~\exists!u,~Au = f,
+$$
+c’est-à-dire que $A$ est bijective. On voit sans problème que c’est linéaire, en utilisant l’unicité du théorème de Riesz-Fréchet. Par ailleurs
+$$
+\left\lVert Au\right\rVert ^2 = \left\langle Au \big\vert Au \right\rangle = a(u,Au)\leq C\left\lVert u\right\rVert \left\lVert Au\right\rVert ,
+$$
+donc $A$ est même linéaire continue. De plus si $Au = 0$, alors
+$$
+0 = \left\langle Au \big\vert u \right\rangle = a(u,u)\geq C\left\lVert u\right\rVert ^2,
+$$
+donc $u=0$ et $\ker A = \{0\}.$ Finalement, $A$ est linéaire continue et injective.
+
+**Étape 2.** Le plus compliqué, montrons que $A$ est surjective. Commençons par voir que $\mathrm{Im} A$ est fermé. En effet, si $(v_n = Au_n)$ converge vers $v$, il vient, de par $C\left\lVert u\right\rVert ^2\leq \left\langle Au \big\vert u \right\rangle \leq \left\lVert Au\right\rVert \left\lVert u\right\rVert$:
+$$
+C\left\lVert u_m-u_n\right\rVert \leq \left\lVert v_m-v_n\right\rVert .
+$$
+En particulier $(v_n)$ est de Cauchy donc $(u_n)$ aussi, dans $H$ complet, donc $(u_n)$ converge vers $u\in H$, par continuité de $A$, $Au = v$ et $u\in\mathrm{Im}A.$ On est dans un Hilbert, donc par théorème de projection, on sait que $H =\overline{\mathrm{Im}A}\oplus(\mathrm{Im}A)^\perp.$ Si on montre que $(\mathrm{Im}A)^\perp = \{0\},$ comme $\mathrm{Im}A$ est fermé, on aura $H = \mathrm{Im}A$. Or si $v\in(\mathrm{Im}A)^\perp$, alors
+$$
+0 = \left\langle v \big\vert Av \right\rangle = a(v,v) \geq C \left\lVert v\right\rVert ^2,
+$$
+et $v=0$, donc c’est fini.
+
+**Étape 3.** Dans le cas où $a$ est symétrique,
+$$
+J(u+h) = J(u)+a(u,h)-L(h)+\tfrac{1}{2}a(h,h) = J(u)+\tfrac{1}{2}a(h,h) \geq J(u)+ C\left\lVert h\right\rVert ^2.
+$$
+En particulier $J(u+h) \geq J(u)$ avec égalité si et seulement si $h = 0$ ce qui conclut. A ce stade, remarquons que si $a$ est symétrique, le théorème est équivalent au théorème de Riesz-Fréchet puisque $a$ forme alors un produit scalaire dont la norme est équivalente à celle de l’espace ambiant. [□]{.qed}
+
+**Application.** Une équation du type Sturm-Liouville, par exemple
+$$
+\left\{ \begin{array}{c} -(pu')'+qu =f \\ u(0) = u(1) = 0 \end{array} \right. .
+$$
+sur $I = ]0,1[$, avec $p,f\in C(\overline{I})$, $q\in C^1(\overline{I})$, et $p\geq \alpha>0$, $q\geq 0$. Sur l’espace de Hilbert $H^1_0(I)$ muni de $\left\lVert \cdot\right\rVert _{H^1}$ ou $\left\lVert \cdot\right\rVert _{H_0^1}$ (elles sont équivalentes via l’inégalité de Poincaré), considérons:
+$$
+L(v) = \int_I fv,~~~a(u,v) = \int_Ipu'v'+\int_Iquv.
+$$
+On a $L$ linéaire avec $\left|L(v)\right|\leq \left\lVert f\right\rVert _2\left\lVert v\right\rVert _{H^1}$, et $a$ bilinéaire avec $\left|a(u,v)\right| \leq (\left\lVert p\right\rVert _{\infty}+\left\lVert q\right\rVert _{\infty})\left\lVert u\right\rVert _{H^1}\left\lVert v\right\rVert _{H^1}.$ De plus $a$ est coercive, puisque $a(u,u) \geq \alpha \left\lVert u\right\rVert ^2_{H_0^1}.$ Ainsi, le théorème de Lax-Milgram assure une solution faible $u\in H^1_0(I)$, c’est-à-dire telle que
+$$
+\forall v\in H_0^1(I),~\int_I pu'v'+\int_Iquv = \int_Ifv.
+$$
+Comme $H_0^1(I)\subseteq C^1_C(I)$, on a
+$$
+\forall v\in C^1_C(I),~\int_I(pu')v' = -\int_I(pu-f)v.
+$$
+Ainsi on vient de prouver que $pu'$ admettait une dérivée faible dans $L^2(I)$, donc $pu'\in H^1(I)\subseteq C^0(\overline{I}).$ Comme $p\geq \alpha>0$, ceci implique $u'\in C^0(\overline{I})$, c’est-à-dire $u\in C^1(\overline{I}).$ Par unicité de la dérivée faible précédente, on a l’égalité presque partout $(pu')' =p'u'+pu''= pu-f$. Cela implique que $u''$ admet un représentant continue, c’est-à-dire enfin $u\in C^2(\overline{I})$, et c’est une solution forte puisqu’alors l’égalité est vrai sur $I$.
+
+## Remarques
+
+Savoir prouver Riesz-Fréchet bien sûr. Poser $F = \ker L\subseteq H$, fermé par continuité. Donc on a $H = F\oplus F^\perp.$ Si $F^\perp = \{0\}$, alors $F = H$, $L = 0$ et $u = 0$ convient. Sinon soit $w\in F^\perp$, $\left\lVert w\right\rVert = 1$. Pour tout $x\in H$, $x-\frac{L(x)}{L(w)}w\in F.$ En particulier $\left\langle w \big\vert x-\frac{L(x)}{L(w)}w \right\rangle = \left\langle w \big\vert x \right\rangle - \frac{L(x)}{L(w)} = 0$ donc $L(x) = \left\langle L(w)w \big\vert x \right\rangle$ et $u = L(w)w\in H$ convient. Pour l’unicité, si $\forall v\in H,~\left\langle u_1 \big\vert v \right\rangle = \left\langle u_2 \big\vert v \right\rangle$, alors en $v = u_1-u_2\in H$, on a $\left\lVert u_1-u_2\right\rVert ^2 = 0$ c’est-à-dire $u_1=u_2.$
+
+On utilise plusieurs propriété de l’espace $H_0^1(I)$ qu’il faut savoir démontrer. On utilise déjà l’idée de dérivée faible dans $L^2(I)$ et le fait qu’il ait unicité presque partout si existence. On utilise ensuite que c’est un espace de Hilbert pour $\left\langle u \big\vert v \right\rangle _{H^1} = \left\langle u \big\vert v \right\rangle _{L^2}+\left\langle u' \big\vert v' \right\rangle _{L^2}$, qu’il est inclus dans $C^0(\overline{I})$, et on utilise aussi qu’il est normée de manière équivalente par $\left\langle u \big\vert v \right\rangle _{H_0^1} = \left\langle u' \big\vert v' \right\rangle _{L^2}$ (cela provient de l’inégalité de Poincaré).
+
+Que fait-on si on veut des conditions au bord quelconques ? Dans ce cadre il faut plutôt utiliser le théorème de Stampacchia, version plus forte de Lax-Milgram. Cf. le Daniel Li pour des applications.
+
+## Références
+
+- Brézis, *Analyse fonctionnelle pour l’EDP*.

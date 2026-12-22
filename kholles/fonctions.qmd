@@ -1,0 +1,160 @@
+# Suites et séries de fonctions
+
+## Convergence uniforme
+
+### 1. Polynômes de degré borné et interpolation
+
+Soit $\left(P_n\right)_{n \in \mathbb{N}}$ une suite de polynômes réels de degré au plus $d$, simplement convergente sur $d+1$ points distincts de $\mathbb{R}$. Démontrer que $\left(P_n\right)_{n \in \mathbb{N}}$ converge uniformément sur tout compact de $\mathbb{R}$ vers un polynôme degré au plus $d$. A-t-on convergence uniforme sur $\mathbb{R}$ ?
+
+### 2. Convergence de fonctions croissantes
+
+Soient $\left(f_n\right)$ des fonctions croissantes sur $[0,1]$, telles que $f_n$ converge simplement vers $f \in \mathcal{C}([0,1],\mathbb{R})$. Démontrer que la convergence est uniforme. Est-ce vrai si on remplace $[0,1]$ par $\mathbb{R}$ ?
+
+### 3. Quotients de différences
+
+Soit $f\in\mathcal C^2(\mathbb R,\mathbb R)$ telle que $f''$ soit bornée. Pour $n\geq 1$, on pose $g_n(x)=n(f(x+1/n)-f(x))$. Démontrer que $(g_n)$ converge uniformément sur $\mathbb R$.
+
+### 4. Puissances et logarithme sur le segment unité
+
+Pour tout $n \in \mathbb{N}^*$ et $x \in ]0,1]$, on pose
+$$
+f_n(x)=x^n\ln(x),\quad \text{ et }\quad f_n(0)=0.
+$$
+Étudier la convergence simple et uniforme sur $[0,1]$ de $\left(f_n\right)$.
+
+### 5. Convergence uniforme et passage au carré
+
+Soit pour $n \in \mathbb{N}^*$ et $x \in \mathbb{R}_+$, $f_n(x)=x+\frac{1}{n}$. Démontrer que $\left(f_n\right)$ converge uniformément sur $\mathbb{R}_+$. Est-ce vrai pour $\left(f_n^2\right)$ ?
+
+### 6. Limite non dérivable de fonctions lisses
+
+Soit pour $n \in \mathbb{N}^*$ et $x \in \mathbb{R}$,
+$$
+f_n(x)=\sqrt{x^2+\frac{1}{n}}.
+$$
+Démontrer que la suite de fonctions $\left(f_n\right)_n$ de classe $\mathcal{C}^1$ converge uniformément sur $\mathbb{R}$ vers une fonction $f$ qui n’est pas de classe $\mathcal{C}^1$. Est-ce absurde ?
+
+### 7. Puissances de sinus multipliées par un cosinus
+
+Étudier la convergence simple et uniforme sur $\mathbb{R}$ de $f_n(x)=\sin^n(x)\cos(x)$.
+
+### 8. Puissance variable d’une fraction rationnelle
+
+Étudier la convergence simple et uniforme sur $\mathbb{R}_+$ de
+$$
+f_n(x)=\frac{1}{(1+x)^{1+\frac{1}{n}}}.
+$$
+
+### 9. Composition et continuité uniforme
+
+Démontrer que si $\left(f_n\right)$ converge uniformément et $g$ est uniformément continue, alors $\left(g \circ f_n\right)$ converge uniformément.
+
+### 10. Approximation par convolution
+
+Soit $\varphi:\mathbb{R} \to \mathbb{R}_+$ continue par morceaux, intégrable, d’intégrale sur $\mathbb{R}$ égale à $1$. Soit $f:\mathbb{R} \to \mathbb{R}$ continue bornée. Soit
+$$
+f_n(x)=n\int_{\mathbb{R}}f(x-t)\varphi(nt)dt.
+$$
+Démontrer d’abord que $\left(f_n\right)$ converge simplement vers $f$. Démontrer ensuite que cette convergence est uniforme sur tout compact de $\mathbb{R}$.
+
+### 11. Approximation polynomiale sur le cercle
+
+Trouver une condition nécessaire et suffisante portant sur $\omega \in \mathbb{C}$ pour que la fonction
+$$
+z \in \mathbb{U} \longmapsto \frac{1}{z-\omega}
+$$
+soit limite uniforme sur $\mathbb{U}$ de fonctions polynomiales.
+
+## Séries de fonctions
+
+### 12. Série de Dirichlet généralisée
+
+Soit $\left(u_n\right)$ une suite de réels $> 0$ de limite $+ \infty$. Si cela a un sens, on pose pour $x$ convenable,
+$$
+S(x)=\sum_{n=1}^{+ \infty}\frac{1}{u_n^x}.
+$$
+
+1. Démontrer que si $S$ existe en un point $x$, alors $S$ est définie sur un intervalle $I$ non borné à droite, i.e. de forme $[a,+\infty[$ ou $] a,+\infty[$.
+
+2. Démontrer que $S$ est continue sur $I$.
+
+3. Trouver des exemples de $\left(u_n\right)$ tels que $I$ soit vide ; $I$ soit ouvert non vide, $I$ soit fermé non vide.
+
+### 13. Régularité de la fonction êta
+
+Démontrer que la fonction
+$$
+\eta(x)=\sum_{n=1}^{+ \infty}\frac{(-1)^{n+1}}{n^x}
+$$
+est définie et de classe $\mathcal{C}^{\infty}$ sur $\mathbb{R}_+^*$.
+
+### 14. Série alternée et limite à l’infini
+
+Soit
+$$
+S(x)=\sum_{n=1}^{+ \infty}(-1)^{n+1}\frac{x}{n+x^2}.
+$$
+Démontrer que $S$ est définie sur $\mathbb{R}$. Quelle est sa parité ? Démontrer ensuite que $S$ est continue sur $\mathbb{R}$ et déterminer sa limite en $+ \infty$.
+
+### 15. Série de factorielles croissantes
+
+Pour $x > 0$, soit
+$$
+S(x)=\sum_{n=0}^{+ \infty}\frac{1}{x(x+1)\ldots(x+n)}.
+$$
+
+1. Démontrer que $S$ est définie et continue sur $\mathbb{R}_+^*$.
+
+2. Trouver une relation liant $S(x)$ et $S(x+1)$.
+
+3. Déterminer un équivalent de $S$ en $+ \infty$, et en $0^{+}$.
+
+### 16. Équation fonctionnelle et puissances successives
+
+Déterminer toutes les fonctions $f \in \mathcal{C}^0\left([0,1],\mathbb{R}\right)$ vérifiant
+$$
+f(x)=\sum_{n=1}^{+ \infty}\frac{f\left(x^n\right)}{2^n},\quad \forall x \in [0,1].
+$$
+
+### 17. Série trigonométrique et transformation d’Abel
+
+Pour $x \in \mathbb{R}$ et $n \in \mathbb{N}^*$, posons
+$$
+f_n(x)=\frac{e^{inx}}{n}\quad \text{ et }\quad S_n(x)=\sum_{k=1}^ne^{ikx}.
+$$
+
+1. Calculer $S_n(x)$ pour tout $x \in \mathbb{R}\backslash 2\pi\mathbb{Z}$ et $n \in \mathbb{N}$, et démontrer que
+   $$
+   \left| {S_n(x)} \right| \leq \frac{1}{\left| {\sin(\frac{x}{2})} \right|}.
+   $$
+
+2. En déduire que $\sum f_n$ converge simplement sur $\mathbb{R}\backslash 2\pi\mathbb{Z}$.
+
+3. Montrer que la convergence est uniforme sur les $[a,2\pi-a]$ si $a \in ]0,\pi[$.
+
+### 18. Série de fractions et périodicité
+
+Justifier l’existence, pour $x \in \mathbb{R}\backslash\mathbb{Z}$, de
+$$
+f(x)=\frac{1}{x}+\sum_{n=1}^{+ \infty}\left(\frac{1}{x+n}+\frac{1}{x-n}\right).
+$$
+Démontrer ensuite que $f$ est $1$-périodique, et vérifie pour tout $x \in \mathbb{R}\backslash\mathbb{Z}$,
+$$
+f\left(\frac{x}{2}\right)+f\left(\frac{x+1}{2}\right)=2f(x).
+$$
+
+## Interversion de limites et de sommes
+
+### 19. Limite binomiale complexe
+
+Démontrer, par une interversion série-limite :
+$$
+\forall z \in \mathbb{C},\quad \lim_{p \to +\infty}\left(1+\frac{z}{p}\right)^p=e^z.
+$$
+
+### 20. Somme triangulaire à exposant variable
+
+Déterminer, par une interversion série-limite, pour $\alpha > 0$ :
+$$
+\lim_{n \to +\infty}\sum_{k=0}^n\left(1-\frac{k}{n}\right)^{n\alpha}.
+$$

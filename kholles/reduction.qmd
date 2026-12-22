@@ -1,0 +1,215 @@
+# Réduction des endomorphismes
+
+## Éléments propres
+
+### 1. Endomorphismes stabilisant toutes les droites
+
+Soit $u \in \mathcal{L}(E)$ un endomorphisme stabilisant toute droite de $E$. Démontrer que $u$ est une homothétie.
+
+### 2. Dérivation et indépendance des exponentielles
+
+Soit $D$ l’endomorphisme de dérivation sur $F=\mathcal{C}^{\infty}(\mathbb{R},\mathbb{R})$. Notons $e_{\lambda}:t \mapsto e^{\lambda t} \in F$. Déterminer les valeurs propres de $D$ et en déduire que la famille $\left(e_{\lambda},\lambda \in \mathbb{R}\right)$ est libre dans $F$.
+
+### 3. Opérateur de différence sur les suites de limite nulle
+
+Soit $F$ l’ensemble des suites réelles convergeant vers $0$ et soit $\Delta \in \mathcal{L}(F)$ définie par
+$$
+(\Delta u)_n=u_{n+1}-u_n,\quad \forall n \in \mathbb{N}.
+$$
+Déterminer les valeurs propres de $\Delta$ et leurs sous-espaces propres associés.
+
+### 4. Spectre d’une matrice stochastique
+
+Soit $A \in \mathfrak{M}_n(\mathbb{R})$ une matrice dont les coefficients sont positifs, et dont la somme des coefficients sur chaque ligne vaut $1$. Montrer que $1 \in \operatorname{Sp}(A)$, puis démontrer que $\forall\lambda \in \operatorname{Sp}(A),|\lambda| \leq 1$.
+
+### 5. Matrice des uns privée de sa diagonale
+
+Déterminer les éléments propres de la matrice $M_n \in \mathfrak{M}_n(\mathbb{R})$ ayant des $0$ sur la diagonale et des $1$ partout ailleurs. Déterminer également les sous-espaces propres et leurs dimensions.
+
+### 6. Matrice à dernière ligne et dernière colonne de uns
+
+Déterminer les valeurs propres de la matrice
+$$
+M_n=\begin{pmatrix} 0 & \ldots & 0 & 1 \\ \vdots & & \vdots & \vdots \\ 0 & \ldots & 0 & 1 \\ 1 & \ldots & 1 & 1 \end{pmatrix} \in \mathfrak{M}_n(\mathbb{R}).
+$$
+
+### 7. Vecteur propre commun
+
+Soient $E$ un espace vectoriel complexe non nul de dimension finie et $u,v\in\mathcal L(E)$. Montrer que si $u$ et $v$ commutent, ils possèdent un vecteur propre commun, les valeurs propres associées n’étant pas nécessairement les mêmes.
+
+### 8. Spectre d’un commutateur
+
+Déterminer les valeurs propres de $M \in \mathfrak{M}_2(\mathbb{R}) \mapsto AM-MA$ où $A=\operatorname{diag}(1,2)$. Préciser les sous-espaces propres.
+
+### 9. Spectre d’une matrice par blocs
+
+Soit $A \in \mathfrak{M}_n(\mathbb{C})$ et
+$$
+B=\begin{pmatrix} 0_n &-I_n \\ A & 0_n \end{pmatrix} \in \mathfrak{M}_{2n}(\mathbb{C}).
+$$
+Déterminer les valeurs propres de $B$ en fonction de celles de $A$. Est-il vrai que $A$ diagonalisable implique $B$ diagonalisable ?
+
+## Polynômes caractéristiques et annulateurs
+
+### 10. Produits AB et BA par densité
+
+On souhaite démontrer
+$$
+\chi_{AB}=\chi_{BA},\quad \forall A,B \in \mathfrak{M}_n(\mathbb{C}).
+$$
+Démontrer que l’égalité est valable dès que $A$ ou $B$ est inversible. En déduire le résultat pour $A$ et $B$ quelconques.
+
+### 11. Produits AB et BA par blocs
+
+Soient $A,B \in \mathfrak{M}_n(\mathbb{R})$ et $\lambda \in \mathbb{R}$. Calculer les produits $UV$ et $VU$ où
+$$
+U=\begin{pmatrix} \lambda I_n &-B \\ -A & I_n \end{pmatrix}\quad \text{ et}\quad V=\begin{pmatrix} I_n & B \\ 0_n & \lambda I_n \end{pmatrix},
+$$
+et en déduire que $\chi_{AB}=\chi_{BA}$.
+
+### 12. Récurrence tridiagonale et spectre
+
+Notons $P_n=\chi_{M_n}$ où $M_n \in \mathfrak{M}_n(\mathbb{R})$ est la matrice ayant des $1$ sur les deux diagonales adjacentes à la diagonale principale, et $0$ partout ailleurs. Démontrer : $P_n=XP_{n-1}-P_{n-2}$. En déduire que si on pose pour $|x| < 2$, $x=2\cos(\alpha)$ où $\alpha \in ]0,\pi[$,
+$$
+P_n(x)=\frac{\sin((n+1)\alpha)}{\sin(\alpha)},\quad \forall n \in \mathbb{N}.
+$$
+En déduire finalement que $M_n$ est diagonalisable.
+
+### 13. Polynôme caractéristique de l’inverse
+
+Soit $A\in \mathrm{GL}_n(\mathbb C)$. Exprimer $\chi_{A^{-1}}$ en fonction de $\chi_A$.
+
+### 14. Densité du spectre simple et Cayley-Hamilton
+
+Démontrer que l’ensemble $\mathfrak{D}'_n(\mathbb{C})$ des matrices diagonalisables à valeurs propres deux à deux distinctes est dense dans $\mathfrak{M}_n(\mathbb{C})$. Utiliser ce fait pour démontrer le théorème de Cayley-Hamilton.
+
+### 15. Polynôme minimal égal à X² + 1
+
+Existe-t-il $A \in \mathfrak{M}_n(\mathbb{R})$ de polynôme minimal $X^2+1$ ?
+
+### 16. Décomposition en noyau et image
+
+Soit $f \in \mathcal{L}(E)$ vérifiant $f^4+f=0$. Démontrer
+$$
+\ker(f) \oplus \operatorname{im}(f)=E.
+$$
+
+### 17. Continuité des polynômes caractéristique et minimal
+
+L’application qui à $A \in \mathfrak{M}_n(\mathbb{C})$ associe $\chi_A$ le polynôme caractéristique est-elle continue ? Et l’application $A \mapsto \mu_A$ le polynôme minimal ?
+
+### 18. Polynômes premiers entre eux et décomposition
+
+Soit $f \in \mathcal{L}(E)$ vérifiant $(PQ)(f)=0$ où $P,Q \in \mathbb{K}[X]$ sont premiers entre eux. Démontrer
+$$
+\ker P(f) \oplus \operatorname{im}P(f)=E.
+$$
+
+## Diagonalisation
+
+### 19. Rotation plane sur les complexes
+
+Soit $\theta \in \mathbb{R}$. Diagonaliser, lorsque cela est possible et en précisant la matrice de passage :
+$$
+R(\theta)=\begin{pmatrix} \cos(\theta) &-\sin(\theta) \\ \sin(\theta) & \cos(\theta) \end{pmatrix} \in \mathfrak{M}_2(\mathbb{C}).
+$$
+
+### 20. Matrice tridiagonale à deux paramètres
+
+Soient $\alpha,\beta \in \mathbb{C}$. Diagonaliser, lorsque cela est possible et en précisant la matrice de passage :
+$$
+M=\begin{pmatrix} 0 & \alpha & 0 \\ \beta & 0 & \alpha \\ 0 & \beta & 0 \end{pmatrix}.
+$$
+
+### 21. Diagonalisation selon deux paramètres réels
+
+Déterminer, selon $a,b \in \mathbb{R}$, si la matrice suivante est diagonalisable
+$$
+M=\begin{pmatrix} 0 & a & b \\ a & 0 & b \\ a & b & 0 \end{pmatrix}.
+$$
+
+### 22. Exemple de matrice non diagonalisable
+
+Donnez un exemple de matrice de $\mathfrak{M}_n(\mathbb{R})$ non diagonalisable.
+
+### 23. Diagonalisation d’une puissance inversible
+
+Soient $A,B \in \mathrm{GL}_n(\mathbb{C})$ et $p\geq1$ entier tels que $B=A^p$. Démontrer que $A$ est diagonalisable si et seulement si $B$ est diagonalisable.
+
+### 24. Puissances stationnaires
+
+Soit $A\in\mathfrak M_n(\mathbb R)$ telle que $A^{p+1}=A^p$ pour un entier $p\geq 1$. Montrer que $A^p$ est diagonalisable et que $A^p-A$ est nilpotente.
+
+### 25. Suite de polygones obtenus par les milieux
+
+Soit $P_0$ un polygone dans le plan complexe défini par les affixes $z_1,\ldots,z_n \in \mathbb{C}$. Pour $k \in \mathbb{N}$, on définit le polygone $P_{k+1}$ en prenant comme affixes les milieux des côtés de $P_k$.
+
+1. En notant $P_k$ comme un vecteur colonne contenant les affixes de ces sommets, e.g.
+   $$
+   P_0=\begin{pmatrix} z_1 \\ \vdots \\ z_n \end{pmatrix},
+   $$
+   trouver une matrice $B \in \mathfrak{M}_n(\mathbb{C})$ vérifiant $P_{k+1}=BP_k$.
+
+2. Diagonaliser $B$. En déduire que la limite de la suite existe, et vérifie
+   $$
+   P_{\infty}=b\begin{pmatrix} 1 \\ \vdots \\ 1 \end{pmatrix}.
+   $$
+
+3. Soit
+   $$
+   \Phi:\left(z_1,\ldots,z_n\right) \mapsto \frac{z_1+\ldots+z_n}{n},
+   $$
+   vérifier que $\Phi(BP)=\Phi(P)$ pour tout polygone $P$ et en déduire la valeur de $b$.
+
+### 26. Classe de similitude fermée
+
+Démontrer qu’une matrice $A \in \mathfrak{M}_n(\mathbb{C})$ est diagonalisable si et seulement si sa classe d’équivalence, i.e. l’ensemble $\left\{PAP^{- 1},P \in \mathrm{GL}_n(\mathbb{C})\right\}$, est fermée.
+
+## Nilpotence et groupes matriciels
+
+### 27. Déterminant et commutant
+
+Trouver une caractérisation des matrices $A \in \mathfrak{M}_n(\mathbb{C})$ vérifiant
+$$
+\forall M \in \mathrm{GL}_n(\mathbb{C}),\quad AM=MA \Rightarrow \det(A+M)=\det(M).
+$$
+
+### 28. Hyperplan contenant une matrice inversible
+
+Pour $n\geq 2$, démontrer que tout hyperplan de $\mathfrak{M}_n(\mathbb{C})$ contient une matrice inversible. On pourra raisonner par l’absurde et montrer qu’un tel hyperplan contient toutes les matrices nilpotentes.
+
+### 29. Décalage nilpotent et racine carrée
+
+Soit $A=\left(\delta_{i+1,j}\right)_{1 \leq i,j \leq n} \in \mathfrak{M}_n(\mathbb{C})$. Cette matrice est-elle diagonalisable ? Nilpotente ? Peut-on trouver $B \in \mathfrak{M}_n(\mathbb{C})$ telle que $B^2=A$ ?
+
+### 30. Faisceau de matrices nilpotentes
+
+Soient $A,B \in \mathfrak{M}_n(\mathbb{C})$ et $\lambda_0,\ldots,\lambda_n \in \mathbb{C}$ deux à deux distincts tels que $A+\lambda_iB$ soit nilpotente pour $i=0,\ldots,n$. Montrer que $A$ et $B$ sont nilpotentes.
+
+### 31. Sous-groupe commutatif issu d’une nilpotente
+
+Soit $A \in \mathfrak{M}_n(\mathbb{C})$ nilpotente. Vérifier que
+$$
+\left\{I_n+A \cdot P(A),P \in \mathbb{C}[X]\right\}
+$$
+et un sous-groupe commutatif de $\mathrm{GL}_n(\mathbb{C})$.
+
+### 32. Connexité du groupe linéaire complexe
+
+Démontrer que $\mathrm{GL}_n(\mathbb{C})$ est connexe par arcs.
+
+### 33. Critère de nilpotence par les traces
+
+Soit $A \in \mathfrak{M}_n(\mathbb{C})$. Démontrer que $A$ est nilpotente si et seulement si $\operatorname{tr}(A^k)=0$ pour tout $k \in \mathbb{N}^*$.
+
+### 34. Sous-groupe d’exposant fini
+
+Soient $G$ un sous-groupe de $\mathrm{GL}_n(\mathbb C)$ et $r\geq 1$ un entier tel que $A^r=I_n$ pour tout $A\in G$. On cherche à démontrer que $G$ est fini.
+
+1. Démontrer que tout élément de $G$ est diagonalisable. Que peut-on dire de ses valeurs propres ?
+2. Justifier l’existence d’une base $(M_1,\dots,M_d)$ de $\operatorname{Vect}(G)$ formée d’éléments de $G$.
+3. On pose $\Phi(A)=(\operatorname{tr}(AM_1),\dots,\operatorname{tr}(AM_d))$ pour $A\in G$. Si $\Phi(A)=\Phi(B)$, notons $D=AB^{-1}$. Calculer $\operatorname{tr}(D^k)$ pour tout $k\in\mathbb N$. En déduire que $D-I_n$ est nilpotente. Conclure sur la finitude de $G$.
+
+### 35. Sous-groupes abéliens finis du groupe linéaire
+
+Décrire les sous-groupes abéliens finis de $\mathrm{GL}_n(\mathbb{C})$.

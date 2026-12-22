@@ -1,0 +1,35 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,geometry,xcolor,graphicx}
+\geometry{hmargin=22mm,vmargin=22mm}
+\definecolor{rust}{HTML}{943C20}
+\definecolor{ink}{HTML}{1C2B3C}
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
+\newcommand{\titre}[1]{{\LARGE\itshape #1\par}\vspace{4pt}}
+\newcommand{\chap}[1]{\par\addvspace{10pt}{\large\itshape\color{rust}#1\par}\nopagebreak}
+\newcommand{\exercice}[1]{\par\addvspace{7pt}{\bfseries #1\par}\nopagebreak}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\usepackage[unicode,hidelinks]{hyperref}
+\newcommand{\finpreuve}{\leavevmode\unskip\penalty9999\hbox{}\nobreak\hfill\quad\hbox{\(\square\)}\par}
+
+\newsavebox{\equationbox}
+\newcommand{\equationlarge}[1]{%
+  \sbox{\equationbox}{$$\displaystyle #1$$}%
+  \ifdim\wd\equationbox>\linewidth
+    \typeout{Large equation: \the\wd\equationbox, line \the\inputlineno}%
+    \[\resizebox{.99\linewidth}{!}{\usebox{\equationbox}}\]%
+  \else
+    \[\usebox{\equationbox}\]%
+  \fi}
+\begin{document}
+\color{ink}
+{\small\textsc{Rafaël Digneaux}\quad\href{https://rdigneaux.github.io/}{\textcolor{rust}{rdigneaux.github.io}}\hfill\textit{$rubrique$}}\par
+{\color{rust}\hrule}
+\vspace{7pt}
+$body$
+\end{document}

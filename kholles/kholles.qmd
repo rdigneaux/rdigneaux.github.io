@@ -1,0 +1,65 @@
+# Khôlles
+
+Voici les exercices que j’ai proposés en MP* au lycée Blaise Pascal d’Orsay en 2023–2024. Chaque chapitre est aussi disponible en PDF.
+
+## Algèbre {#algebre}
+
+::: {.chapitres}
+[Groupes et permutations](#groupes)
+:::
+
+::: {.chapitres}
+[Arithmétique et polynômes](#arithmetique)
+:::
+
+::: {.chapitres}
+[Réduction des endomorphismes](#reduction)
+:::
+
+::: {.chapitres}
+[Espaces préhilbertiens et euclidiens](#espaces-euclidiens)
+:::
+
+## Analyse
+
+::: {.chapitres}
+[Suites et asymptotique](#suites)
+:::
+
+::: {.chapitres}
+[Séries et familles sommables](#series)
+:::
+
+::: {.chapitres}
+[Topologie des espaces normés](#topologie)
+:::
+
+::: {.chapitres}
+[Suites et séries de fonctions](#fonctions)
+:::
+
+::: {.chapitres}
+[Intégration et fonctions spéciales](#integration)
+:::
+
+::: {.chapitres}
+[Séries entières](#series-entieres)
+:::
+
+::: {.chapitres}
+[Équations différentielles](#equations-differentielles)
+:::
+
+::: {.chapitres}
+[Calcul différentiel](#calcul-differentiel)
+:::
+
+## Probabilités {#probabilites}
+
+::: {.chapitres}
+[Probabilités discrètes](#probabilites)
+:::
+
+::: {.chapitres}
+[Fonctions génératrices et processus](#generatrices)
+:::

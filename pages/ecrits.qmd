@@ -1,0 +1,23 @@
+# Conseils pour les écrits
+
+- Très important, privilégiez la QUALITÉ à la QUANTITÉ. Faire très bien le début d’un sujet assure déjà une bonne note. En général, personne n’atteint la fin du sujet hormis le top 20 du concours.
+
+- Adaptez votre rédaction à deux choses (le niveau de la question et sa place dans le sujet). En clair, rédigez bien les premières questions. Ce sont les premiers contacts avec le correcteur. Une question simple nécessite QUAND MÊME une bonne rédaction. Une question compliquée permet d’être plus léger sur certains points.
+
+- NE PAS FAIRE DE SUITES D’ÉGALITÉS. La rédaction doit être une suite de phrases claires, avec des liens logiques et des connecteurs (à varier ! « donc », « ainsi », « on en tire que », « on a », « on en déduit », etc.), et ce, même pour les formules. Les calculs doivent être incorporés dans cette rédaction. Ils doivent être clairs et lisibles (si vous faites une IPP, dites-le. Si vous faites un changement d’indice, dites-le ou alors faites-le clairement apparaître).
+
+- De manière très générale, mettez-vous à la place du correcteur. Si j’étais correcteur, est-ce que je mettrais les points ? Y a-t-il assez d’arguments ? Tous les éléments attendus sont-ils présents ?
+
+- Soyez honnêtes, n’essayez pas d’arnaquer. Aucun intérêt à forcer des résultats que vous ne savez pas montrer proprement. Vous perdez toute la confiance du correcteur et il sera moins clément lorsqu’il hésitera plus tard.
+
+- De la transparence ! Le correcteur ne doit pas se demander où l’on va. Une copie claire présente ce qu’elle fait avant de le faire ou en le faisant.
+
+- Utilisez un brouillon. Avant de vous lancer dans un long calcul, voyez un peu où le calcul va sur un brouillon. Pas besoin de tous les faire au brouillon. Il faut savoir jauger si un calcul s’avère assez facile pour le faire au propre ou non.
+
+- Restez humbles. Pas besoin de dire « après un calcul facile », « par une récurrence évidente ». Si vous trouvez un passage trop simple, ne le détaillez simplement pas et ne dites pas que c’est évident. « On trouve … par récurrence sur $n$. »
+
+- Essayez de rester dans le sujet. Les questions qui rapportent le plus sont les plus dures, et donc celles qui demandent le plus de réflexion et de temps. Mais il ne faut pas rester plus de 15 min sur une question si l’on n’a vraiment pas d’idée (on pourra y revenir après). Survoler un sujet ne rapporte rien. Pour autant, ne sous-estimez pas le grappillage. Il y a toujours quelques questions (tout au long du sujet) indépendantes et simples. C’est toujours mieux à faire que de dormir sur sa chaise. Le grappillage est plus ou moins valorisé selon les concours (X-ENS le valorise assez peu, les autres un peu plus).
+
+- Ça paraît évident, mais écrivez lisiblement (même si vous devez écrire vite). Après avoir corrigé 120 copies, un correcteur a rarement envie d’essayer de comprendre ce que vous écrivez s’il n’y arrive pas au premier abord.
+
+- Ah oui, et surtout, lorsque vous recevez le sujet, réservez une bonne vingtaine de minutes à la lecture seule du sujet (n’écrivez rien sur votre copie, écrivez éventuellement des idées sur le sujet). Comprenez le sujet abordé, assimilez les notations, discernez les différentes parties, voyez lesquelles sont liées ou non, repérez les questions pour lesquelles vous avez déjà des idées ou non. Inutile de foncer tête baissée dans des questions à froid.

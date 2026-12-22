@@ -1,0 +1,199 @@
+# Intégration et fonctions spéciales
+
+## Intégration terme à terme
+
+### 1. Intégrale d’une fraction rationnelle
+
+Exprimer l’intégrale comme somme d’une série convergente :
+$$
+\int_0^1\frac{dx}{2-x}.
+$$
+
+### 2. Exponentielle d’un cosinus
+
+Exprimer l’intégrale comme une somme d’une série convergente :
+$$
+\int_0^{2\pi}\exp(2\cos(x))dx.
+$$
+
+### 3. Intégrales bêta et somme de série
+
+Soit pour $n \in \mathbb{N}$ :
+$$
+I_n=\int_0^1t^n(1-t)^ndt.
+$$
+
+1. Calculer $I_n$ pour tout $n \in \mathbb{N}$.
+
+2. Justifier la convergence de $\sum I_n$.
+
+3. Calculer la somme $\sum_{n=0}^{+ \infty}I_n$.
+
+### 4. Intégrale complexe sur le cercle
+
+Soit $z \in \mathbb{C}$ avec $|z| \neq 1$. Calculer
+$$
+\int_0^{2\pi}\frac{dt}{z-e^{it}}.
+$$
+
+### 5. Intégrale et valeurs de zêta
+
+Démontrer, pour tout $p \in \mathbb{N}^*$ :
+$$
+\int_0^{+ \infty}\frac{t^p}{e^t-1}dt=\sum_{n=1}^{+ \infty}\frac{p!}{n^{p+1}}.
+$$
+
+### 6. Intégrale et série de carrés inverses
+
+Démontrer, pour tout $a,b > 0$ :
+$$
+\int_0^{+ \infty}\frac{te^{- at}}{1-e^{- bt}}dt=\sum_{n=0}^{+ \infty}\frac{1}{(a+bn)^2}.
+$$
+
+### 7. Série alternée sur une progression arithmétique
+
+Soient $a,b > 0$. Exprimer sous forme de série l’intégrale
+$$
+\int_0^1\frac{t^{a-1}}{1+t^b}dt.
+$$
+En déduire la valeur de
+$$
+\sum_{n=0}^{+ \infty}\frac{(-1)^n}{3n+1}.
+$$
+
+## Limites et équivalents d’intégrales
+
+### 8. Intégrale d’un quotient de produits
+
+Déterminer la limite en $n \to +\infty$ de
+$$
+\int_0^{+ \infty}\frac{n!}{(x+1)\ldots(x+n)}dx.
+$$
+
+### 9. Noyau exponentiel concentré à l’origine
+
+Soit $f:\mathbb{R}_+ \to \mathbb{R}_+$ continue bornée. Déterminer la limite de
+$$
+\int_0^{+ \infty}nf(t)e^{- nt}dt.
+$$
+
+### 10. Puissances de sinus et poids exponentiel
+
+Déterminer la limite en $n \to +\infty$ de
+$$
+\int_0^{+ \infty}e^{- t}\sin^n(t)dt.
+$$
+
+### 11. Intégrale oscillante et changement d’échelle
+
+Déterminer la limite en $n \to +\infty$ de
+$$
+\int_0^{+ \infty}\frac{\sin(nt)}{nt+t^2}dt.
+$$
+
+### 12. Moyenne périodique sous poids exponentiel
+
+Déterminer un équivalent en $n \to +\infty$ de
+$$
+\int_0^{+ \infty}\frac{e^{- t/n}}{1+\cos^2(t)}dt.
+$$
+
+### 13. Équivalent d’une intégrale logarithmique
+
+Déterminer un équivalent en $n \to +\infty$ de
+$$
+\int_0^1\ln(1+t^n)dt.
+$$
+
+### 14. Série d’intégrales de puissances de cosinus
+
+Étudier la convergence de la suite
+$$
+u_n=\int_0^{\pi/2}\cos^n\left(\frac{\pi}{2}\sin(t)\right)dt.
+$$
+Déterminer ensuite la nature de la série $\sum_nu_n$.
+
+### 15. Puissances paires de cosinus sous poids exponentiel
+
+Déterminer la nature de la série de terme général
+$$
+u_n=\int_0^{+ \infty}e^{- t}\cos^{2n}(t)dt.
+$$
+
+## Intégrales à paramètre
+
+### 16. Équation différentielle de Bessel
+
+Soit
+$$
+F(x)=\frac{1}{\pi}\int_0^{\pi}\cos(x\sin(t))dt.
+$$
+Montrer que $F$ est de classe $\mathcal{C}^2$ sur $\mathbb{R}$ puis déterminer une équation différentielle dont $F$ est solution.
+
+### 17. Intégrale logarithmique et trigonométrie
+
+Soit pour $x > 0$,
+$$
+F(x)=\int_0^{\pi/2}\ln(\cos^2(t)+x^2\sin^2(t))dt.
+$$
+Démontrer que $F$ est définie et de classe $\mathcal{C}^1$ sur $]0,+\infty[$. En calculant $F'$, trouver une formule pour $F$. En déduire la valeur de
+$$
+\int_0^{\pi/2}\ln\left(\cos(t)\right)dt.
+$$
+
+### 18. Gaussienne et cosinus hyperbolique
+
+Vérifier l’existence pour tout $x \in \mathbb{R}$ de
+$$
+F(x)=\int_0^{+ \infty}e^{- t^2}\cosh(2xt)dt.
+$$
+Trouver une formule explicite pour $F$ de deux manières différentes : via une équation différentielle puis par une intégration terme à terme.
+
+### 19. Dérivation d’une intégrale gaussienne
+
+Pour $x \geq 0$, posons
+$$
+F(x)=\int_0^{+ \infty}\frac{1-e^{- xt^2}}{t^2}dt.
+$$
+Démontrer que $F$ est définie et de classe $\mathcal{C}^1$ sur $]0,+\infty[$. En calculant $F'$, trouver une formule pour $F$.
+
+## Fonction gamma
+
+### 20. Logarithme et régularité de gamma
+
+Pour $x > 0$ et $n \in \mathbb{N}^*$, posons
+$$
+f_n(x)=\frac{n^xn!}{x(x+1)\ldots(x+n)}.
+$$
+
+1. Démontrer l’existence de la limite simple $\Gamma(x)=\lim_{n \to +\infty}f_n(x)$.
+
+2. Montrer
+   $$
+   \ln\Gamma(x) =-\ln(x)-\gamma x+\sum_{n=1}^{+ \infty}\left(\frac{x}{n}-\ln(1+\frac{x}{n})\right).
+   $$
+
+3. Montrer que $\Gamma$ est de classe $\mathcal{C}^1$ sur $\mathbb{R}_+^*$.
+
+### 21. Formules de Gauss et de Weierstrass
+
+Soit $x > 0$ et $n \in \mathbb{N}^*$. Calculer l’intégrale
+$$
+I_n(x)=\int_0^nt^{x-1}\left(1-\frac{t}{n}\right)^ndt.
+$$
+En passant à la limite pour $n \to +\infty$, en déduire la formule de Gauss :
+$$
+\Gamma(x)=\lim_{n \to \infty}\frac{n^xn!}{x(x+1)\ldots(x+n)}.
+$$
+Conclure en démontrant la formule de Weierstrass :
+$$
+\frac{1}{\Gamma(x)}=xe^{\gamma x}\prod_{n=1}^{+ \infty}\left(1+\frac{x}{n}\right)e^{- \frac{x}{n}}.
+$$
+
+### 22. Fonction gamma et formule de Stirling
+
+Rappeler la définition de $\Gamma(x)$ et démontrer que
+$$
+\Gamma(n+1)=\left(\frac{n}{e}\right)^n\sqrt{n}\int_{\mathbb{R}}e^{- y\sqrt{n}}\left(1+\frac{y}{\sqrt{n}}\right)^n\mathbf{1}_{y \geq-\sqrt{n}}dy.
+$$
+En déduire ensuite la formule de Stirling.

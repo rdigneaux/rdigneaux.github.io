@@ -1,0 +1,64 @@
+# Intégrale de Dirichlet
+
+::: {.theoreme}
+**Théorème.** $$
+\int_0^{+\infty}\frac{\sin t}{t}\mathrm{d}t = \frac{\pi}{2}.
+$$
+:::
+
+## Démonstration
+
+L’idée est de poser deux intégrales à paramètres qui vont vérifier la même équation différentielle, avec continuité en 0. On pose
+$$
+\forall x\geq 0,~~ f(x) = \int_0^{+\infty}\frac{e^{-xt}}{1+t^2}\mathrm{d}t,~~g(x) =\int_0^{+\infty}\frac{\sin t}{x+t}\mathrm{d}t.
+$$
+
+**Étape 1.** On montre que $f$ et $g$ sont définies pour $x\geq 0$. Pour $f$, la domination
+$$
+\left|\frac{e^{-xt}}{1+t^2 }\right|\leq \frac{1}{1+t^2},~~\forall x,t\geq 0
+$$
+suffit. L’intégrande de $g$ n’est pas intégrable (intégrale semi-convergente), donc faisons une intégration par parties:
+$$
+\int_\epsilon^A\frac{\sin t}{x+t}\mathrm{d} t = \left[\frac{1-\cos t}{x+t} \right]_\epsilon^A + \int_\epsilon^A\frac{1-\cos t}{(x+t)^2}\mathrm{d} t
+$$
+ainsi pour $\epsilon\to0^+$ et $A\to+\infty$:
+$$
+g(x) = \int_{0}^{+\infty}\frac{1-\cos(t)}{(x+t)^2}\mathrm{d}t,
+$$
+et on a la domination
+$$
+\left|\frac{1-\cos t}{(x+t)^2}\right|\leq \frac{1-\cos t}{t^2},~\forall x,t\geq0.
+$$
+
+**Étape 2.** Les inversions de limites. Ces mêmes dominations montrent que $f$ et $g$ sont continues, en particulier en $0$, et également que $f(x),~g(x) \to 0$ lorsque $x\to+\infty.$
+
+**Étape 3.** On montre que $f$ et $g$ vérifient l’équation différentielle $y''+y= \frac{1}{x}$ pour $x>0$. Pour $f$, la domination
+$$
+\left|\frac{(-t)^ke^{-xt}}{1+t^2}\right|\leq \frac{t^ke^{-\epsilon t}}{1+t^2},~ \forall x>\epsilon,~\forall t\geq 0,~\forall k\in\mathbb{N},
+$$
+montre que $f\in C^2(]0,+\infty[)$. Ainsi
+$$
+f(x)+f''(x) = \int_0^{+\infty}e^{-xt}\mathrm{d} t = \frac{1}{x},~~\forall x>0.
+$$
+Pour $g$ c’est un peu plus technique, on écrit
+$$
+g(x) = \int_x^{+\infty}\frac{\sin(t-x)}{t}\mathrm{d} t= \cos x \int_x^{+\infty}\frac{\sin t}{t}\mathrm{d} t -\sin x \int_x^{+\infty}\frac{\cos t }{t}\mathrm{d} t,
+$$
+où ce sont des restes d’intégrales semi-convergentes, et tout se dérive. On a
+$$
+g'(x) = -\sin x \int_x^{+\infty}\frac{\sin t}{t}\mathrm{d} t-\cos x \int_x^{+\infty}\frac{\cos t}{t}\mathrm{d} t,
+$$
+puis
+$$
+g''(x) = \frac{1}{x}-g(x).
+$$
+
+**Étape 4.** La conclusion. La fonction $f-g$ vérifie $y''+y=0$ via l’étape 3, donc en particulier est périodique, et admet $0$ comme limite en $+\infty$ via l’étape 2. Cela implique $f(x)=g(x)$ pour $x>0$ (sinon on a une sous-suite $(x_n)$ qui tend vers $\infty$ telle que $(f(x_n))$ est constante de valeur non-nulle). Par continuité en $0$, (cf. étape 2) il vient lorsque $x\to0^+$:
+$$
+\int_0^{+\infty}\frac{\sin t}{t}\mathrm{d} t = \int_0^{+\infty}\frac{\mathrm{d} t}{1+t^2} = \frac{\pi}{2}.
+$$
+[□]{.qed}
+
+## Références
+
+- *MP/MP\* tout-en-un*.

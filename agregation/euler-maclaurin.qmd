@@ -1,0 +1,115 @@
+# Formule d’Euler-Maclaurin
+
+::: {.theoreme}
+**Théorème.** *Si $m,n,r\in\mathbb{N}$, $m<n$, $r\geq 1$ et $f\in\mathcal{C}^r([m,n])$, alors
+$$
+\sum_{k = m}^n f(k) = \int_m^n f+\frac{f(m)+f(n)}{2} +\sum_{k=2}^r\frac{b_k}{k!}\left[f^{(k-1)}(n)-f^{(k-1)}(m) \right]+R_r
+$$
+avec $R_r$ le reste donné par
+$$
+R_r = \frac{(-1)^{r+1}}{r!}\int_m^n\tilde {B_r}f^{(r)}.
+$$
+On a noté $(B_n)_n,(b_n= B_n(1))_n$ les polynômes et nombres de Bernoulli, et $\tilde {B_n}$ la $1$-périodisée de $B_n$.*
+:::
+
+## Démonstration
+
+**Préliminaires**: on définit les polynômes de Bernoulli $(B_n)_{n\geq0}$ comme l’unique suite polynomiale telle que
+$$
+B_0 = 1,~\forall n\geq 1,~\int_0^1B_n = 0,~B_n' = nB_{n-1}.
+$$
+On définit $b_n = B_n(0)$. Remarquons que $\int_0^1 B_n = 0$ et $B_n'= nB_{n-1}$ impliquent que
+$$
+B_n(1) = B_n(0) = b_n,~~n\geq 2.
+$$
+Enfin, voyons que la suite $((-1)^nB_n(1-X))_n$ vérifie la même récurrence que $(B_n)_n$ de sorte qu’elles soient égales et en $X=0$, $(-1)^nB_n(1) = B_n(0) = b_n$ soit
+$$
+b_n = 0,~\forall n~\mathrm{impair}\geq3.
+$$
+
+On montre la relation en partant de $R_r$, par récurrence sur $r$ avec une intégration par parties. On fait l’intégration par parties sur $[k,k+1]$ puis on somme pour obtenir $[m,n]$.
+
+Commençons par le cas $r=1$, sachant que $B_1 = X-\tfrac{1}{2}$:
+
+$$
+\int_k^{k+1}\tilde {B}_1f' = \left[\tilde {B}_1f \right]_{k}^{k+1}-\int_k^{k+1}f = \frac{f(k)+f(k+1)}{2}-\int_k^{k+1}f.
+$$
+En sommant de $k=m$ à $k=n-1$:
+$$
+R_1 = \sum_{k=m}^nf(k)-\frac{f(m)+f(n)}{2}-\int_m^n f,
+$$
+ce qui conclut le cas $r=1$.
+
+Supposons le résultat au rang $r-1$, avec $r\geq 2$. Remarquons que sur $[k,k+1]$, $\tilde {B}_r' = r\tilde {B}_{r-1}$, donc par intégration par parties:
+
+$$
+\begin{aligned} \frac{1}{r!}\int_k^{k+1}\tilde {B}_rf^{(r)}& = \frac{1}{r!}\left[\tilde {B}_rf^{(r-1)} \right]_{k}^{k+1}-\frac{1}{(r-1)!}\int_k^{k+1}\tilde {B}_{r-1}f^{(r-1)} \\ & = \frac{b_r}{r!}\left[f^{(r-1)}(k+1)-f^{(r-1)}(k) \right] - \frac{1}{(r-1)!}\int_k^{k+1}\tilde {B}_{r-1}f^{(r-1)}. \end{aligned}
+$$
+
+Ainsi en sommant de $k=m$ à $k=n-1$:
+$$
+\frac{1}{r!}\int_m^n \tilde {B}_{r}f^{(r)} = \frac{b_r}{r!}\left[f^{(r-1)}(n)-f^{(r-1)}(m) \right]-\frac{1}{(r-1)!}\int_m^n\tilde {B}_{r-1}f^{(r-1)},
+$$
+puis en multipliant par $(-1)^{r+1}$:
+
+$$
+R_r = \frac{(-1)^{r+1}b_r}{r!}\left[f^{(r-1)}(n)-f^{(r-1)}(m) \right]+R_{r-1}.
+$$
+Comme $(-1)^{r+1}b_r = -b_r$ cela conclut exactement la démonstration. [□]{.qed}
+
+**Application.** On peut trouver pleins de développements asymptotiques à tout ordre, par exemple celui de la série harmonique:
+
+$$
+H_n = \ln n+\gamma+\frac{1}{2n}+\sum_{k =2}^{r-1}\frac{(-1)^{k-1}b_k}{k n^k}+\mathcal{O}\left(\tfrac{1}{n^r}\right),
+$$
+
+En effet prenons $f:x\geq 1\mapsto \frac{1}{x}$, $f\in C^\infty([1,n])$ pour tout $n\geq 1$. Alors
+$$
+f^{(r)}(x) = \frac{(-1)^r r!}{x^{r+1}},~\forall r\geq 1,~x\geq 1.
+$$
+Via le théorème démontré,
+$$
+H_n = \ln n+\left[\frac{1}{2}+\sum_{k=2}^r \frac{(-1)^k b_k}{k} \right]+\frac{1}{2n}+\sum_{k=2}^r \frac{(-1)^{k-1}b_k}{kn^k}+R_r.
+$$
+En écrivant
+$$
+R_r = -\int_1^\infty \tilde {B}_r(t)\frac{\mathrm{d} t}{t^{r+1}} +\int_n^\infty \tilde {B}_r(t)\frac{\mathrm{d} t}{t^{r+1}} =: C_r+\epsilon_r(n),
+$$
+on a
+$$
+\left|\epsilon_r(n)\right| \leq \frac{\left\lVert B_r\right\rVert _{\infty,[0,1]}}{rn^r} = \mathcal{O}\left(\frac{1}{n^r} \right).
+$$
+Enfin le terme constant de ce développement (qui dépend a priori de $r$) est égal à $\gamma$ (constante d’Euler-Mascheroni) ce qui conclut.
+
+On peut également obtenir un développement plus précis pour la formule de stirling:
+$$
+n! = \left(\frac{n}{e} \right)^n\sqrt{2\pi n}\exp\left(\sum_{k=2}^r\frac{b_k}{k(k-1)n^{k-1}}+\mathcal{O}\left(\frac{1}{n^r} \right) \right).
+$$
+
+Pour cela on écrit au passe au log et on applique le théorème à la fonction $f = \ln$.
+
+## Remarques
+
+Remarquez: on reconnait l’intégrale de $f$ par méthode des trapèzes, suivie d’un terme correctif et d’un reste. Sinon, les polynômes de Bernoulli apparaissent beaucoup en analyse, par exemple on peut les utiliser pour calculer les $\zeta(2k)$.
+
+Si on veut savoir calculer les nombres de Bernoulli: pour cela on montre que
+$$
+B_n(x) = \sum_{k=0}^n \binom{n}{k}b_kx^{n-k}.
+$$
+C’est clair pour $n=0$, et si on suppose la formule au rang $n-1$:
+$$
+B_n'(x) = \sum_{k=0}^{n-1}n\binom{n-1}{k}b_kx^{n-k-1}
+$$
+donc
+$$
+B_n(x) = B_n(0)+\sum_{k=0}\frac{n}{n-k}\binom{n-1}{k}b_kx^{n-k} = \sum_{k=0}^n\binom{n}{k}b_kx^{n-k}.
+$$
+Enfin en $x=1$, on a $B_n(1) = b_n=\sum_{k=0}^n\binom{n}{k}b_k,~\forall n\geq2.$ Cela fournit
+$$
+b_{n+1}= -\frac{1}{n+2}\sum_{k=0}^n\binom{n+2}{k}b_k.
+$$
+
+## Références
+
+- Gourdon, *Analyse*, p. 302.
+- Demailly, *Analyse numérique*, p. 77.

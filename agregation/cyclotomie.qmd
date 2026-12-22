@@ -1,0 +1,52 @@
+# Irréductibilité des polynômes cyclotomiques
+
+::: {.theoreme}
+**Théorème.** *Le $n$-ième polynôme cyclotomique $\phi_n$ est unitaire et irréductible dans $\mathbb{Z}[X]$.*
+:::
+
+**Lemme 1.** *Si $QR\in\mathbb{Z}[X]$,
+avec $Q,R\in\mathbb{Q}[X]$, unitaires, alors $Q,R\in\mathbb{Z}[X]$.*
+
+*Preuve.* En effet, soit $m,n\in\mathbb{N}^*$ minimaux tels que $mQ,nR\in\mathbb{Z}[X]$. S’il existe $p$ premier tel que $p|mn$, alors l’égalité $mnQR = mQ nR$ donne dans $\mathbb{F}_p[X]$, $\overline{mQ}~\overline{mR} = \overline{0}$. $\mathbb{F}_p[X]$ étant intègre, on a par exemple $\overline{mQ} = \overline{0}$ et $\tfrac{m}{p}Q\in\mathbb{Z}[X]$, absurde par définition de $m.$ Ainsi $mn=1$ et $m=n=1$ soit $Q,R\in\mathbb{Z}[X].$ [□]{.qed}
+
+**Lemme 2.** *Soit $\omega$ racine primitive d’ordre $n$ **quelconque**, et $p$ premier non-diviseur de $n$. Alors $\Pi_\omega = \Pi_{\omega^p}$.*
+
+*Preuve.* Déjà, $\Pi_\omega$ et $\Pi_{\omega^p}$ sont dans $\mathbb{Z}[X]$ en utilisant le lemme précédent, puisque chacun divise $X^n -1.$ Soit $p$ premier, non-diviseur de $n$. Montrons que $\Pi_\omega= \Pi_{\omega^p}$ en raisonnant par l’absurde. En tant que polynômes minimaux, ils sont irréductibles. Supposons les distincts; comme ils sont premiers entre eux et chacun divisant $X^n-1$:
+$$
+X^n-1 = \Pi_\omega\Pi_{\omega^p}Q,
+$$
+avec $Q\in\mathbb{Z}[X]$, via le lemme. Mais le polynôme $\Pi_{\omega^p}(X^p)$ s’annule en $\omega$, donc
+$$
+\Pi_{\omega^p}(X^p) = \Pi_{\omega}R,
+$$
+où $R\in\mathbb{Z}[X]$, toujours via le lemme.
+
+L’idée est alors de passer dans $\mathbb{F}_p[X]$ (ce qui est licite puisque tout les coefficients sont entiers) et d’utiliser le morphisme de Frobenius:
+
+$$
+\overline{\Pi_{\omega^p}(X^p)}= \overline{\Pi_{\omega^p}}^p = \overline{\Pi_{\omega}}~\overline{R},~~X^n-\overline{1} = \overline{\Pi_\omega}~\overline{\Pi_{\omega^p}}~\overline{Q}.
+$$
+Soit alors $\overline{S}\in\mathbb{F}_p[X]$ diviseur irréductible de $\overline{\Pi_\omega}$. La première égalité implique par irréductibilité que $\overline{S}$ divise $\overline{\Pi_{\omega^p}}.$ Par la seconde égalité, il vient $\overline{S}^2$ divise $X^n-\overline{1}.$ En dérivant dans $\mathbb{F}_p[X]$, on en déduit que $\overline{S}$ divise $\overline{n}X^{n-1}$, avec $\overline{n}\ne \overline{0}$, puisque $p$ ne divise pas $n$. Finalement, on a $\overline{S} = X$, absurde puisque $\overline{S}$ divise $X^n-\overline{1}$. Cette contradiction permet de conclure. [□]{.qed}
+
+## Démonstration du théorème
+
+Fixons $\omega = \exp(2i\pi/n)$ et montrons que $\phi_n = \Pi_\omega$. On sait que $\Pi_{\omega}$ divise $\phi_n$ (dans $\mathbb{C}[X]$), et ils sont tout deux unitaires. Vérifions donc que toute racine primitive de l’unité est racine de $\Pi_\omega$ de sorte qu’on ait la division réciproque. Considérons une autre racine primitive, que l’on écrit $\omega^k$ avec $k\in\{1,\ldots,n-1\}$, premier avec $n$. On peut écrire $k = p_1\ldots p_r$, avec $p_i$ des nombres premiers, non-diviseurs de $n$. Alors en itérant le second lemme,
+$$
+\Pi_\omega = \Pi_{\omega^{p_1}} = \Pi_{\omega^{p_1p_2}} = \ldots = \Pi_{\omega^{p_1p_2\ldots p_r}}=\Pi_{\omega^k},
+$$
+puisque les $\omega^{p_1\ldots p_i}$ sont des racines primitives. En particulier $\Pi_{\omega}(\omega^k) = \Pi_{\omega^k}(\omega^k) = 0.$ Finalement, $\phi_n =\Pi_\omega$, en particulier cela montre que $\phi_n$ est à coefficients entiers, et est irréductible sur $\mathbb{Q}$. Comme il est primitif (car unitaire) il est même irréductible sur $\mathbb{Z}[X]$. [□]{.qed}
+
+## Remarques
+
+Cela implique que le degré de l’extension cyclotomique $[\mathbb{Q}(\omega_n):\mathbb{Q}] = \varphi(n)$. Pour passer le temps: montrer que cela implique $[\mathbb{Q}(\cos\frac{2\pi}{n}):\mathbb{Q}] = \frac{\varphi(n)}{2}$. Quelques exercices classiques: si $(\omega_m,\omega_n)\in\mathbb{U}_m^*\times \mathbb{U}_n^*$ avec $n\wedge m = 1$, alors $\mathbb{Q}(\omega_m)\cap\mathbb{Q}(\omega_n) = \mathbb{Q}.$ Si $\mathbb{K}$ est une extension de degré finie de $\mathbb{Q}$, alors $\mathbb{K}$ contient un nombre fini de racines de l’unité. Les extensions quadratiques de $\mathbb{Q}$ contenant des racines de l’unité autre que $\pm 1$ sont $\mathbb{Q}(i)$ et $\mathbb{Q}(i\sqrt{3})$ (cf. le Ortiz pour ces choses).
+
+Utilités des $\phi_n$: théorème de Dirichlet en forme faible, théorème de Wedderburn. Par ailleurs, on peut construire $\phi_n(\mathbb{K})$ sur d’autre corps $\mathbb{K}$, et on montre $\phi_n(\mathbb{K}) = \sigma(\phi_n(\mathbb{Q}))$ où $\sigma$ est l’injection canonique $\mathbb{Z}\to \mathbb{K}$. On peut aussi étudier la réductibilité de $\phi_n$ sur les $\mathbb{F}_p$.
+
+Quelle est la différence entre la classe modulo $p$ de $\mathbb{Z}[X]$ et polynôme à coeff. dans $\mathbb{F}_p[X]$ ? C’est la différence entre $\mathbb{Z}[X]/(p)$ et $\mathbb{F}_p[X]$, mais sont isomorphes par le premier théorème d’isomorphisme. Calculer $\phi_6$ ? C’est $X^2-X+1$. Soit en trouvant les racines primitives, soit avec $X^6-1 = \phi_1\phi_2\phi_3\phi_6.$
+
+## Références
+
+- Rombaldi, *Algèbre et géométrie*, p. 385.
+- Perrin, *Algèbre*, p. 80.
+- Tauvel, *Corps commutatifs et théorie de Galois*, p. 114.
+- Berhuy, *Algèbre*, p. 654.

@@ -1,0 +1,72 @@
+# Ellipsoïde de John-Loewner
+
+::: {.theoreme}
+**Théorème.** *Soit $K\subseteq \mathbb{R}^n$ compact d’intérieur non-vide. Il existe un unique ellipsoïde centré en $0$ de volume minimal contenant $K$.*
+:::
+
+## Préliminaires
+
+**Rappel.** *Un ellipsoïde centré en 0 est défini par $\mathcal{E}_q = \{x\in\mathbb{R}^n,~q(x)\leq 1\},$ où $q\in \mathcal{Q}^{++}.$*
+
+**Lemme 1.** *Si $A,B\in\mathrm{S}_n^{++}(\mathbb{R})$ et $t\in]0,1[$, alors*
+$$
+\det(tA+(1-t)B) \geq (\det A)^t(\det B)^{1-t}.
+$$
+
+*Preuve.* En effet, $(x,y)\mapsto x^\top By$ définit un produit scalaire sur $\mathbb{R}^n$, donc admet une base orthonormée, c’est-à-dire $P\in\mathrm{GL}_n(\mathbb{R})$ telle que $P^\top BP = I_n.$ On a $P^\top AP\in\mathrm{S}_n(\mathbb{R})$ donc il existe $Q\in\mathcal{O}_n(\mathbb{R})$ telle que $(PQ)^\top A(PQ) = D = \mathrm{diag}(\lambda_1,\ldots,\lambda_n)$. Poser $R = PQ\in\mathrm{GL}_n(\mathbb{R})$ donne $R^\top BR = I_n$ et $R^\top AR = D.$ Ainsi
+$$
+\det(tA+(1-t)B)=(\det R)^2\prod_{i=1}^n\left(t\lambda_i+(1-t) \right),
+$$
+
+et
+$$
+(\det A)^t(\det B)^{1-t} = (\det R)^2\prod_{i=1}^n\lambda_i^t.
+$$
+Comme $(\det R)^2>0$, en passant au log, il suffit que $\sum_{i=1}^n\ln(t\lambda_i+(1-t))\geq \sum_{i=1}^nt\ln\lambda_i,$ ce qui est clair par concavité du log. On a égalité si et seulement si $D = I_n$ si et seulement si $A=B.$ [□]{.qed}
+
+**Lemme 2.** *Calculons le volume $V_q$ de $\mathcal{E}_q$.*
+
+*Preuve.* La réduction de la matrice canonique $S\in\mathrm{S}_n^{++}(\mathbb{R})$ de $q$ donne $S = P^\top DP$ où $P\in\mathcal{O}_n(\mathbb{R})$, et $D= \mathrm{diag}(\lambda_1,\ldots,\lambda_n).$ Le changement de variable $y=Px$, dont le jacobien est $\det P = 1$, donne
+$$
+V_q = \int_{x^\top Sx\leq 1} \mathrm{d} x = \int_{y^\top Dy\leq 1}\mathrm{d} y = \int_{\lambda_1y_1^2+\ldots+\lambda_ny_n^2}\mathrm{d} y.
+$$
+Le changement de variable $z_i = \sqrt{\lambda_i}y_i$, dont le jacobien est $\sqrt{\lambda_1\ldots\lambda_n} =:D(q)$, fournit:
+$$
+V_q = \int_{z_1^2+\ldots+z_n^2\leq 1}\frac{\mathrm{d} z}{D(q)} =\frac{v_d}{D(q)}.
+$$
+La quantité $D(q)$ ne dépend pas du choix de la base, tant qu’elle est orthonormée. [□]{.qed}
+
+## Démonstration du théorème
+
+On cherche donc $q\in\mathcal{Q}^{++}$, telle que $\forall x\in K,~q(x)\leq 1$, $D(q)$ étant maximal. Munissons $Q$ de la norme $N(q) = \sup_{\left\lVert x\right\rVert \leq 1}\left|q(x)\right|$, posons $\mathcal{A} = \{q\in\mathcal{Q}^+,~\forall x\in K,~q(x)\leq 1\}.$ L’idée est donc de maximiser $D(q)$ sur $\mathcal{A}$, qui est un compact convexe non-vide de $\mathcal{Q}.$
+
+$\mathcal{A}$ est non-vide: $K$ étant borné, soit $M>0$ tel que $\forall x\in K,~\left\lVert x\right\rVert \leq M$. Ainsi, $x\mapsto \frac{\left\lVert x\right\rVert ^2}{M^2}$ convient.
+
+$\mathcal{A}$ est convexe: si $q_1,q_2\in\mathcal{A}$, et $t\in]0,1[$, on a $tq_1+(1-t)q_2\in\mathcal{Q}$, $\forall x\in\mathbb{R}^n,~tq_1(x)+(1-t)q_2(x)\geq 0$ et $\forall x\in K,~tq_1(x)+(1-t)q_2(x) \leq 1$ soit $tq_1+(1-t)q_2\in\mathcal{A}.$
+
+$\mathcal{A}$ est fermé: soit $(q_n)$ suite de $\mathcal{A}$, telle que $N(q-q_n) \to 0$ pour $q\in\mathcal{Q}$. Pour tout $x\in\mathbb{R}^n$, on a $\left|q(x)-q_n(x)\right| \leq \left\lVert x\right\rVert ^2N(q-q_n)$ soit $q_n(x)\to q(x)$. En particulier, $q(x)\geq 0$, et si $x\in K$ $q(x)\leq 1.$
+
+$\mathcal{A}$ est borné: l’intérieur de $K$ étant non-vide, soit $a\in K$ et $r>0$ tels que $\overline{B}(a,r)\subseteq K$. Pour tout $x\in\mathbb{R}^n$ tel que $\left\lVert x\right\rVert \leq r$, on a $x+a\in K$. Ainsi si $\left\lVert x\right\rVert \leq r$, par inégalité de Minkowski:
+$$
+\sqrt{q(x)} \leq \sqrt{q(x+a)}+\sqrt{q(-a)} = \sqrt{q(x+a)}+\sqrt{q(a)}\leq 2.
+$$
+Ainsi, si $x\in\mathbb{R}^n$, on a $q(x)\leq \frac{4}{r^2}\left\lVert x\right\rVert ^2$ c’est-à-dire $N(q)\leq \frac{4}{r^2}.$
+
+On a $q\in\mathcal{A}\mapsto D(q)$ continue sur un compact, donc y atteint un maximum en $q_0\in\mathcal{A}$, qui est donc un minimum en $V_q$ via le lemme 2. Comme $x\mapsto \frac{\left\lVert x\right\rVert ^2}{M}$ est dans $\mathcal{Q}^{++}$, on a aussi $q_0\in\mathcal{Q}^{++}$. Reste à prouver l’unicité. Soit $q\in\mathcal{A}$ minimisant $D(q)$, notons $S,S_0\in\mathrm{S}_n^{++}(\mathbb{R})$ les matrices canoniques de $q$ et $q_0.$ On a $\frac{q+q_0}{2}\in\mathcal{A}$ par convexité, or, via le lemme 1,
+$$
+\det\left(\frac{S+S_0}{2} \right)>\sqrt{\det S_0}\sqrt{\det S} = \det S_0,
+$$
+ce qui absurde par définition de $q_0$. [□]{.qed}
+
+**Application.** Les sous-groupes compacts maximaux de $\mathrm{GL}(E)$ sont les $\mathcal{O}(q)$ où $q\in\mathcal{Q}^{++}$.
+
+## Remarques
+
+On a utilisé seulement $K$ borné, mais pas fermé. L’inégalité de Minkowski provient de l’inégalité de Cauchy-Schwarz pour les formes réelles positives (pas besoin qu’elle soit définie).
+
+Se demander ce qu’il se passe si on s’autorise n’importe quel centre ? Sur des cas simples, triangles, polygones quelconques ?
+
+## Références
+
+- FGN, *Algèbre 3*, p. 222 (log-concavité du déterminant), 229 et 231 (application).
+- Bernis/Bernis, *Analyse pour l’agrégation*, p. 271.

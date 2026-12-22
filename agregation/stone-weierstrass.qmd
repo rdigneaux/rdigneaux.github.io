@@ -1,0 +1,58 @@
+# Théorème de Stone-Weierstrass
+
+::: {.theoreme}
+**Théorème.** *Soit $(X,d)$ un espace métrique compact. Soit $\mathcal{A}$ une sous-algèbre de $C(X,\mathbb{R})$, unitaire, c’est-à-dire contenant les fonctions constantes, et séparante, c’est-à-dire telle que pour tout $x\ne y$ dans $X$, il existe $f\in\mathcal{A}$ telle que $f(x)\ne f(y)$. Alors $\mathcal{A}$ est dense dans l’espace $\left(C(X,\mathbb{R}),\left\lVert \cdot\right\rVert _\infty \right)$.*
+:::
+
+## Démonstration
+
+**Étape 1.** Il existe une suite de polynômes $P_n$ sur $[-1,1]$ cvu vers $\left|\cdot\right|.$ Posons
+$$
+P_0 = 0,~P_{n+1} = P_n +\frac{1}{2}(X^2-P_n^2).
+$$
+Montrons par récurrence que $\forall n\in\mathbb{N},~\forall t\in[-1,1], ~0\leq P_n(t) \leq \left|t\right|.$ C’est vrai pour $n=0$, et si on suppose le résultat au rang $n$, on a $P_n(t)\geq 0$ et $t^2\geq P_n^2(t)$ donc $P_{n+1}(t)\geq 0.$ De plus
+$$
+\left|t\right|-P_{n+1}(t) = (\left|t\right|-P_n(t))\left(1-\tfrac{1}{2}\left(\left|t\right|+P_n(t) \right) \right)\geq 0,
+$$
+puisque $\left|t\right|\geq P_n(t)$, et $\tfrac{1}{2}\left(\left|t\right|+P_n(t) \right) \leq \left|t\right| \leq 1$, ce qui conclut. En particulier, on a
+$$
+0\leq P_n \leq P_{n+1} \leq \left|t\right|.
+$$
+La suite $(P_n(t))_n$ est positive, croissante, majorée, donc converge vers $h(t)$, vérifiant $h(t)^2 = t^2$, c’est-à-dire $h(t) = \left|t\right|$ car $h(t)\geq0.$ Cette convergence est uniforme par le premier théorème de Dini.
+
+**Étape 2.** Les $\left|\cdot\right|$, $\min$ et $\max$ d’élements de $\overline{\mathcal{A}}$ sont dans $\overline{\mathcal{A}}.$ Commençons par $\left|\cdot\right|.$ Soit donc $f\in\overline{\mathcal{A}}$, montrons que $\left|f\right|\in\overline{\mathcal{A}}$. Remarquons que $\overline{\mathcal{A}}$ est une algèbre, car $\mathcal{A}$ l’est. Comme $\overline{\mathcal{A}}$ est stable par multiplication par un scalaire, il suffit de le montrer lorsque $\left\lVert f\right\rVert _\infty \leq 1$. Dans ce cas, on voit que $(P_n(f))$ converge uniformément vers $\left|f\right|$ sur $X$. Comme $\overline{\mathcal{A}}$ est stable par somme et produit, on a $P_n(f)\in\overline{\mathcal{A}}$ donc $\left|f\right|\in\overline{\mathcal{A}}$, ce qui conclut pour $\left|\cdot\right|.$ Comme on a
+$$
+\min(f,g) = \frac{f+g-\left|f-g\right|}{2},~~ \max(f,g) = \frac{f+g+\left|f-g\right|}{2},
+$$
+et que $\overline{\mathcal{A}}$ est stable par somme, on a le résultat pour deux éléments, et par récurrence, on a le résultat pour $n$ éléments de $\overline{\mathcal{A}}.$
+
+**Étape 3.** Si $x\ne y$ sont dans $X$ et $\alpha,~\beta\in\mathbb{R},$ il existe $g\in\mathcal{A}$ telle que $g(x) = \alpha,~g(y) = \beta.$ En effet, par séparabilité, on a $f\in\mathcal{A}$ telle que $f(x)\ne f(y)$. Il suffit de poser
+$$
+g(z) = \alpha + (\beta-\alpha)\frac{f(z)-f(x)}{f(y)-f(x)}.
+$$
+Comme $\mathcal{A}$ est une sous-algèbre unitaire, on a bien $g\in\mathcal{A}.$
+
+**Étape 4.** Soit $\epsilon>0$ et $f\in C(X,\mathbb{R})$. Fixons $x\in X$. Soit via le lemme, $g_y\in\mathcal{A}$ telle que $g_y(x) = f(x),~g_y(y) = f(y)$. Alors posons
+$$
+\mathcal{O}_y = \{z\in X,~g_y(z) > f(z)-\epsilon\}.
+$$
+C’est un ouvert contenant $x$ et $y.$ En particulier $X$ est réunion des $\mathcal{O}_y$, et par propriété de Borel-Lebesgue, $X$ étant compact, on extrait $y_1,\ldots,y_n$ tel que $X = \bigcup_{i=1}^n\mathcal{O}_{y_i}.$ Posons $h_x = \max_i g_{y_i}\in\overline{\mathcal{A}}$ via le lemme. Alors pour tout $z\in X$, il existe $i$ tel que $g_{y_i}(z) > f(z)-\epsilon.$ Par définition de $h_x$, on a donc $h_x(z) > f(z)-\epsilon$ pour tout $x\in X$. Répétons cette idée, en posant
+$$
+\mathcal{O}'_x = \{z\in X,~h_x(z)<f(z)+\epsilon\},
+$$
+c’est un ouvert contenant $x$, donc de même on extrait $x_1,\ldots,x_m$ tel que $X = \bigcup_{i=1}^m\mathcal{O}'_{x_i}.$ Poser $h = \min_i h_{x_i}\in\overline{\mathcal{A}}$ donne, pour tout $z\in X$, $\left|f(z)-h(z)\right| \leq \epsilon$, c’est-à-dire $\left\lVert f-h\right\rVert _\infty \leq \epsilon$, ce qui conclut. [□]{.qed}
+
+**Applications.** Les fonctions lipschtiziennes sur $X$ forment un ensemble dense. Sur un compact de $\mathbb{R}^d$, les fonctions polynomiales en $d$ variables forment un ensemble dense. Si $X,Y$ sont deux compacts, l’espace vectoriel engendré par les $f(x)g(y)$ dans $C(X\times Y,\mathbb{R})$ est un ensemble dense.
+
+## Remarques
+
+Théorème de Dini: soit $(f_n)$ suite de $C(X,\mathbb{R})$, croissante, cvs vers $f\in C(X,\mathbb{R})$. Supposons $X$ compact. Alors $(f_n)$ cvu vers $f$. Soit $\epsilon>0$, posons $\mathcal{O}_n = \{x\in X,~f_n(x)>f(x)-\epsilon\}.$ C’est une suite croissante d’ouvert dont la réunion est $X$, compact, donc on a $X = \mathcal{O}_N$ pour un certain entier $N$, et pour tout $n\geq N,$ on a $f_n(x)\geq f_N(x) > f(x) -\epsilon$, et comme on a déjà $f_n(x) \leq f(x) \leq f(x)+\epsilon$, c’est fini.
+
+L’énoncé tel quel est faux en remplaçant $\mathbb{R}$ par $\mathbb{C}$. Par exemple, si $X$ est le disque unité de $\mathbb{C}$, l’algèbre des polynômes $\mathbb{C}[X]$ sur $X$ n’atteint pas $z\mapsto \overline{z}$ uniformément (une limite uniforme de fonctions holomorphes devrait aussi l’être). On peut tout de même passer à $\mathbb{C}$, en supposant $\mathcal{A}$ stable par conjugaison (cf. Li).
+
+Contre-exemple si l’algèbre est non-unitaire ? Pour $X= [0,1]$, $\mathcal{A} = \mathrm{Vect}(x,x^2,x^2\ldots)$ n’est pas dense (sa fermeture ne contient que des fonctions nulles en $0$). Contre-exemple si l’algèbre n’est pas séparante ? Prendre $X=[0,1]$ et $\mathcal{A} = C^0_0(X)$ les fonctions nulles en $0$ et en $1$ (cet espace est fermé).
+
+## Références
+
+- Hirsch Lacombe, *Analyse fonctionnelle*, p. 29.
+- Daniel Li, *Analyse fonctionnelle*, p. 51.

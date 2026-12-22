@@ -1,0 +1,222 @@
+# Espaces préhilbertiens et euclidiens
+
+## Géométrie et orthogonalité
+
+### 1. Famille unitaire et identité de Parseval
+
+Soit $E$ un espace euclidien et soient $e_1,\ldots,e_n$ des vecteurs unitaires de $E$ tels que
+$$
+\forall x\in E,\qquad \|x\|^2=\sum_{k=1}^n (x\mid e_k)^2.
+$$
+Démontrer que $E$ est de dimension $n$ et que $(e_1,\ldots,e_n)$ en est une base orthonormée.
+
+Le résultat reste-t-il vrai si $E$ est seulement supposé préhilbertien réel ?
+
+### 2. Points séparés dans une boule
+
+Soient $x_1,\ldots,x_n$ des points d’un espace euclidien $E$ tels que $\|x_i-x_j\|\geq 1$ dès que $i\ne j$. Montrer que
+$$
+\sum_{1\leq i<j\leq n}\|x_i-x_j\|^2
+=n\sum_{i=1}^n\|x_i\|^2-\left\|\sum_{i=1}^n x_i\right\|^2.
+$$
+En déduire une minoration du rayon d’une boule contenant ces points.
+
+### 3. Projection et caractérisation d’une partie
+
+Soient $\mathcal E$ une partie de $\mathbb R^n$ et $f\in\mathcal L(\mathbb R^n)$ vérifiant
+$$
+\forall x\in\mathbb R^n,\qquad f(x)\in\mathcal E\quad\text{et}\quad x-f(x)\in\mathcal E^\perp.
+$$
+Que dire de $f$ et de $\mathcal E$ ?
+
+## Adjoint et trace
+
+### 4. Noyau et image de l’adjoint
+
+Soient $E$ un espace euclidien et $u\in\mathcal L(E)$.
+
+1. Démontrer que $\ker(u^*)=\operatorname{Im}(u)^\perp$ et $\operatorname{Im}(u^*)=\ker(u)^\perp$.
+2. Supposons $u^2=0$. Montrer que $\ker(u+u^*)=\ker(u)\cap\ker(u^*)$.
+3. Toujours sous l’hypothèse $u^2=0$, démontrer que
+   $$
+   u+u^*\ \text{est inversible}\iff\ker(u)=\operatorname{Im}(u).
+   $$
+
+### 5. Trace et endomorphismes autoadjoints
+
+Soient $E$ un espace euclidien et $u\in\mathcal L(E)$. Démontrer que $u=0\iff\operatorname{tr}(u\circ u^*)=0$. En déduire que $u=u^*\iff u\circ u^*=u^2$.
+
+### 6. Traces en nombre fini
+
+Soient $E$ un espace euclidien et $\mathcal E\subset\mathcal O(E)$. On suppose qu’il existe $r\in\mathbb N^*$ tel que $u^r=\mathrm{id}_E$ pour tout $u\in\mathcal E$. Démontrer que $\operatorname{tr}(\mathcal E)$ est fini.
+
+## Matrices orthogonales
+
+### 7. Transformée de Cayley
+
+Soit $A\in\mathfrak M_n(\mathbb R)$ vérifiant $A^\top=-A$.
+
+1. Déterminer les valeurs propres complexes possibles de $A$.
+2. En déduire que $A-I_n$ et $A+I_n$ sont inversibles.
+3. Montrer que $\Omega=(A+I_n)(A-I_n)^{-1}$ est orthogonale. Calculer $\det(\Omega)$.
+
+### 8. Somme des coefficients
+
+Soit $A=(a_{ij})\in\mathcal O_n(\mathbb R)$. Démontrer que
+$$
+\left|\sum_{1\leq i,j\leq n}a_{ij}\right|\leq n.
+$$
+
+### 9. Réflexion de Householder
+
+Soit $V\in\mathfrak M_{n,1}(\mathbb R)$ non nul. Montrer que la matrice
+$$
+A=I_n-\frac{2}{\|V\|^2}VV^\top
+$$
+est symétrique et orthogonale. Identifier cette transformation.
+
+## Spectre et diagonalisation
+
+### 10. Forme quadratique sur la sphère
+
+Soit $u$ un endomorphisme autoadjoint d’un espace euclidien $E$. Établir une condition nécessaire et suffisante portant sur le spectre de $u$ pour que l’ensemble $H_u=\{x\in E\mid (u(x)\mid x)=1\}$ contienne un vecteur unitaire.
+
+### 11. Orthodiagonalisation de la matrice des uns
+
+Soit $J\in\mathfrak M_n(\mathbb R)$ dont tous les coefficients valent $1$. Expliciter une orthodiagonalisation de $J$.
+
+### 12. Rang et spectre de la matrice de Gram
+
+Démontrer que le rang de $A\in\mathfrak M_n(\mathbb R)$ est égal au nombre de valeurs propres non nulles de $A^\top A$, comptées avec multiplicité.
+
+### 13. Similitude de deux produits avec la transposée
+
+Soit $A\in\mathfrak M_n(\mathbb R)$. Démontrer que $A^\top A$ et $AA^\top$ sont semblables.
+
+### 14. Partie symétrique et valeurs propres
+
+Soit $A\in\mathfrak M_n(\mathbb R)$. On note $\alpha$ et $\beta$ les plus petite et plus grande valeurs propres de $S=\frac12(A+A^\top)$. Démontrer que les valeurs propres réelles de $A$ appartiennent à $[\alpha,\beta]$.
+
+### 15. Coefficients diagonaux et valeurs propres extrêmes
+
+Soit $A=(a_{ij})\in\mathcal S_n(\mathbb R)$ de valeurs propres extrêmes $\alpha\leq\beta$. Démontrer que $\alpha\leq a_{ii}\leq\beta$ pour tout $i$.
+
+## Décomposition polaire
+
+### 16. Équation matricielle avec la transposée
+
+Résoudre l’équation $AA^\top A=I_n$ dans $\mathfrak M_n(\mathbb R)$.
+
+### 17. Décomposition polaire et sous-groupes compacts
+
+Redémontrer l’existence et l’unicité de la décomposition polaire $A=\Omega S$, où $\Omega\in\mathcal O_n(\mathbb R)$ et $S\in\mathcal S_n^{++}(\mathbb R)$, pour $A\in\mathrm{GL}_n(\mathbb R)$.
+
+Utiliser ce résultat pour en déduire que si $G$ est un sous-groupe compact de $\mathrm{GL}_n(\mathbb R)$ contenant $\mathcal O_n(\mathbb R)$, alors $G=\mathcal O_n(\mathbb R)$.
+
+### 18. Décomposition polaire et homéomorphisme
+
+Redémontrer l’existence et l’unicité de la décomposition polaire $A=\Omega S$ pour $A\in\mathrm{GL}_n(\mathbb R)$. Démontrer que la bijection
+$$
+\begin{aligned}
+\mathcal O_n(\mathbb R)\times\mathcal S_n^{++}(\mathbb R)&\longrightarrow\mathrm{GL}_n(\mathbb R)\\
+(\Omega,S)&\longmapsto\Omega S
+\end{aligned}
+$$
+est un homéomorphisme.
+
+## Normes et matrices positives
+
+### 19. Itération des puissances
+
+Soient $A\in\mathcal S_n^{++}(\mathbb R)$ et $x\in\mathbb R^n$ non nul. Pour $p\in\mathbb N$, on pose
+$$
+y_p=\frac{A^p x}{\|A^p x\|}.
+$$
+Démontrer que $(y_p)_{p\in\mathbb N}$ converge vers un vecteur propre unitaire de $A$.
+
+### 20. Norme et rayon spectral
+
+Pour la norme induite par la norme euclidienne sur $\mathbb R^n$, démontrer que $\rho(A)=\|A\|$ si $A\in\mathcal S_n(\mathbb R)$. En déduire que pour tout $A\in\mathfrak M_n(\mathbb R)$,
+$$
+\|A\|=\sqrt{\|A^\top A\|}=\sqrt{\rho(A^\top A)}.
+$$
+
+### 21. Intérieur du cône des matrices positives
+
+Démontrer que $\mathcal S_n^+(\mathbb R)$ est un convexe fermé de $\mathfrak M_n(\mathbb R)$ et que son intérieur relatif à $\mathcal S_n(\mathbb R)$ est exactement $\mathcal S_n^{++}(\mathbb R)$.
+
+### 22. Exponentielle des matrices symétriques
+
+Démontrer que l’application $\exp\colon\mathcal S_n(\mathbb R)\to\mathcal S_n^{++}(\mathbb R)$ donnée par
+$$
+\exp(A)=\sum_{k=0}^{+\infty}\frac{A^k}{k!}
+$$
+est bien définie et forme un homéomorphisme.
+
+## Produits scalaires et dimension infinie
+
+### 23. Supplémentaire orthogonal dans les fonctions continues
+
+Soit $E=\mathcal{C}([0,1],\mathbb{R})$ muni de $\left(f|g\right)=\int_0^1f(t)g(t)dt$. Démontrer que l’ensemble $F=\left\{f \in E:f(0)=0\right\}$ n’admet pas de supplémentaire orthogonal.
+
+### 24. Inégalité de Cauchy-Schwarz pour la trace
+
+En munissant $\mathfrak{M}_n(\mathbb{R})$ d’un produit scalaire usuel, démontrer que
+$$
+\left(\operatorname{tr}(AB)\right)^2 \leq \operatorname{tr}(A^2)\operatorname{tr}(B^2),\quad \forall A,B \in \mathcal{S}_n(\mathbb{R}).
+$$
+
+### 25. Racines de coefficients binomiaux
+
+Démontrer que pour tout $n \geq 0$, on a
+$$
+u_n=\sum_{k=0}^n\sqrt{\binom{n}{k}} \leq 2^{n/2}\sqrt{n+1}.
+$$
+En déduire la convergence de la série de terme général $v_n=\frac{u_n}{n^22^{n/2}}$.
+
+### 26. Égalité dans l’inégalité triangulaire intégrale
+
+Soit $E$ un espace euclidien, $f:[a,b] \to E$ continue. Supposons
+$$
+\int_a^b\left\| {f(t)} \right\| dt=\left\| {\int_a^bf(t)dt} \right\| =: C > 0.
+$$
+Notons $u$ le vecteur unitaire de $E$ défini par $u=C^{- 1}\int_a^bf(t)dt$. Pour tout $t$, notons $f(t)=\alpha(t)u+v(t)$ sa décomposition dans $\mathbb{R}u \oplus (\mathbb{R}u)^{\perp}$.
+
+1. Justifier que $\alpha$ et $v$ sont continues sur $[a,b]$.
+
+2. Démontrer que $\int_a^bv(t)dt \perp u$ puis $\int_a^b\alpha(t)dt=\int_a^b\left\| {f(t)} \right\| dt$.
+
+3. Conclure qu’on a pour tout $t \in [a,b]$, $f(t)=\left\| {f(t)} \right\| u$.
+
+4. Trouver un contre-exemple à ce fait si $E$ n’est pas euclidien (par exemple choisissez $E=\mathbb{R}^2$, $[a,b]=[0,1]$, et une norme non euclidienne).
+
+### 27. Polynômes orthogonaux et récurrence à trois termes
+
+Soit $\omega:[a,b] \to \mathbb{R}$ continue à valeurs strictement positives. On considère $E=\mathbb{R}[X]$ muni de
+$$
+\left(P|Q\right)=\int_a^bP(t)Q(t)\omega(t)dt.
+$$
+
+1. Justifier que cela donne bien un espace préhilbertien.
+
+2. Démontrer qu’il existe une unique famille $\left(P_n,n \geq 0\right)$ orthogonale, avec $\deg P_n=n$ et formée de polynômes unitaires.
+
+3. Démontrer que pour tout $n \geq 2$, on a $P_{n+1}-XP_n \perp \mathbb{R}_{n-2}[X]$.
+
+4. En déduire l’existence de $\left(a_n\right)$ et $\left(b_n\right)$ tels que pour tout $n \geq 1$ :
+   $$
+   P_{n+1}=\left(X+a_n\right)P_n+b_nP_{n-1}.
+   $$
+
+### 28. Orthogonaux dans ℓ²
+
+Soit $E=l^2(\mathbb{N},\mathbb{R})$ l’ensemble des suites réelles de carré sommable muni de
+$$
+\left(u|v\right)=\sum_{n=0}^{+ \infty}u_nv_n.
+$$
+
+1. Justifier que $E$ est bien un espace vectoriel, et que $\left(E,\left(\cdot | \cdot\right)\right)$ est un espace préhilbertien.
+
+2. Soit $F$ l’ensemble des éléments de $E$ nuls à partir d’un certain rang. Est-ce que $F$ admet un supplémentaire orthogonal ?
+
+3. Soit $G=\mathbb{R}v$ si $v \in E\backslash F$. Comparer $F^{\perp}+G^{\perp}$ et $(F \cap G)^{\perp}$.

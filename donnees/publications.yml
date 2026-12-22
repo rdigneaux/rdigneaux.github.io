@@ -1,0 +1,19 @@
+- titre: Rigidity of one-dimensional point processes via optimal transport
+  arxiv: '2510.17257'
+  fr: Avec David Dereudre. À paraître dans le
+  en: With David Dereudre. To appear in the
+  auteurs: David Dereudre, Rafaël Digneaux
+  statut_fr: À paraître dans le
+  statut_en: To appear in the
+  revue: Journal of Applied Probability
+  resume: _resume-transport
+  bibtex: |-
+    @misc{dereudre2025rigidity,
+      title = {Rigidity of one-dimensional point processes via optimal transport},
+      author = {Dereudre, David and Digneaux, Rafaël},
+      year = {2025},
+      eprint = {2510.17257},
+      archivePrefix = {arXiv},
+      primaryClass = {math.PR},
+      url = {https://arxiv.org/abs/2510.17257}
+    }

@@ -1,0 +1,37 @@
+# Théorème de Cauchy-Lipschitz
+
+::: {.theoreme}
+**Théorème.** *Soit $I$ un intervalle de $\mathbb{R}$, $A\in C(I,\mathcal{M}_n(\mathbb{K}))$, $B\in C(I,\mathbb{K}^n)$, $(t_0,y_0)\in I\times\mathbb{K}^n.$ Alors il existe une unique solution globale au problème de Cauchy $y'=A(t)y+B(t),~y(t_0) = y_0.$*
+:::
+
+## Démonstration
+
+Supposons d’abord que $I$ est compact. Soit $E= C(I,\mathbb{K}^n)$, on rappelle que $E$ muni de $\left\lVert \cdot\right\rVert _{\infty}$ est complet (car $I$ est compact). Soit $\alpha = \sup_I\left\lVert A(t)\right\rVert$ (où $\left\lVert \cdot\right\rVert$ est une norme induite), on a $\alpha<+\infty$ (puisque $A$ est continue, et $I$ compact, donc le théorème des bornes atteintes s’applique). Notons enfin $f(t,y) = A(t)y+B(t).$ Considérons alors
+$$
+\phi: \left\{ \begin{array}{ccl} E & \to & E \\ y & \mapsto & \left(t\mapsto y_0+\int_{t_0}^t f(s,y(s))\mathrm{d} s \right) \end{array} \right. .
+$$
+Alors $y$ est solution du problème de Cauchy si et seulement si $\phi(y) = y$, puisque cela signifie
+$$
+y(t) -y_0 = \int_{t_0}^tf(s,y(s))\mathrm{d} s,~\forall t\in I,
+$$
+qu’il suffit de dériver. Comme $E$ est un espace de Banach, le théorème de Picard sur les points-fixes peut s’appliquer. Pour cela il reste à vérifier que $\phi$ admet une itérée contractante.
+
+Pour cela on montre par récurrence que
+$$
+\forall t\in I,~\left\lVert \phi^p(y_1)(t)-\phi^p(y_2)(t)\right\rVert \leq \frac{\alpha^p\left|t-t_0\right|^p}{p!}\left\lVert y_1-y_2\right\rVert _\infty.
+$$
+C’est clair pour $p=0$, et si on suppose le résultat au rang $p\geq 0$, alors
+$$
+\begin{array}{lll} \left\lVert \phi^{p+1}(y_1)(t)-\phi^{p+1}(y_2)(t)\right\rVert & = &\left\lVert \int_{t_0}^tA(s)\left[\phi^p(y_1)(s)-\phi^p(y_2)(s) \right]\mathrm{d} s\right\rVert \\ & \leq &\left|\int_{t_0}^t\left\lVert A(s)\right\rVert \left\lVert \phi^p(y_1)(s)-\phi^p(y_2)(s)\right\rVert \mathrm{d} s\right| \\ & \leq & \left|\int_{t_0}^t\alpha\frac{\alpha^p\left|t-t_0\right|^p}{p!}\left\lVert y_1-y_2\right\rVert _\infty\mathrm{d} s\right|\\ & \leq & \alpha^{p+1}\left\lVert y_1-y_2\right\rVert _\infty \left|\int_{t_0}^t\frac{\left|t-t_0\right|^p}{p!}\mathrm{d} s\right|\\ & \leq & \frac{\alpha^{p+1}\left|t-t_0\right|^{p+1}}{(p+1)!}\left\lVert y_1-y_2\right\rVert _\infty. \end{array}
+$$
+Ceci conclut la récurrence et indique que
+$$
+\forall p\in\mathbb{N},~\left\lVert \phi^p(y_1)-\phi^p(y_2)\right\rVert \leq \frac{\alpha^p \mathcal{l}(I)^p}{p!}\left\lVert y_1-y_2\right\rVert _\infty.
+$$
+Or $\frac{\alpha^p \mathcal{l}(I)^p}{p!}\to 0$ par croissance comparée, donc il existe $p$ tel que $\phi^p$ soit strictement contractante, ce qui conclut, lorsqe $I$ est compact.
+
+Soit $I$ intervalle quelconque. Vérifions l’existence d’une solution. Soit $(J_n)_n$ une suite croissante d’intervalles compacts dont la réunion vaut $I$. On note $y_n$ l’unique solution au problème de Cauchy sur $J_n$. Or si $n<m$, alors $J_n\subseteq J_m$ et $y_m$ restreint à $J_n$ coïncide avec $y_n$. On note donc $y$ cette solution. Si on a une autre solution sur $I$, elle coïncide avec $y$ sur les compacts donc sur $I$. [□]{.qed}
+
+## Références
+
+- Berthelin, *EquaDiffs*, p. 84.

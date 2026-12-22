@@ -1,0 +1,112 @@
+# Méthode de Laplace
+
+::: {.theoreme}
+**Théorème.** *Soit $a<b\leq +\infty$, $\varphi: I = [a,b[\to \mathbb{R}$, de classe $C^2$, avec $\varphi'>0$ sur $]a,b[$. Soit $f:I\to \mathbb{C}$, continue en $a$, telle que $f(a) \ne 0.$ On suppose qu’il existe $t_0\in\mathbb{R}$ tel que $e^{-t_0\varphi}f\in L^1(I)$. Alors
+$$
+F(t) = \int_a ^b e^{-t\varphi(x)}f(x)\mathrm{d} x
+$$
+est définie si $t\geq t_0$ et on a les équivalents lorsque $t\to\infty$:*
+
+*si $\varphi'(a)>0$, alors*
+$$
+F(t)\sim \frac{e^{-t\varphi(a)}f(a)}{\varphi'(a)~t}.
+$$
+
+*si $\varphi'(a)=0$ et $\varphi''(a) >0$, alors*
+$$
+F(t)\sim \sqrt{\frac{\pi}{2\varphi''(a)t}}~e^{-t\varphi(a)}f(a).
+$$
+:::
+
+## Démonstration
+
+**Étape 1.** Déjà $F(t)$ est bien définie si $t\geq t_0$ puisque $\varphi'>0$ indique que $\varphi$ est strictement croissante et donc
+$$
+\left|e^{-t\varphi(x)}f(x)\right| \leq e^{-(t-t_0)\varphi(a)}\left|e^{-t_0\varphi(x)}f(x)\right| \in L^1(I).
+$$
+On peut maintenant supposer $t_0=0$, quitte à remplacer $f$ par $e^{-t_0\varphi}f$.
+
+Dans les deux cas on montre le résultat sur un cas simple, puis on s’y ramène.
+
+**Étape 2.** Supposons d’abord $a=0$, $\varphi(x) = x$. Comme $f$ est continue en $a=0$, $f$ y est localement bornée, c’est-à-dire $|f(x)|\leq M$ pour $M\in[0,\alpha]$. Ainsi, par changement de variable (homothétie):
+$$
+t\int_0^\alpha e^{-tx}f(x)\mathrm{d} x = \int_0^\infty \mathbf{1}_{y\leq \alpha t}~~ e^{-y}~f(y/t)\mathrm{d} y=: \int_0^\infty g_t(y)\mathrm{d} y.
+$$
+On a $g_t$ mesurable sur $[0,\infty[$, avec $g_t(y) \to e^{-y}f(0)$ pour $t\to\infty$, et la domination uniforme en $t$, $\left|g_t(t)\right| \leq Me^{-y}\in L^1([0,\infty[)$. Par théorème de convergence dominée, il vient
+$$
+t\int_0^\alpha e^{-tx}f(x)\mathrm{d} x\to \int_0^\infty e^{-y}f(0)\mathrm{d} y = f(0).
+$$
+Comme par ailleurs on a
+$$
+t\left|\int_\alpha^b e^{-tx}f(x)\mathrm{d} x\right|\leq te^{-t\alpha} \int_0^b\left|f(x)\right|\mathrm{d} x \to 0,
+$$
+il vient donc
+$$
+\int_0^b e^{-tx}f(x)\mathrm{d} x \sim \frac{f(0)}{t}.
+$$
+
+**Étape 3.** Revenons au cas général, dans ce cas $x\in I\mapsto \varphi(x)-\varphi(a)$ forme un $C^1$-difféomorphisme $I\to[0,c[$ (par stricte croissance et caractère $C^1$), d’inverse noté $\psi$. Un changement de variable indique:
+
+$$
+F(t) = e^{-t\varphi(a)}\int_0^ce^{-ty}f(\psi(y))\psi'(y)\mathrm{d} y.
+$$
+Par le cas précédent appliqué à la fonction $g:y\in [0,c[\mapsto f(\psi(y))\psi'(y)$, fonction intégrable, continue en $0$, et vérifiant $g(0) = \frac{f(a)}{\varphi'(a)}\ne 0$, on a le résultat.
+
+**Étape 4.** Second cas particulier, $a= 0$, $\varphi(x) = x^2$. Il suffit de procéder de même que le premier cas, en supposant $\left|f(x)\right|\leq M$ pour $x\in[0,\alpha]$. Alors
+$$
+\sqrt{t}\int_0^\alpha e^{-tx^2}f(x)\mathrm{d} x = \int_0^\infty \mathbf{1}_{y\leq \alpha \sqrt{t}}~~ e^{-y^2}~f(y/\sqrt{t})\mathrm{d}\to \frac{\sqrt{\pi}f(0)}{2},
+$$
+par un théorème de convergence dominée. De même
+$$
+\sqrt{t}\left|\int_\alpha^b e^{-tx^2}f(x)\mathrm{d} x\right|\leq \sqrt{t} e^{-t\alpha^2} \int_0^b\left|f(x)\right|\mathrm{d} x \to 0,
+$$
+on a bien
+$$
+\int_0^be^{-tx^2}f(x)\mathrm{d} x\sim \frac{\sqrt{\pi}f(0)}{2\sqrt{t}}.
+$$
+
+**Étape 5.** Revenons au cas général, avec le changement de variable donnée par le $C^1$-difféomorphisme $x\in I\mapsto \sqrt{\varphi(x)-\varphi(a)}\in[0,c[$, d’inverse notée $\psi$:
+$$
+F(t) = e^{-t\varphi(a)}\int_0^ce^{-ty^2}f(\psi(y))\psi'(y)\mathrm{d} y.
+$$
+En appliquant ce qui précède à $g:y\in[0,c[\mapsto f(\psi(y))\psi'(y)$, fonction intégrable, continue en $0$ avec $g(0) = f(a)\psi'(0)$. Comme $\varphi'(a) = 0$ et $\varphi''(a)$, lorsque $x\to a^+$, on a
+$$
+(\psi^{-1})'(x) = \frac{\varphi'(x)}{2\sqrt{\varphi(x)-\varphi(a)}}\sim \frac{\varphi''(a)(x-a)}{2\sqrt{(x-a)^2\varphi''(a)/2}}\to \sqrt{\varphi''(a)/2}.
+$$
+Ainsi on a
+$$
+g(0) = f(a)\psi'(0) = \frac{f(a)}{(\psi^{-1})'(a)} = \frac{\sqrt{2}f(a)}{\sqrt{\varphi''(a)}},
+$$
+ce qui conclut, via le second cas traité. [□]{.qed}
+
+**Application.** Formule de Stirling, en version continue. L’idée est que l’intégrande de $\Gamma(t+1)$ se maximise en $x=t$, donc on procède au changement de variable $x=t(u+1)$ pour fixer ce maximum en $0$. Il vient
+$$
+\Gamma(t+1) = t^{t+1}\int_{-1}^\infty \exp(-t(1+u-\ln(1+u)))\mathrm{d} u.
+$$
+On sépare en les intégrales de bornes $[-1,0]$ et $[0,+\infty]$ et on utilise pour chacune la seconde formule. Si $\varphi:u\geq 0 \mapsto 1+u-\ln(1+u)$, on a $\varphi'(u) = \frac{u}{1+u}>0$, $\varphi'(0) = 0$, et $\varphi''(0) = 1$ soit
+$$
+\int_{0}^\infty \exp\left(-t(1+u-\ln(1+u)) \right)\mathrm{d} u\sim \sqrt{\frac{\pi}{2t}}e^{-t}.
+$$
+Enfin,
+$$
+\int_{-1}^0 \exp(-t\varphi(u))\mathrm{d} u = \int_0^1\exp(-t(\varphi(-u)))\mathrm{d} u.
+$$
+Si $\tilde {\varphi}:u\in[0,1[\mapsto \varphi(-u)$, on a $\tilde {\varphi}'(u) = \frac{u}{1-u}>0$, $\tilde {\varphi}'(0) = 0$, et $\tilde {\varphi}''(0) = \varphi''(0) = 1$, soit
+$$
+\int_{-1}^0 \exp(-t\varphi(u))\mathrm{d} u \sim \sqrt{\frac{\pi}{2t}}e^{-t},
+$$
+ce qui conclut:
+$$
+\Gamma(t+1) \sim \sqrt{2\pi t}~t^{t}~e^{-t}.
+$$
+
+## Remarques
+
+A priori on n’aura pas le temps de faire proprement Stirling, mais cette application est importante. On peut faire uniquement le cas où $\varphi'(a) = 0$ (ignorer étape 2 et 3). On peut également procéder à la même méthode à tout ordre, en prenant $k$ minimum tel que $\varphi^{(k)}(a) > 0$. Je crois que ça donne
+$$
+F(t) \sim \Gamma\left(1+\tfrac{1}{k} \right)~\left(\frac{k!}{\varphi^{(k)}(a)t} \right)^{1/k}~e^{-t\varphi(a)}f(a).
+$$
+
+## Références
+
+- Rouvière, *Calcul différentiel*, p. 361 (exercice 113).

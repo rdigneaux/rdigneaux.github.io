@@ -1,0 +1,65 @@
+# Fonctions génératrices et processus
+
+## Fonctions génératrices
+
+### 1. Comparaison de deux fonctions génératrices
+
+Si $A,B$ sont deux événements, vérifier
+$$
+\mathbb{P}(A)-\mathbb{P}(B) \leq \mathbb{P}(A \cap \overline{B}).
+$$
+En déduire que pour deux variables aléatoires $X,Y$ à valeurs dans $\mathbb N$ et tout $t\in[0,1]$, on a
+$$
+\left| {G_X(t)-G_Y(t)} \right| \leq \mathbb{P}(X \neq Y),
+$$
+où on note $G_X(t)=\mathbb{E}\left[t^X \right]=\sum_n\mathbb{P}(X=n)t^n$ la fonction génératrice.
+
+### 2. Peut-on truquer un dé pour uniformiser une somme ?
+
+1. Justifier que les racines complexes non nulles du polynôme $P(X)=X^2+X^3+\ldots+X^{12}$ sont simples.
+
+2. Peut-on truquer un dé de sorte que, en le lançant deux fois de suite, la somme des numéros obtenus suive la loi uniforme sur $\left\{2,\ldots,12\right\}$ ?
+
+### 3. Somme de lois de Poisson par fonctions génératrices
+
+Si $X,Y$ suivent indépendamment des lois de Poisson de paramètres $\lambda,\mu > 0$, identifier la loi de $X+Y$ via les fonctions génératrices.
+
+### 4. Somme d’un nombre poissonnien de variables de Bernoulli
+
+Soient $\left(X_k,k \in \mathbb{N}^*\right)$ i.i.d. de loi Bernoulli de paramètre $p \in ]0,1[$, et $N$ de loi Poisson de paramètre $\theta > 0$ indépendant des $\left(X_k\right)$.
+
+1. Calculer les fonctions génératrices de $X_1$ et $N$. Retrouver ainsi l’espérance et la variance de $N$.
+
+2. Calculer la fonction génératrice puis la loi de $\sum_{k=1}^NX_k$.
+
+## Marche aléatoire et branchement
+
+### 5. Premier retour à l’origine
+
+Soit $\left(X_k,k \in \mathbb{N}^*\right)$ i.i.d. de loi uniforme sur $\left\{\pm 1\right\}$. Soit $S_0=0$ et $S_n=X_1+\ldots+X_n$. On note $T_0$ la variable aléatoire donnant le premier temps de retour en $0$. Notons $g(t)=\sum_{n=0}^{+ \infty}\mathbb{P}(T_0=n)t^n$, et soit $f(t)=\sum_{n=0}^{+ \infty}\mathbb{P}(S_n=0)t^n$.
+
+1. Calculer $\mathbb{P}(S_n=0)$ puis en déduire une formule pour $f$. On pourra utiliser le développement $\left(1-t^2\right)^{- 1/2}=\sum_{n=0}^{+ \infty}\frac{(2n)!}{4^n(n!)^2}t^{2n}$.
+
+2. Démontrer que $f(t)=1+f(t)g(t)$ et en déduire $g(t)=1-\sqrt{1-t^2}$.
+
+### 6. Processus de Galton-Watson et extinction
+
+Soit $X$ une variable $L^1$ à valeurs dans $\mathbb N$, et $\left(X_{k,n},k,n \in \mathbb{N}\right)$ des variables i.i.d. de même loi que $X$. On pose
+$$
+Z_0=1,\text{ et }Z_{n+1}=\sum_{k=1}^{Z_n}X_{k,n+1}\quad \forall n \in \mathbb{N}.
+$$
+Soit $G_X(t)=\mathbb{E}\left[t^X \right]=\sum_n\mathbb{P}(X=n)t^n=\sum_np_nt^n$. Supposons $0 < p_0 < 1$.
+
+1. Démontrer que
+   $$
+   G_{Z_{n+1}}(t)=G_{Z_n}\left(G_X(t)\right).
+   $$
+   Donner une formule explicite de $G_{Z_n}(t)$ en fonction de $G_X$.
+
+2. En déduire la valeur de $\mathbb{E}\left[Z_n \right]$ en fonction de $m=\mathbb{E}[X]$.
+
+3. Montrer que $u_n=\mathbb{P}(Z_n=0)$ vérifie $u_{n+1}=G_X\left(u_n\right)$. Pourquoi a-t-on $\lim_nu_n=\mathbb{P}(\exists n \in \mathbb{N},Z_n=0)$ ?
+
+4. Montrer que la fonction $G_X$ sur $]0,1[$ est strictement croissante, convexe, et strictement convexe si et seulement si $p_0+p_1 < 1$.
+
+5. En déduire la valeur de $\lim u_n$ en distinguant selon la valeur de $m=\mathbb{E}[X]$.

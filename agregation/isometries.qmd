@@ -1,0 +1,33 @@
+# Isométries du tétraèdre et du cube
+
+::: {.theoreme}
+**Théorème.** *Notons $\mathrm{Is}(\mathcal{K}) = \{f\in\mathrm{O}_3,~f(\mathcal{K}) = \mathcal{K}\}$, le groupe des isométries laissant invariant une partie finie $\mathcal{K}$ de $\mathbb{R}^3$ de barycentre nul, et $\mathrm{Is}^+(\mathcal{K}) = \mathrm{SO}_3\cap \mathrm{Is}(\mathcal{K})$. Si $\mathcal{K} = \mathcal{T}$ est un tétraèdre régulier, alors $\mathrm{Is}(\mathcal{T}) \cong \mathfrak{S}_4$, et $\mathrm{Is}^+(\mathcal{T})\cong \mathfrak{A}_4.$ Si $\mathcal{K} = \mathcal{C}$ est un cube, $\mathrm{Is}(\mathcal{C})\cong \mathfrak{S}_4\times \mathbb{Z}/2\mathbb{Z}$ et $\mathrm{Is}^+(\mathcal{C})\cong \mathfrak{S}_4.$*
+:::
+
+## Démonstration
+
+**Étape 1.** Le tétraèdre. Soit $\mathcal{T} = ABCD$ un tétraèdre régulier, alors une isométrie préserve $\mathcal{T}$ si et seulement si elle préserve l’ensemble $\{A,B,C,D\}.$ En effet, si $f$ préserve $\mathcal{T}$, alors $f$ préserve les distances, en particulier les plus grandes distances de $\mathcal{T}$, qui sont les arêtes. Ainsi $f$ envoie une arête sur une arête, et $f$ envoie un sommet sur un sommet. Comme $f$ est bijective, $f$ préserve $\{A,B,C,D\}.$ Réciproquement, si c’est le cas, alors $f$ préserve les barycentres en les sommets, c’est-à-dire $\mathcal{T}$.
+
+On forme donc un morphisme $\phi:\mathrm{Is}(\mathcal{T})\to \mathfrak{S}_{\{A,B,C,D\}}\cong \mathfrak{S}_4$. Injectivité: si $f\in\mathrm{Is}(\mathcal{T})$ et $\phi(f) = \mathrm{id}$, alors $f(A)=A,\ldots,f(D) = D$, et comme $f$ préserve les barycentres, $f=\mathrm{id}.$ Surjectivité: il suffit de montrer que $\phi(\mathrm{Is}(\mathcal{T}))$ contient les transpositions. Pour avoir la transposition $(A,B)$, on choisit $f$ la symétrie par rapport au plan médiateur de $[A,B]$.
+
+**Étape 2.** Le cube. Soit $\mathcal{C}$ un cube de sommets $\{A_1,A_2,B_1,B_2,C_1,C_2,D_1,D_2\}$, placés de sorte que $\mathcal{C}$ contienne deux tétraèdres réguliers $\mathcal{T}_1 = A_1B_1C_1D_1$, $\mathcal{T}_2 = A_2B_2C_2D_2$, à sommets disjoints, avec de plus $A_1$ opposé à $A_2$, etc. Si $f\in\mathrm{Is}(\mathcal{C})$, alors $f$ conservant les distances, soit $f(\mathcal{T}_1) = \mathcal{T}_1,~f(\mathcal{T}_2) = \mathcal{T}_2$ (cas 1), soit $f(\mathcal{T}_1) = \mathcal{T}_2,~f(\mathcal{T}_2) = \mathcal{T}_1$ (cas 2). Notons $O$ le centre du cube, et $s_0\in\mathrm{Is}(\mathcal{C})$ la symétrie centrale par rapport à $O$. Formons alors
+$$
+\psi: \left\{\begin{array}{ccl} \mathrm{Is}(\mathcal{C}) & \to & \mathfrak{S}_4\times \mathbb{Z}/2\mathbb{Z} \cong \mathrm{Is}(\mathcal{T}_1)\times \mathbb{Z}/2\mathbb{Z} \\ f & \mapsto & \left\{\begin{array}{lc} (\phi(f),~0) & ~\mathrm{(cas~1)} \\ (\phi(f\circ s_O),~1) & ~\mathrm{(cas~2)} \end{array}\right. \end{array} \right..
+$$
+Cela est bien définie car si $f$ est dans le cas 2, $f\circ s_O\in\mathrm{Is}(\mathcal{T}_1).$ Vérifions que $\psi$ est un morphisme de groupes. Si par exemple $f$ est dans le cas 1 et $g$ dans le cas 2, alors $f\circ g$ vérifie le cas $2$, et
+$$
+\psi(f\circ g) = (\phi(f\circ g\circ s_O),~1) = (\phi(f)\phi(g\circ s_O),~0+1) = \psi(f)\psi(g),
+$$
+et similairement dans les autres cas (sachant que $s_O\in Z(\mathrm{Is}(\mathcal{C})$). De plus $\psi$ est injective car $\phi$ l’est, et comme $\mathrm{Is}(\mathcal{T}_1) \subseteq \mathrm{Is}(\mathcal{C})$, $\mathrm{Im}(\psi)$ contient une copie de $\mathfrak{S}_4$.
+
+**Étape 3.** Les déplacements. Pour le tétraèdre ou le cube $\mathcal{K}$, si on fixe $s\in\mathrm{Is}^-(\mathcal{K})$, la translation par $s$ donne un isomorphisme $\mathrm{Is}^-(\mathcal{K}) \cong \mathrm{Is}^+(\mathcal{K})$. En particulier, $\mathrm{Is}^+(\mathcal{K})$ est un sous-groupe d’indice 2 de $\mathrm{Is}(\mathcal{K})$. Pour le tétraèdre: le seul sous-groupe d’indice 2 de $\mathfrak{S}_4$ est $\mathfrak{A}_4.$ Pour le cube: $\mathrm{Is}^+(\mathcal{C})$ agit sur l’ensemble des 4 grandes diagonales, ce qui fournit un morphisme $\gamma:\mathrm{Is}^+(\mathcal{C})\to \mathfrak{S}_4$, injectif car si $f$ préserve les diagonales, alors $f= \pm\mathrm{id}$ donc $f= \mathrm{id}$. Comme $\mathrm{Is}^+(\mathcal{C})$ est d’indice 2, on a égalité des groupes de départ et d’arrivée et $\gamma$ est un isomorphisme. [□]{.qed}
+
+## Remarques
+
+Bien sûr il faut faire les dessins, que je ne sais faire ici.
+
+Pourquoi le sous-groupe d’indice 2 de $\mathfrak{S}_n$ est $\mathfrak{A}_n$ pour tout $n$ ? Tout sous-groupe d’indice 2 est distingué, en particulier c’est le noyau d’un morphisme $\mathfrak{S}_n\to G$, avec $G\cong \{-1,1\}$ car l’indice vaut 2. Or classiquement l’unique tel morphisme non-trivial est la signature. A-t-on $\mathrm{Is}^+(\mathcal{C}) = \psi^{-1}(\mathfrak{S}_4\times \{0\})$ ? Non, le second contient les isométries indirectes de $\mathcal{T}_1$.
+
+## Références
+
+- Caldero, *H2G2*, p. 363.

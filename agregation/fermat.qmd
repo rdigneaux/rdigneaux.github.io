@@ -1,0 +1,102 @@
+# Théorème des deux carrés de Fermat
+
+::: {.theoreme}
+**Théorème.** *Soit $\Sigma=\{a^2+b^2\mid a,b\in\mathbb Z\}$. Pour tout entier $n\geq 1$, on a*
+$$
+n\in\Sigma\iff
+\begin{gathered}
+\text{pour tout premier }p\equiv 3\pmod{4},\\
+\nu_p(n)\text{ est paire.}
+\end{gathered}
+$$
+:::
+
+## Trois lemmes
+
+**Lemme 1.** *L’anneau $\mathbb Z[i]$ est euclidien pour le stathme défini par $N(z)=|z|^2$.*
+
+*Preuve.* En effet, si $\alpha,\beta\in\mathbb Z[i]$, avec $\beta\ne 0$, soit $z=\alpha/\beta\in\mathbb C$. Il existe $\omega\in\mathbb Z[i]$ tel que $N(z-\omega)\leq 1/2$ (prendre un point de $\mathbb Z[i]$ le plus proche de $z$ dans le plan complexe). On a
+$$
+N(\alpha-\beta\omega)\leq N(\beta)/2<N(\beta).
+$$
+Le quotient $\omega$ convient donc et $\mathbb Z[i]$ est euclidien. Notons que les inversibles sont exactement les éléments de norme unitaire,
+$$
+\mathbb Z[i]^\times=N^{-1}(\{1\})=\{\pm1,\pm i\}.
+$$
+[□]{.qed}
+
+**Lemme 2.** *Le stathme $N$ est multiplicatif et son image est $\Sigma$. Ainsi, $\Sigma$ est stable par multiplication.*
+
+*Preuve.* Ce résultat immédiat cache l’identité de Lagrange
+$$
+(a^2+b^2)(c^2+d^2)=(ac-bd)^2+(ad+bc)^2.
+$$
+[□]{.qed}
+
+**Lemme 3.** *Si $p$ est un nombre premier de $\mathbb Z$, alors*
+$$
+\begin{aligned}
+p\in\Sigma &\iff p\text{ est réductible dans }\mathbb Z[i]\\
+           &\iff p\not\equiv 3\pmod{4}.
+\end{aligned}
+$$
+
+*Preuve.* Montrons que les deux premières propositions sont équivalentes, par double implication. Si $p=a^2+b^2$, poser $z=a+bi\in\mathbb Z[i]$ conduit à $p=z\overline z$, avec $N(z)=N(\overline z)=p\ne 1$. Ainsi, $p$ est produit de deux éléments non inversibles de $\mathbb Z[i]$, ce qui est la définition même de la réductibilité.
+
+Réciproquement, si $p=zz'$ avec $z,z'\in\mathbb Z[i]$ non inversibles, alors, par multiplicativité, $p^2=N(p)=N(z)N(z')$. Comme $N(z)$ et $N(z')$ sont distincts de $1$, on a $N(z)=N(z')=p$. Ainsi, $p$ est somme de deux carrés.
+
+Pour les deux dernières propositions, on raisonne par équivalences. Puisque $\mathbb Z[i]$ est euclidien, $p$ y est irréductible si et seulement si $\mathbb Z[i]/(p)$ est intègre. Or, on a les isomorphismes
+$$
+\begin{aligned}
+\mathbb Z[i]/(p)&\simeq \bigl(\mathbb Z[X]/(X^2+1)\bigr)/(p)\\
+&\simeq\mathbb F_p[X]/(X^2+1).
+\end{aligned}
+$$
+Cet anneau est intègre si et seulement si $X^2+1$ est irréductible dans $\mathbb F_p[X]$, c’est-à-dire si et seulement si $-1$ n’est pas un carré dans $\mathbb F_p$. Pour $p$ impair, le symbole de Legendre donne
+$$
+\left(\frac{-1}{p}\right)=(-1)^{(p-1)/2}.
+$$
+On obtient donc exactement les premiers $p\equiv 3\pmod{4}$. Pour $p=2$, on a $X^2+1=(X+1)^2$ dans $\mathbb F_2[X]$. Ceci conclut en passant à la négation. [□]{.qed}
+
+## Démonstration du théorème
+
+On procède par double implication. Commençons par le *sens réciproque*. Si les valuations $p$-adiques sont paires pour tout premier $p\equiv 3\pmod{4}$, on écrit, en se limitant aux premiers divisant $n$,
+$$
+n=\left(\prod_{p\equiv 3\,(4)}p^{\nu_p(n)/2}\right)^2
+\prod_{p\not\equiv 3\,(4)}p^{\nu_p(n)}.
+$$
+Rappelons que $\Sigma$ est stable par multiplication. Le produit de droite est dans $\Sigma$ car chaque facteur l’est, via le troisième lemme. Celui de gauche aussi, simplement car c’est un carré (et $a^2=a^2+0^2\in\Sigma$ !). Ainsi, $n$ est somme de deux carrés.
+
+Pour le *sens direct*, fixons un premier $p\equiv 3\pmod{4}$ et procédons par récurrence forte sur $r=\nu_p(n)$, pour $n\in\Sigma$ non nul. C’est clair pour $r=0$.
+
+Supposons le résultat établi jusqu’à $r$ et soit $n\in\Sigma$ avec $\nu_p(n)=r+1$. Si $n=a^2+b^2$, notons $z=a+bi$, de sorte que $n=z\overline z$. Comme $\nu_p(n)\geq 1$, le premier $p$ divise $z\overline z$. Puisque $p$ est irréductible dans l’anneau euclidien $\mathbb Z[i]$, il divise $z$ ou $\overline z$.
+
+Dans les deux cas, $p$ divise $a$ et $b$ dans $\mathbb Z$. En factorisant, on obtient $n=p^2m$ où $m\in\Sigma$. Ainsi $\nu_p(m)+2=\nu_p(n)$, et $\nu_p(m)\leq r$. Par récurrence, $\nu_p(m)$ puis $\nu_p(n)$ sont paires. [□]{.qed}
+
+## Exemple
+
+Résoudre dans $\mathbb Z^3$ l’équation $x^2+y^2=mz^2$ lorsque $m\geq 1$ admet un facteur premier $p\equiv 3\pmod{4}$ tel que $\nu_p(m)$ soit impaire. C’est par exemple le cas pour $m=3,6,7,\ldots$
+
+Si $z\ne 0$, alors $\nu_p(mz^2)=\nu_p(m)+2\nu_p(z)$ est impaire, ce qui contredit le théorème. Il n’y a que la solution triviale !
+
+## Remarques
+
+**Quotients successifs.** Il faut savoir justifier les isomorphismes suivants, où $I$ et $J$ sont deux idéaux de $A$ et $\pi_I,\pi_J$ les projections canoniques.
+$$
+(A/I)/\pi_I(J)\simeq A/(I+J)\simeq (A/J)/\pi_J(I).
+$$
+Pour cela, se rappeler que l’image d’un idéal par un morphisme surjectif est un idéal. Si $p$ est la projection de $A/I$ sur $(A/I)/\pi_I(J)$, alors $p\circ\pi_I$ est surjectif de noyau $I+J$. On conclut par le premier théorème d’isomorphisme, puis on échange $I$ et $J$.
+
+**Pour la culture.** Un entier naturel est somme de trois carrés si et seulement s’il n’est pas de la forme $4^a(8m+7)$ avec $a,m\in\mathbb N$, et tout entier naturel est somme de quatre carrés ! Dans $\mathbb F_q$, tout élément est somme de deux carrés.
+
+**Y a-t-il d’autres irréductibles dans $\mathbb Z[i]$ ?** À association près, en dehors des premiers $p\equiv 3\pmod{4}$, il reste uniquement les $z=a+bi$ tels que $N(z)=a^2+b^2$ soit premier. De tels éléments sont irréductibles par multiplicativité de la norme.
+
+En effet, soit $z\in\mathbb Z[i]$ irréductible et soit $p$ premier divisant $N(z)=z\overline z$.
+
+- Si $p\equiv 3\pmod{4}$, alors $p$ est irréductible dans $\mathbb Z[i]$, donc $p$ divise $z$ ou $\overline z$. Par conjugaison, $p$ divise $z$ et $z$ est associé à $p$.
+- Sinon, $p=a^2+b^2$ et $\omega=a+bi$ est irréductible. En effet, si $\omega=z_1z_2$, on a $p=N(z_1)N(z_2)$, donc l’un des deux facteurs est inversible. Or $\omega\overline\omega$ divise $z\overline z$. Ainsi $\omega$ divise $z$ ou $\overline z$, donc $\omega$ est associé à $z$ ou à $\overline z$. En particulier, $N(z)=p$.
+
+## Références
+
+- Perrin, *Cours d’algèbre*, p. 57.
+- Rombaldi, *Algèbre et géométrie*, p. 267.

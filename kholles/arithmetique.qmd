@@ -1,0 +1,79 @@
+# Arithmétique et polynômes
+
+## Divisibilité et congruences
+
+### 1. Triplets pythagoriciens primitifs
+
+Résoudre l’équation $x^2+y^2=z^2$ dans $\mathbb{Z}$ avec $x,y,z$ premiers entre eux dans leur ensemble. On vérifiera d’abord, en utilisant une réduction modulaire, qu’on a $x$ pair et $y$ impair, ou $x$ impair et $y$ pair.
+
+### 2. Nombre et somme des diviseurs
+
+Soit $n \in \mathbb{N}^*$. Soit $d(n)$ le nombre de diviseurs positifs de $n$, et $\sigma(n)$ la somme de ceux-ci. Exprimer, en fonction de la décomposition en facteurs premiers de $n$, les quantités $d(n)$ et $\sigma(n)$.
+
+### 3. Nombre moyen de diviseurs
+
+Pour $n \in \mathbb{N}^*$ soit $d(n)$ le nombre de diviseurs positifs de $n$. Déterminer un équivalent, lorsque $n \to +\infty$ de
+$$
+\frac{1}{n}\sum_{k=1}^nd(k).
+$$
+
+### 4. Produit des diviseurs propres
+
+Déterminer les entiers $n \in \mathbb{N}^*$ égaux au produit de leurs diviseurs positifs non triviaux (c’est-à-dire diviseurs $d|n$ avec $d \neq n$).
+
+### 5. Sommes de chiffres itérées
+
+Trouver la somme des chiffres de la somme des chiffres de la somme des chiffres de $4444^{4444}$ (on utilisera une réduction modulaire).
+
+### 6. Primalité d’une somme de puissances
+
+Soient $a,b$ entiers $\geq 2$ et $n \in \mathbb{N}^*$. Montrer que si $a^n+b^n$ est premier, alors $n$ est une puissance de $2$.
+
+## Racines et factorisations
+
+### 7. Produit de sinus et racines de l’unité
+
+Calculer
+$$
+\prod_{k=1}^n\sin(\frac{k\pi}{n+1}).
+$$
+On pourra d’abord factoriser le polynôme $P_n=1+X+\ldots+X^n$.
+
+### 8. Sommes de Newton réelles
+
+1. Trouver $a,b,c \in \mathbb{C}$ des complexes, non tous réels, tels que $a+b+c$, $a^2+b^2+c^2$ et $a^3+b^3+c^3$ soient réels.
+
+2. Montrer que si $a,b,c \in \mathbb{C}$ sont des complexes de modules distincts avec $a+b+c$, $a^2+b^2+c^2$ et $a^3+b^3+c^3$ tous réels, alors $a,b,c$ sont réels.
+
+### 9. Polynômes positifs sur la droite réelle
+
+Soit $P \in \mathbb{R}[X]$. Montrer que $P(x) \geq 0$ pour tout $x \in \mathbb{R}$ si, et seulement si, $P$ s’écrit $A^2+B^2$ où $A,B \in \mathbb{R}[X]$. Pour le sens direct, on pourra étudier la décomposition en irréductibles de $P$.
+
+### 10. Racines d’un polynôme trigonométrique
+
+Exprimer $\sin((2n+1)x)$ en fonction de $\sin(x)$ et $\cos(x)$, et en déduire les racines du polynôme
+$$
+P(X)=\sum_{k=0}^n(-1)^k\binom{2n+1}{2k+1}X^{n-k}.
+$$
+
+### 11. Polynômes complexes à valeurs réelles
+
+Trouver les polynômes de $\mathbb{C}[X]$ dont l’image est incluse dans $\mathbb{R}$.
+
+### 12. Contrôle des coefficients sur le cercle unité
+
+Soit $P=a_0+a_1X+\ldots+a_nX^n \in \mathbb{C}[X]$. Calculer, pour $k \in \mathbb{N}$,
+$$
+\int_0^{2\pi}P\left(e^{it}\right)e^{- ikt}dt.
+$$
+En déduire que
+$$
+\max_{0 \leq k \leq n}\left| a_k \right| \leq \sup_{z \in \mathbb{U}}\left| {P(z)} \right|.
+$$
+
+### 13. Divisibilité par un polynôme quadratique
+
+Soient $a,b > 0$. Trouver les entiers $n \in \mathbb{N}$ vérifiant
+$$
+X^2-\left(a^2+b^2\right)\text{ divise }X^{2n}-\left(a^n+b^n\right)^2.
+$$

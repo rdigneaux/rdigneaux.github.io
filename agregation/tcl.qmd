@@ -1,0 +1,75 @@
+# Théorème central limite et application
+
+::: {.theoreme}
+**Théorème.** *Soit $(X_n)$ une suite de variables aléatoires réelles, indépendantes et de même loi, $L^2$, de moyenne $\mu$ et variance $\sigma^2$. Alors en posant $\overline{X}_n = \frac{1}{n}\sum_{k\leq n} X_k$, on a la convergence en loi suivante:*
+$$
+\sqrt{n}\left(\overline{X}_n-\mu \right)\to \mathcal{N}(0,\sigma^2).
+$$
+
+**Application.** Formule de Stirling: $n! \sim \sqrt{2\pi n}\left(\frac{n}{e} \right)^n.$
+:::
+
+## Démonstration
+
+On utilise les fonctions caractéristiques, notée $\phi_X(t) = \mathbb{E}[e^{itX}].$ Notons $Y_n = \sqrt{n}\left(\overline{X}_n-\mu \right)$. En utilisant le fait que les $(X_i)$ sont indépendantes et de même loi, on a
+$$
+\phi_{Y_n}(t) = \mathbb{E}\left[\exp\left(i\frac{t}{\sqrt{n}}(X_1+\ldots+X_n-n\mu) \right) \right] = \phi_{X-\mu}\left(\frac{t}{\sqrt{n}} \right)^n.
+$$
+Ici, comme $X$ admet des moments d’ordres 2, $\phi_{X-\mu}$ admet le développement limité suivant:
+$$
+\phi_{X-\mu}(t) = 1+it\mathbb{E}[X-\mu]-\frac{t^2}{2}\mathbb{E}\left[|X-\mu|^2 \right]+\mathcal{o}\left(t^2 \right) = 1-\frac{t^2}{2}\sigma^2+\mathcal{o}\left(t^2 \right).
+$$
+Prenons garde que ce développement soit $\mathbb{C}$! Soit on choisit une détermination du logarithme complexe, soit plus simplement,
+$$
+\forall x,y\in\mathbb{C} ,~x^n-y^n = (x-y)\sum_{i=0}^{n-1}x^iy^{n-1-i},
+$$
+et donc si $|x|,|y|\leq 1$:
+$$
+|x^n-y^n|\leq n|x-y|.
+$$
+Ainsi:
+$$
+\left|\phi_{X-\mu}\left(\frac{t}{\sqrt{n}} \right)^n-e^{-\frac{\sigma^2t^2}{2}}\right|\leq n\left|\phi_{X-\mu}\left(\frac{t}{\sqrt{n}} \right) - e^{-\frac{\sigma^2t^2}{2n}}\right| = n\left|\mathcal{o}\left(\frac{1}{n} \right)\right|=\mathcal{o}\left(1 \right)\to 0.
+$$
+Par le théorème de Lévy caractérisant la convergence en loi via la convergence simple de la suite de fonctions caractéristiques vers une fonction caractéristique, cela conclut. [□]{.qed}
+
+**Application.** Démontrons la formule de Stirling via le théorème central limite. Soit $(X_i)\sim \mathcal{E}(1)$, indépendantes et de même loi. Alors $S_n = X_0+\ldots+X_n\sim\Gamma(1,n+1)$, de densité $x\mapsto \mathbf{1}_{x>0}\frac{1}{n!}e^{-x}x^{n}$. Par le théorème central limite on sait que
+$$
+Y_n = \frac{S_n-n}{\sqrt{n}}\to \mathcal{N}(0,1).
+$$
+Par ailleurs si $f$ est continue bornée,
+$$
+\mathbb{E}\left[f(Y_n) \right] = \frac{1}{n!}\int_0^{+\infty}f\left(\frac{t-n}{\sqrt{n}} \right)e^{-t}t^n \mathrm{d} t = \frac{\sqrt{n}n^ne^{-n}}{n!}\int_{\mathbb{R}}f(y)\mathbf{1}_{y>-\sqrt{n}}e^{-\sqrt{n}y}\left(1+\frac{y}{\sqrt{n}} \right)^n \mathrm{d} y .
+$$
+En notant
+$$
+a_n = \frac{\sqrt{n}n^ne^{-n}}{n!}, ~~~~g_n(y) =\mathbf{1}_{y>-\sqrt{n}}e^{-\sqrt{n}y}\left(1+\frac{y}{\sqrt{n}} \right)^n,
+$$
+on a donc montré que la loi de $Y_n$ était $a_ng_n$. Or:
+$$
+g_n(y) = \exp\left(n\ln\left(1+\frac{y}{\sqrt{n}} \right)-\sqrt{n}y \right) = \exp\left(-\frac{y^2}{2}+\mathcal{o}\left(1 \right) \right).
+$$
+Finalement
+$$
+a_n\int_0^1 g_n(y)\mathrm{d} y = \mathbb{P}\left[0<Y_n<1 \right] \to \frac{1}{\sqrt{2\pi}}\int_{0}^1e^{-\frac{y^2}{2}}\mathrm{d} y.
+$$
+Comme
+$$
+\int_0^1 g_n(y)\mathrm{d} y \to \int_{0}^1e^{-\frac{y^2}{2}}\mathrm{d} y,
+$$
+par une application du théorème de convergence dominée, ceci conclut.
+
+## Remarques
+
+Il y a bien sûr d’autres applications du théorème central limite, notamment trouver des intervalles confiances, ou des normalités asymptotique pour des estimateurs de moyenne.
+
+Pourquoi est-ce que $\phi_X$ admet un développement limité ? Si $X$ admet un moment d’ordre $k$, alors $\phi_X$ définie une fonction de classe $C^n$ par théorème d’interversion dérivée-intégrale, notamment en $0$ où on peut donc procéder à un développpement de Taylor. Est-ce que si $\phi_X$ est 2 fois dérivable en $0$, $X$ admet des moments d’ordres 2 ? Réponse: oui, cf. Ouvrard 2. Et si c’est une fois dérivable, a-t-on une espérance ? Réponse: non, cf. Ouvrard 2.
+
+Démontrer qu’une somme de variables indépendantes de même loi exponentielle $\mathcal{E}(1)$ donne une loi gamma ? Cela se fait par récurrence sur $n$, et c’est clairement vrai au premier rang. Si $X\sim\mathcal{E}(1)$ et $Y\sim\Gamma(1,n)$ avec $X$ et $Y$ indépendant, alors pour tout $f\in C^0_b$:
+$$
+\begin{aligned} \mathbb{E}[f(X+Y)] & = \int_0^\infty\int_0^\infty f(x+y)e^{-x}\frac{e^{-y}y^{n-1}}{(n-1)!}\mathrm{d} x\mathrm{d} y \\ & = \int_0^\infty \frac{y^{n-1}}{(n-1)!}\int_0^\infty f(x+y)e^{-(x+y)}\mathrm{d} x \mathrm{d} y \\ & = \int_0^\infty f(z)e^{-z}\int_0^z\frac{y^{n-1}}{(n-1)!}\mathrm{d} y \mathrm{d} z \\& = \int_0^\infty f(z)\frac{e^{-z}z^n}{n!}\mathrm{d} z. \end{aligned}
+$$
+
+## Références
+
+- Garet-Kurtzmann, p. 277 et p. 283.

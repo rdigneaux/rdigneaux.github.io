@@ -1,0 +1,111 @@
+# Théorème de Müntz
+
+::: {.theoreme}
+**Théorème.** *On considère $E = C^0([0,1],\mathbb{R})$. Soit $(\alpha_n)$ suite strictement croissante de réels positifs telle que $\lim\alpha_n = +\infty$. Alors $V = \mathrm{Vect}\left(x^{\alpha_n},n\in\mathbb{N} \right)$ est dense dans $(E,\left\lVert \cdot\right\rVert _2)$ si et seulement si $\sum_{n>0}\frac{1}{\alpha_n} = +\infty.$*
+
+*De plus, si $\alpha_0= 0$, $V$ est dense dans $(E,\left\lVert \cdot\right\rVert _{\infty})$ si et seulement si
+$\sum_{n>0}\frac{1}{\alpha_n} = +\infty$.*
+:::
+
+## Préliminaires
+
+**Lemme 1.** *Déterminant de Cauchy. On va démontrer que*
+$$
+\begin{vmatrix}\frac{1}{a_1+b_1} & \frac{1}{a_1+b_2} & \ldots & \frac{1}{a_1+b_n} \\ \frac{1}{a_2+b_1}& \frac{1}{a_2+b_2} &\ldots & \frac{1}{a_2+b_n}\\\vdots & \vdots & & \vdots \\ \frac{1}{a_n+b_1}& \frac{1}{a_n+b_2}& \ldots & \frac{1}{a_n+b_n}\end{vmatrix} = \frac{\prod_{1\leq i<j \leq n}(a_j-a_i)(b_j-b_i)}{\prod_{1\leq i,j\leq n}(a_i+b_j)}.
+$$
+
+*Preuve.* Pour ça, remplacer $b_n$ par $X$ pour avoir une fraction rationnelle. On a facilement les pôles et les racines, et le coefficient dominant se trouve en multipliant par $X$ et en faisant $X\to +\infty$. Opérations sur le déterminant et on s’en sort par récurrence. Précisons cela, on a
+$$
+F(X) = \begin{vmatrix}\frac{1}{a_1+b_1} & \frac{1}{a_1+b_2} & \ldots & \frac{1}{a_1+X} \\ \frac{1}{a_2+b_1}& \frac{1}{a_2+b_2} &\ldots & \frac{1}{a_2+X}\\\vdots & \vdots & & \vdots \\ \frac{1}{a_n+b_1}& \frac{1}{a_n+b_2}& \ldots & \frac{1}{a_n+X}\end{vmatrix} = \frac{P(X)}{\prod_{i=1}^n(X+a_i)},~\deg(P)\leq n-1,
+$$
+en développant par rapport à la derniere colonne. On a $F(b_i) = 0$ si $1\leq i \leq n-1$, donc en supposant les $(b_i)$ 2 à 2 distincts (sinon la formule est vérifiée trivialement)
+$$
+F(X) = \frac{\lambda\prod_{i=1}^{n-1}(X-b_i)}{\prod_{i=1}^n(X+a_i)}.
+$$
+En multipliant par $X$ de part et d’autres, par $n$-linéarité du déterminant, et pour $X\to+\infty$, puis via des opérations sur le déterminant:
+$$
+\lambda =\begin{vmatrix}\frac{1}{a_1+b_1} & \frac{1}{a_1+b_2} & \ldots & 1 \\ \frac{1}{a_2+b_1}& \frac{1}{a_2+b_2} &\ldots & 1\\\vdots & \vdots & & \vdots \\ \frac{1}{a_n+b_1}& \frac{1}{a_n+b_2}& \ldots & 1\end{vmatrix} = \begin{vmatrix}\left(\tfrac{1}{a_i+b_j}-\tfrac{1}{a_n+b_j} \right)_{1\leq i,j\leq n-1} & 0 \\ \ldots & 1 \\\end{vmatrix} = \begin{vmatrix}\left(\frac{a_n-a_i}{(a_i+b_j)(a_n+b_j)} \right)_{1\leq i,j\leq n-1}\end{vmatrix}.
+$$
+Soit donc finalement, par $n$-linéarité du déterminant:
+$$
+\lambda = \frac{\prod_{i=1}^{n-1}(a_n-a_i)}{\prod_{j=1}^{n-1}(a_n+b_j)} \begin{vmatrix}\left(\tfrac{1}{a_i+b_j} \right)_{1\leq i,j\leq n-1}\end{vmatrix}.
+$$
+On en conclut donc en évaluant $F$ en $X=b_n$:
+$$
+\begin{vmatrix}\left(\tfrac{1}{a_i+b_j} \right)_{1\leq i,j\leq n}\end{vmatrix} = \frac{\prod_{i=1}^{n-1}(b_n-b_i)(a_n-a_i)}{\prod_{i=1}^n(a_i+b_n)\prod_{j=1}^{n-1}(a_n+b_j)} \begin{vmatrix}\left(\tfrac{1}{a_i+b_j} \right)_{1\leq i,j\leq n-1}\end{vmatrix},
+$$
+et on conclut par récurrence sur $n$. [□]{.qed}
+
+**Lemme 2.** *Matrices de Gram. Si $E$ est préhilbertien, $V$ sous-espace vectoriel de $E$ de base $(e_1,\ldots,e_n)$. Alors*
+$$
+d(x,V)^2 = \frac{\mathrm{Gram}(e_1,\ldots,e_n,x)}{\mathrm{Gram}(e_1,\ldots,e_n)}.
+$$
+
+*Preuve.* En effet, on peut projeter car $V$ est de dimension finie, et si on note $y= P_V(x)$, alors
+$$
+\left\lVert x\right\rVert ^2 = \left\lVert y\right\rVert ^2+\left\lVert x-y\right\rVert ^2 = \left\lVert y\right\rVert ^2+d(x,V)^2,
+$$
+et pour tout $z\in V$, on a $\left\langle x-y \big\vert z \right\rangle = 0$ car $x-y\in V^\perp.$ Alors on écrit
+$$
+\begin{array}{ccl} \mathrm{Gram}(e_1,\ldots,e_n,x) & = & \begin{vmatrix}& & & \left\langle e_1 \big\vert x \right\rangle \\& & &\vdots\\& & &\left\langle e_n \big\vert x \right\rangle \\\left\langle e_1 \big\vert x \right\rangle & \ldots & \left\langle e_1 \big\vert x \right\rangle & \left\lVert x\right\rVert ^2 \\\end{vmatrix} \\ \\ & = & \begin{vmatrix}& & & \left\langle e_1 \big\vert y \right\rangle \\& & &\vdots\\& & &\left\langle e_n \big\vert y \right\rangle \\\left\langle e_1 \big\vert y \right\rangle & \ldots & \left\langle e_1 \big\vert y \right\rangle & \left\lVert y\right\rVert ^2+d(x,V)^2 \\\end{vmatrix}.\\ \end{array}
+$$
+Ainsi par $n-$linéarité du déterminant
+$$
+\mathrm{Gram}(e_1,\ldots,e_n,x) = \mathrm{Gram}(e_1,\ldots,e_n,y)+d(x,V)^2\mathrm{Gram}(e_1,\ldots,e_n).
+$$
+On utilise enfin que $\mathrm{Gram}(e_1,\ldots,e_n) = 0$ si et seulement si la famille $(e_1,\ldots,e_n)$ est liée. Cela se vérifie en voyant que les colonnes d’une matrice de Gram vérifie les mêmes relations de dépendance que les vecteurs $(e_1,\ldots,e_n).$ [□]{.qed}
+
+## Démonstration du théorème
+
+**Étape 1.** Passons à la démonstration du théorème pour la norme $L^2$. Posons
+$$
+V_N = \mathrm{Vect}\left(x\mapsto x^{\alpha_n},n\leq N \right).
+$$
+Soit $m\geq 0$, distinct des $(\alpha_n)$, et $\Delta_N(m) = d(x^m,V_N)$. En utilisant les étapes 1 et 2:
+$$
+\Delta_N(m) = \frac{1}{\sqrt{2m+1}}\prod_{n=0}^N\left|\frac{\alpha_n-m}{\alpha_n+m+1}\right|.
+$$
+De plus on a
+$$
+x^m\in \overline{V}\iff d(x^m,V) = 0 \iff \lim_N\Delta_N(m) = 0.
+$$
+Comme $\lim\alpha_n = +\infty$, on a $\alpha_n > m$ à partir d’un certain rang, disons pour $n\geq n_0$. La convergence de $(\Delta_N(m))_N$ est déterminée par le produit infini (dans $\overline{\mathbb{R}}_+$) suivant:
+$$
+\prod_{n=n_0}^\infty\left(1-\frac{2m+1}{\alpha_n+m+1} \right) = \exp\left(\sum_{n=n_0}^\infty\ln\left(1-\frac{2m+1}{\alpha_n+m+1} \right) \right).
+$$
+Comme $\lim\alpha_n = +\infty$, on a $\ln\left(1-\frac{2m+1}{\alpha_n+m+1} \right)\sim -\frac{2m+1}{\alpha_n}$ et finalement:
+$$
+x^m\in \overline{V}\iff \lim_N\Delta_N(m) = 0 \iff \sum_n \frac{1}{\alpha_n}=+\infty.
+$$
+
+Sens direct: si $m\geq0$ est quelconque distinct des $(\alpha_n)$, on a $\sum_n \frac{1}{\alpha_n}=+\infty$ par ce qui précède.
+
+Sens indirect: si $\sum_n\frac{1}{\alpha_n}=+\infty$, alors pour $m\in\mathbb{N}$, on a $x^m\in\overline{V}$ (si jamais $m$ vaut un $\alpha_n$ aussi, puisque $\Delta_N(m) = 0$ à partir d’un certain rang). Par linéarité, tout polynôme est dans $\overline{V}$. Par fermeture, toute limite (dans $L^2$) de suite de polynômes est dans $\overline{V}$. Mais par théorème de Weierstrass, et comme $\left\lVert \cdot\right\rVert _{L^2}\leq \left\lVert \cdot\right\rVert _\infty$, on a donc $\overline{V} = E$, ce qui conclut.
+
+**Étape 2.** Démontrons le théorème pour la norme infinie. Supposons que $\alpha_0=0.$
+
+Sens direct: si $V$ est dense pour $\left\lVert \cdot\right\rVert _{\infty}$, alors $V$ est dense pour $\left\lVert \cdot\right\rVert _2$ donc $\sum\frac{1}{\alpha_n}=+\infty.$
+
+Sens indirect: supposons donc $\sum\frac{1}{\alpha_n}=+\infty$. Par théorème de Weierstrass, il suffit de montrer que tout polynôme $P$ est dans l’adhérence de $V$ pour $\left\lVert \cdot\right\rVert _{\infty}.$ Comme $\lim\alpha_n =+\infty$, on a $\alpha_n>1$ pour $n\geq n_0.$ Comme $\sum_{n\geq n_0}\frac{1}{\alpha_n-1}$ diverge aussi, on a par le résultat précédent, pour tout $\epsilon>0$, une fonction $f\in\mathrm{Vect}\left(x^{\alpha_n-1},n\geq n_0 \right)$ telle que
+$$
+\left\lVert P'-f\right\rVert _2\leq \epsilon.
+$$
+Posons finalement $F(x) = P(0)+\int_0^xf(t)\mathrm{d} t$, remarquons que $F\in V$ en intégrant et car $\alpha_0=0$. Enfin, en utilisant une inégalité de Cauchy-Schwarz:
+$$
+\left|P(x)-F(x)\right|\leq \int_0^x\left|P'(t)-f(t)\right|\mathrm{d} t \leq \left\lVert P'-f\right\rVert _2\leq \epsilon,
+$$
+c’est-à-dire $\left\lVert P-F\right\rVert _{\infty}\leq \epsilon$, ce qui conclut. [□]{.qed}
+
+## Remarques
+
+Le développement est très long, il faut moduler selon les leçons (admettre les déterminants, ne pas traiter le cas avec $\left\lVert \cdot\right\rVert _\infty$). Ici on a également fait le choix de supposer $\lim\alpha_n = +\infty$, mais le résultat est vrai sans (cf. Gourdon), cela induit des disjonctions de cas pas très jolies.
+
+Exercice sympa: supposons que la suite $(\alpha_n)$ possède un point d’accumulation. Alors l’étude de $F(z) = \int_0^1f(x)x^z\mathrm{d} z$ où $f$ est dans l’orthogonal des $x^{\alpha_n}$ permet de conclure (holomorphie sous le signe intégrale puis zéros isolés).
+
+Idée d’applications ? Par exemple, $\mathrm{Vect}(1,x^2,x^4,\ldots)$ est dense. Ainsi une fonction $f$ paire peut-être approcher par un polynôme paire (ce qui est souhaitable). Comment trouver de manière effective la suite permettant l’approximation ? Il faut considérer la suite des projections sur $V_N$. Pour cela on peut trouver une base orthonormée de $V_N$ (procédé de Gram-Schmidt).
+
+## Références
+
+- Gourdon, *Analyse*, p. 291.
+- Gourdon, *Algèbre*, p. 263 (matrice de Gram), p. 143 (déterminant de Cauchy).
+- FGN, *Algèbre 2*, p. 30 (déterminant de Cauchy).
