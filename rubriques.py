@@ -54,6 +54,8 @@ def timeline(name):
         if name=='cv' and ('court_fr' in r or 'sous_fr' in r):
             title=duo(r.get('court_en',r.get('en')),r.get('court_fr',r.get('fr')))
             sub=duo(r['sous_en'],r['sous_fr']) if 'sous_fr' in r else e(r['lieu'])
+            if 'sous2_fr' in r:
+                sub+='<br>'+duo(r['sous2_en'],r['sous2_fr'])
             item=f'<p>{title}<small>{sub}</small></p>'
         years.setdefault(year,[]).append(item)
     sections=''.join(f'<section class="year"><h3>{y}</h3><div>{"".join(items)}</div></section>' for y,items in years.items())
