@@ -27,6 +27,7 @@ header{text-align:right;padding:clamp(48px,8.7vh,98px) 0 38px;position:sticky;to
 .field,nav a{font-variant:small-caps;letter-spacing:.11em}
 .field{margin-top:16px;color:var(--rust);font-size:1.02rem;letter-spacing:.16em}
 nav{margin-top:28px;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.nav-group{display:contents}
 nav a{font-size:1.18rem;position:relative;line-height:2;color:var(--ink);-webkit-text-stroke:.25px}
 nav a[aria-current],nav a:hover{color:var(--rust)}
 nav a[aria-current]:before{content:"☞";content:"☞" / "";position:absolute;right:calc(100% + 10px);top:50%;transform:translateY(-50%);font:normal 1.65rem/1 CG,serif;letter-spacing:0;-webkit-text-stroke:0}
@@ -106,9 +107,6 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.92rem}
  .identity{font-size:clamp(1.24rem,6.8vw,1.61rem)}
  .languages{top:28px;gap:1px}
  #theme{margin-left:1px}
-}
-@media(max-width:390px){
- html[lang=fr] nav a{letter-spacing:0;font-size:.94rem}
 }
 @media print{
  body{font-size:11pt;background:white}
@@ -280,4 +278,10 @@ article[data-group=agregation] h2+ul li{margin-block:.45em}
  .identity .given .initial{margin-right:-2px}
  .languages,.updated{font-size:.9375rem}
  #theme svg{width:21px;height:21px}
+}
+
+@media screen and (max-width:740px){
+ header nav{flex-direction:column;gap:6px;align-items:stretch}
+ .nav-group{display:flex;justify-content:center;align-items:center;gap:clamp(7px,3vw,16px)}
+ header nav a{font-size:.94rem;letter-spacing:.015em;white-space:nowrap}
 }
