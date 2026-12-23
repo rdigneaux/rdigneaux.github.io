@@ -1,8 +1,7 @@
 # Agrégation
 
-J’ai préparé l’agrégation de mathématiques à l’ENS Paris-Saclay. Je rassemble ici mes développements et les leçons dans lesquelles je les avais prévus pour l’oral.
-
-Si vous repérez une erreur, une coquille ou un lien qui ne fonctionne pas, n’hésitez pas à [me contacter](mailto:rafael.digneaux@univ-lille.fr).
+J’ai préparé l’agrégation de mathématiques à l’ENS Paris-Saclay en 2023. Je rassemble ici mes développements que j'avais tapé à l'époque, ainsi que les recasages précis pour les leçons de l'époque. 
+Pendant cette année, les ressources sont bien évidemment les cours et les livres de la bibliothèque; mais également le génial [site agreg maths](https://www.agreg-maths.fr) contenant de nombreuses idées de développements; ainsi que l'officiel [site de l'agrégation](https://agreg.org/) contenant de nombreuses annales d'écrits et autre rapports de jury.
 
 ::: {.raccourcis}
 [Algèbre](#agregation/dev-algebre) [Analyse](#agregation/dev-analyse) [Compléments](#agregation/complements) [Recasage par leçon](#agregation/recasage)
