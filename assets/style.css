@@ -260,6 +260,7 @@ article[data-group=agregation] .theoreme+p{margin-top:1.6em}
 article[data-group=agregation] h2+ul li{margin-block:.45em}
 
 .identity .given{letter-spacing:-.009em;margin-right:-.034em}
+.identity .surname{letter-spacing:-.02em}
 .identity .given .initial{width:.675em}
 .identity .initial{width:.655em;height:1em;vertical-align:-.25em;overflow:visible;stroke:currentColor;stroke-width:7;stroke-linejoin:round}
 @media(min-width:761px){article[data-page="cv"] .year{grid-template-columns:7.8rem 1fr}}
