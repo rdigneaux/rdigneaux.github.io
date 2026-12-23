@@ -1,7 +1,8 @@
 # Agrégation
 
-J’ai préparé l’agrégation de mathématiques à l’ENS Paris-Saclay en 2023. Je rassemble ici mes développements que j'avais tapé à l'époque, ainsi que les recasages précis pour les leçons de l'époque. 
-Pendant cette année, les ressources sont bien évidemment les cours et les livres de la bibliothèque; mais également le génial [site agreg maths](https://www.agreg-maths.fr) contenant de nombreuses idées de développements; ainsi que l'officiel [site de l'agrégation](https://agreg.org/) contenant de nombreuses annales d'écrits et autre rapports de jury.
+J’ai préparé l’agrégation de mathématiques à l’ENS Paris-Saclay en 2023. Je rassemble ici mes développements que j'avais tapé à l'époque, ainsi que les recasages précis pour les leçons de l'époque ([pfd d'origine](documents/recueil-agregation.pdf){target="_blank" rel="noopener"}). Voici également mon [retour sur les oraux](documents/retour-oraux.pdf){target="_blank" rel="noopener"}.
+
+Pendant cette année, les ressources sont bien évidemment les cours suivis et les livres de la bibliothèque; mais également le génial [site agreg maths](https://www.agreg-maths.fr) contenant de nombreuses idées de développements; ainsi que l'officiel [site de l'agrégation](https://agreg.org/) contenant de nombreuses annales d'écrits et autre rapports de jury.
 
 ::: {.raccourcis}
 [Algèbre](#agregation/dev-algebre) [Analyse](#agregation/dev-analyse) [Compléments](#agregation/complements) [Recasage par leçon](#agregation/recasage)
@@ -117,7 +118,3 @@ SOMMAIRE2
 
 [Retour au sommaire](#agregation){.retour}
 
-## Documents d’origine
-
-- [Recueil complet et tableau des couplages](documents/recueil-agregation.pdf){target="_blank" rel="noopener"} · PDF
-- [Retour sur les oraux](documents/retour-oraux.pdf){target="_blank" rel="noopener"} · PDF
