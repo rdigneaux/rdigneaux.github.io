@@ -2,8 +2,33 @@
 
 ::: {lang="fr"}
 Je réunirai ici quelques découvertes que j’ai envie de partager, de la vulgarisation scientifique aux chaînes YouTube, en passant par les livres et la musique.
+
+## Jeux quotidiens
+
+Voici quelques jeux auxquels je joue régulièrement, voire quotidiennement (et religieusement). Garantis gratuits, sympas et sans pub !
+
+- [Tusmo](https://www.tusmo.xyz) (en français)
+- Wordle, en [français](https://wordle.louan.me/) ou en [anglais](https://www.nytimes.com/games/wordle/index.html)
+- [Abyssion](https://abyssion.fr/) (en français)
+- [perdiem.games](https://perdiem.games/) — mes préférés sont Seams, Seamless, Huddle et Dialect
+- [Pédantix](https://pedantix.certitudes.org/) (en français) ou [Pedantle](https://pedantle.certitudes.org/) (en anglais)
+
+Contactez-moi urgemment si vous en connaissez d’autres.
+
 :::
 
 ::: {lang="en"}
 A place for things I’d like to share, from popular science and YouTube channels to books and music.
+
+## Daily games
+
+Here are a few games I play regularly, if not daily (and religiously). All free, fun and ad-free!
+
+- [Tusmo](https://www.tusmo.xyz) (in French)
+- Wordle, in [French](https://wordle.louan.me/) or [English](https://www.nytimes.com/games/wordle/index.html)
+- [Abyssion](https://abyssion.fr/) (in French)
+- [perdiem.games](https://perdiem.games/) — my favourites are Seams, Seamless, Huddle and Dialect
+- [Pédantix](https://pedantix.certitudes.org/) (in French) or [Pedantle](https://pedantle.certitudes.org/) (in English)
+
+If you know any others, please get in touch immediately.
 :::
