@@ -9,13 +9,14 @@ permissions:
   id-token: write
 concurrency:
   group: pages
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   build:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - name: Installer Pandoc et LaTeX
+        timeout-minutes: 8
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends pandoc python3-yaml texlive-latex-base texlive-latex-recommended texlive-fonts-recommended lmodern
