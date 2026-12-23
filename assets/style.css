@@ -33,7 +33,7 @@ nav a[aria-current]:before{content:"☞";content:"☞" / "";position:absolute;ri
 .right{position:relative;padding-top:clamp(48px,8.7vh,98px);min-width:0}
 .languages{display:flex;align-items:center;gap:3px;position:absolute;top:calc(clamp(48px,8.7vh,98px) + 13px);right:0;font: .875rem Georgia,serif;letter-spacing:.05em;color:#a49e90;z-index:1}
 .languages button{padding:7px 4px;color:var(--quiet);letter-spacing:inherit}
-.languages button[aria-pressed=true]{color:var(--rust);text-decoration:underline;text-underline-offset:5px}
+html[lang=en] .languages [data-lang=en],html[lang=fr] .languages [data-lang=fr]{color:var(--rust);text-decoration:underline;text-underline-offset:5px}
 main:focus{outline:none}
 h1,h2,h3,p,ul{margin:0}
 h1,h2{display:flex;align-items:center;gap:22px;font:2.85rem/1.18 var(--title);letter-spacing:-.027em;-webkit-text-stroke:.48px;margin:0 0 19px}

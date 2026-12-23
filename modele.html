@@ -15,12 +15,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="@@SITE@@/apercu.png">
 <script>
+// Apply the same default and preference before the first paint on every page.
+document.documentElement.lang = 'en';
 try {
+  if (localStorage.getItem('language') === 'fr') document.documentElement.lang = 'fr';
   if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
 } catch {}
 </script>
-<link rel="stylesheet" href="style.css?v=8">
-<script src="site.js?v=5" defer></script>
+<link rel="stylesheet" href="style.css?v=9">
+<script src="site.js?v=6" defer></script>
 <!-- MATHJAX -->
 </head>
 <body>

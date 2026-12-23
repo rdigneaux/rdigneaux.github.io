@@ -118,9 +118,7 @@ one('#copy').onclick = async function(){
   }
 };
 
-let saved='en';
-try{if(localStorage.getItem('language')==='fr') saved='fr';}catch{}
-language(saved);
+language(document.documentElement.lang);
 if (location.hash) navigate(true);
 
 // Les dossiers ne servent pas automatiquement index.html en lecture locale.
@@ -135,7 +133,8 @@ if (/^https?:$/.test(location.protocol)) {
   const main = one('main');
   const menu = all('header a[href]');
   for (const link of menu) link.href = link.href; // Preserve URLs across directory levels.
-  const version = one('script[src*="site.js"]').src;
+  // Cached pages may reference another script revision with the same layout.
+  const layoutVersion = main.dataset.layoutVersion || '1';
   const positions = new Map();
   let current = new URL(location.href);
   let entry = history.state?.entry ?? Math.random().toString(36);
@@ -157,7 +156,7 @@ if (/^https?:$/.test(location.protocol)) {
         const selected = doc.querySelector('nav [aria-current]');
         const href = new URL(selected.getAttribute('href'), url).href;
         active = menu.find(a => a.closest('nav') && a.href === href);
-        if (!article || !active || new URL(doc.querySelector('script[src*="site.js"]').getAttribute('src'),url).href !== version)
+        if (!article || !active || (article.closest('main').dataset.layoutVersion || '1') !== layoutVersion)
           throw Error('Template changed');
         math = doc.getElementById('MathJax-script');
       }
