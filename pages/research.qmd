@@ -1,11 +1,11 @@
 # [Research]{lang="en"}[Recherche]{lang="fr"}
 
 ::: {lang="en"}
-Since September 2024, I’ve been a PhD student at Université de Lille under the supervision of [David Dereudre](https://pro.univ-lille.fr/david-dereudre). My thesis is titled *Rigidity of Riesz gas and dependent perturbed lattices*.
+Since September 2024, I’ve been a PhD student at Université de Lille under the supervision of [David Dereudre](https://pro.univ-lille.fr/david-dereudre). My thesis is titled *Rigidity of Riesz gases and dependent perturbed lattices*.
 :::
 
 ::: {lang="fr"}
-Depuis septembre 2024, je suis doctorant à l’Université de Lille sous la direction de [David Dereudre](https://pro.univ-lille.fr/david-dereudre). Ma thèse s’intitule *Rigidity of Riesz gas and dependent perturbed lattices*.
+Depuis septembre 2024, je suis doctorant à l’Université de Lille sous la direction de [David Dereudre](https://pro.univ-lille.fr/david-dereudre). Ma thèse s’intitule *Rigidity of Riesz gases and dependent perturbed lattices*.
 :::
 
 ::: {lang="en"}
