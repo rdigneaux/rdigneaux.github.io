@@ -13,7 +13,7 @@ The goal of my thesis is to rigorously establish rigidity properties (number-rig
 :::
 
 ::: {lang="fr"}
-L’objectif de ma thèse est d’établir rigoureusement des propriétés de rigidité (rigidité en nombre, hyperuniformité et cristallisation) pour les gaz de Riesz.
+L’objectif de ma thèse est d’établir rigoureusement des propriétés de rigidité (nombre-rigidité, hyperuniformité et cristallisation) pour les gaz de Riesz.
 :::
 
 ::: {lang="en"}
@@ -22,14 +22,6 @@ Riesz gases are infinite point processes in dimension $d$. For a given homogenei
 
 ::: {lang="fr"}
 Les gaz de Riesz sont des processus ponctuels infinis en dimension $d$. Pour un paramètre d’homogénéité $s \ne 0$ donné, le potentiel d’interaction entre deux particules vaut $|x|^{-s}$ si $s > 0$ (cas singulier) et $-|x|^{-s}$ si $s < 0$ (cas non singulier).
-:::
-
-::: {lang="en"}
-Right now, I’m particularly interested in the links between the DLR equations and number-rigidity, or the absence of number-rigidity.
-:::
-
-::: {lang="fr"}
-En ce moment, je m’intéresse tout particulièrement aux liens entre les équations DLR et la rigidité en nombre, ou son absence.
 :::
 
 ## [Research interests]{lang="en"}[Thèmes de recherche]{lang="fr"}
