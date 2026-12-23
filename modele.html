@@ -19,8 +19,8 @@ try {
   if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
 } catch {}
 </script>
-<link rel="stylesheet" href="style.css?v=2">
-<script src="site.js?v=2" defer></script>
+<link rel="stylesheet" href="style.css?v=3">
+<script src="site.js?v=3" defer></script>
 <script defer src="mathjax/tex-chtml.js" id="MathJax-script"></script>
 </head>
 <body>
@@ -46,13 +46,10 @@ try {
   </div>
 </header>
 <div class="right">
-  <div class="languages"><button data-lang="en" aria-label="English" aria-pressed="true">EN</button><span> / </span><button data-lang="fr" aria-label="Français" aria-pressed="false">FR</button>
-    <button id="theme" type="button" aria-label="Switch to dark mode">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path class="moon" d="M20.8 14.1A9.1 9.1 0 0 1 9.9 3.2a9.1 9.1 0 1 0 10.9 10.9Z"/>
-        <g class="sun"><circle cx="12" cy="12" r="4.3"/><path d="M12 1.5v2.2M12 20.3v2.2M1.5 12h2.2M20.3 12h2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></g>
-      </svg>
-    </button>
+  <div class="languages">
+    <button id="language" type="button" aria-label="Switch to French">Français</button>
+    <span aria-hidden="true">·</span>
+    <button id="theme" type="button" aria-label="Switch to dark mode">Night</button>
   </div>
   <main id="content" tabindex="-1">
     <!-- ARTICLES -->

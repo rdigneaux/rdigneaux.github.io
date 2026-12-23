@@ -72,11 +72,13 @@ one('.skip').onclick = event => {event.preventDefault(); one('main').focus();};
 for (const a of all('a[href^="#"]:not(.skip)')) a.addEventListener('click',event=>{
   if(location.hash === a.hash && !event.ctrlKey && !event.metaKey) { event.preventDefault(); navigate(true); }
 });
+const languageButton = one('#language');
 const themeButton = one('#theme');
 function updateThemeLabel(){
   const dark = document.documentElement.dataset.theme === 'dark';
   const label = dark ? text('Switch to light mode','Passer au mode clair')
                      : text('Switch to dark mode','Passer au mode sombre');
+  themeButton.textContent = dark ? text('Day','Jour') : text('Night','Nuit');
   themeButton.title = label;
   themeButton.setAttribute('aria-label', label);
 }
@@ -89,13 +91,15 @@ themeButton.onclick = () => {
 function language(lang) {
   document.documentElement.lang = lang;
   updateThemeLabel();
-  for (const b of all('[data-lang]')) b.setAttribute('aria-pressed',String(b.dataset.lang === lang));
+  languageButton.textContent = text('Français','English');
+  languageButton.setAttribute('aria-label', text('Switch to French','Passer en anglais'));
   navigate(false);
   if (page.dataset.math === 'ready') fitMath();
 }
-for (const b of all('[data-lang]')) b.onclick = () => {
-  language(b.dataset.lang);
-  try { localStorage.setItem('language',b.dataset.lang); } catch {}
+languageButton.onclick = () => {
+  const nextLanguage = text('fr','en');
+  language(nextLanguage);
+  try { localStorage.setItem('language',nextLanguage); } catch {}
 };
 const dialog = one('dialog');
 for(const b of all('.cite')) b.onclick = ()=>{
