@@ -77,7 +77,7 @@ R_r = -\int_1^\infty \tilde {B}_r(t)\frac{\mathrm{d} t}{t^{r+1}} +\int_n^\infty 
 $$
 on a
 $$
-\left|\epsilon_r(n)\right| \leq \frac{\left\lVert B_r\right\rVert _{\infty,[0,1]}}{rn^r} = \mathcal{O}\left(\frac{1}{n^r} \right).
+\left|\epsilon_r(n)\right| \leq \frac{\lVert B_r\rVert _{\infty,[0,1]}}{rn^r} = \mathcal{O}\left(\frac{1}{n^r} \right).
 $$
 Enfin le terme constant de ce développement (qui dépend a priori de $r$) est égal à $\gamma$ (constante d’Euler-Mascheroni) ce qui conclut.
 

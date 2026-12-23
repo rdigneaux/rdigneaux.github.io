@@ -27,13 +27,13 @@ F(z) = \int_{\mathbb{R}} \phi(t) e^{-itz}\mathrm{d} t = (-1)^N\int_{\mathbb{R}}\
 $$
 Ainsi
 $$
-\left|z\right|^N\left|F(z)\right| \leq \int_{\mathbb{R}}\left|\phi^{(N)}(t)\right|e^{\left|t\mathfrak{Im} z\right|}\mathrm{d} t \leq \left\lVert \phi^{(N)}\right\rVert _{L^1}~e^{r\left|\mathfrak{Im} z\right|}.
+\left|z\right|^N\left|F(z)\right| \leq \int_{\mathbb{R}}\left|\phi^{(N)}(t)\right|e^{\left|t\mathfrak{Im} z\right|}\mathrm{d} t \leq \lVert \phi^{(N)}\rVert _{L^1}~e^{r\left|\mathfrak{Im} z\right|}.
 $$
 Finalement
 $$
 (1+\left|z\right|)^N\left|F(z)\right| = \sum_{n=0}^N\binom{N}{n}\left|z\right|^n\left|F(z)\right| \leq C_N~e^{r\left|\mathfrak{Im} z\right|},
 $$
-où $C_N = \sum_{n=0}^N\binom{N}{n}\left\lVert \phi^{(n)}\right\rVert _{L^1}>0$.
+où $C_N = \sum_{n=0}^N\binom{N}{n}\lVert \phi^{(n)}\rVert _{L^1}>0$.
 
 **Étape 2: montrons la réciproque**. On va bien sûr poser (l’idée est l’inversion de Fourier)
 $$
@@ -71,7 +71,7 @@ $$
 $$
 Cela est justifié car
 $$
-\int_{\partial\Delta}\int_I \left|f(z,t)\right|\mathrm{d} t\mathrm{d} z \leq \left\lVert g\right\rVert _{L^1}L(\partial\Delta)<+\infty.
+\int_{\partial\Delta}\int_I \left|f(z,t)\right|\mathrm{d} t\mathrm{d} z \leq \lVert g\rVert _{L^1}L(\partial\Delta)<+\infty.
 $$
 
 ## Références

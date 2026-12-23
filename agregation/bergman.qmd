@@ -24,7 +24,7 @@ $$
 On en déduit par inégalité de Cauchy-Schwarz, puis pour $\rho\to d^{-}$:
 
 $$
-\left\lVert f\right\rVert _{\infty,K} \leq \frac{1}{\sqrt{\pi}d}\left\lVert f\right\rVert _{L^2}.
+\lVert f\rVert _{\infty,K} \leq \frac{1}{\sqrt{\pi}d}\lVert f\rVert _{L^2}.
 $$
 [□]{.qed}
 
@@ -32,7 +32,7 @@ $$
 
 Il faut montrer la complétude de $\mathcal{B}(\Omega)$. Soit $(f_n)$ suite de Cauchy, de $\mathcal{B}(\Omega)$. Par le lemme, la suite $(f_n)$ est de Cauchy pour la norme uniforme, sur tout compact. Ainsi $f_n\to f$ simplement, et même uniformément sur les compacts. Par théorème de Weierstrass, $f$ est donc holomorphe.
 
-Par ailleurs, par théorème de Riesz-Fischer, $L^2(\Omega)$ est complet, donc $\left\lVert f_n-g\right\rVert _{L^2}\to 0$ pour $g\in L^2(\Omega)$, et plus précisément on a convergence simple sur une sous-suite, c’est-à-dire $f_{\phi(n)}\to g$ presque partout. Par unicité de la limite simple, $g =f$ presque partout, en particulier $f\in\mathcal{B}(\Omega)$ et $\left\lVert f_n-f\right\rVert _{L^2}\to 0$.
+Par ailleurs, par théorème de Riesz-Fischer, $L^2(\Omega)$ est complet, donc $\lVert f_n-g\rVert _{L^2}\to 0$ pour $g\in L^2(\Omega)$, et plus précisément on a convergence simple sur une sous-suite, c’est-à-dire $f_{\phi(n)}\to g$ presque partout. Par unicité de la limite simple, $g =f$ presque partout, en particulier $f\in\mathcal{B}(\Omega)$ et $\lVert f_n-f\rVert _{L^2}\to 0$.
 
 **Démontrons le résultat sur la base hilbertienne:** sur $\Omega = \mathbb{D}$, montrons que $(e_n)_n$ est orthonormée. Soit $\rho\leq1$, par changement polaire:
 $$
@@ -50,7 +50,7 @@ $$
 $$
 Enfin, si $f\in\mathrm{Vect}(e_m)^\perp$, on a $a_m= 0,~\forall m\in\mathbb{N}$ par ce qui précède, et donc $f=0$. On sait que cela suffit à prouver que $\mathrm{Vect}(e_m)$ est dense dans $\mathcal{B}(\Omega)$, ce qui conclut. Par ailleurs on vient de prouver que
 $$
-\left\lVert f\right\rVert _{L^2}^2 = \pi\sum_{m=0}^\infty \frac{\left|a_m\right|^2}{m+1},
+\lVert f\rVert _{L^2}^2 = \pi\sum_{m=0}^\infty \frac{\left|a_m\right|^2}{m+1},
 $$
 analogue de la formule de Parseval. [□]{.qed}
 
@@ -60,11 +60,11 @@ On peut trouver $K$ tel que $f(a) = \int_{\mathbb{D}} f(z)K(a,z)\mathrm{d} x\mat
 $$
 K(a,z) = \overline{k_a(z)} = \sum_{n\geq 0}\left\langle e_n \big\vert k_a \right\rangle e_n(\overline{z}) = \sum_{n\geq0}\frac{n+1}{\pi} a^n\overline{z}^n = \frac{1}{\pi(1-a\overline{z})^2}.
 $$
-On a aussi $K(a,z) = \overline{k_a(z)} = \left\langle k_z \big\vert k_a \right\rangle$, et $K(a,a) = \left\lVert K_a\right\rVert _{L^2}^2 \geq 0$. $K$ est un "noyau de reproduction".
+On a aussi $K(a,z) = \overline{k_a(z)} = \left\langle k_z \big\vert k_a \right\rangle$, et $K(a,a) = \lVert K_a\rVert _{L^2}^2 \geq 0$. $K$ est un "noyau de reproduction".
 
 Il faut savoir démontrer le théorème de Weierstrass ! Si la suite de fonctions holomorphes $(f_n)$ cvustc vers $f$, alors $f$ est holomorphe. En effet, soit $\Delta$ un triangle quelconque dans $\Omega$, alors
 $$
-\left|\int_{\partial\Delta} f_n(z)\mathrm{d} z-\int_{\partial\Delta} f(z)\mathrm{d} z\right| \leq L(\partial\Delta)\left\lVert f_n-f\right\rVert _{\infty,\Delta} \to 0.
+\left|\int_{\partial\Delta} f_n(z)\mathrm{d} z-\int_{\partial\Delta} f(z)\mathrm{d} z\right| \leq L(\partial\Delta)\lVert f_n-f\rVert _{\infty,\Delta} \to 0.
 $$
 Par théorème de Cauchy, cela donne $\int_{\partial\Delta} f(z)\mathrm{d} z = 0$, et par théorème de Morera, cela conclut.
 

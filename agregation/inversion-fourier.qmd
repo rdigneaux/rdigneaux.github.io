@@ -57,15 +57,15 @@ Les calculs se généralisent sans problème à $\mathbb{R}^d$. Sinon: en $\sigm
 
 Pourquoi est-ce que $g_\sigma\ast f$ converge vers $f$ dans $L^1$ si $f\in L^1$ ? Il faut écrire
 $$
-\left\lVert g_\sigma\ast f-f\right\rVert _{L^1}\leq \int_{\mathbb{R}^2} g_\sigma(t)\left|f(x-t)-f(x)\right|\mathrm{d} x \mathrm{d} t = \int_{\mathbb{R}} g_\sigma(t)\left\lVert \tau_tf-f\right\rVert _{L^1}\mathrm{d} t,
+\lVert g_\sigma\ast f-f\rVert _{L^1}\leq \int_{\mathbb{R}^2} g_\sigma(t)\left|f(x-t)-f(x)\right|\mathrm{d} x \mathrm{d} t = \int_{\mathbb{R}} g_\sigma(t)\lVert \tau_tf-f\rVert _{L^1}\mathrm{d} t,
 $$
 puis pour $\epsilon>0$:
 $$
-\left\lVert g_\sigma\ast f-f\right\rVert _{L^1}\leq 2\left\lVert f\right\rVert _{L^1}\int_{|t|>\epsilon}g_\sigma(t)\mathrm{d} t+\sup_{|t|\leq \epsilon}\left\lVert \tau_tf-f\right\rVert _{L^1}.
+\lVert g_\sigma\ast f-f\rVert _{L^1}\leq 2\lVert f\rVert _{L^1}\int_{|t|>\epsilon}g_\sigma(t)\mathrm{d} t+\sup_{|t|\leq \epsilon}\lVert \tau_tf-f\rVert _{L^1}.
 $$
 Cela fournit
 $$
-\limsup_{\sigma\to 0^+} \left\lVert g_\sigma\ast f-f\right\rVert _{L^1} \leq \lim_{t\to0^+}\left\lVert \tau_tf-f\right\rVert _{L^1} = 0,
+\limsup_{\sigma\to 0^+} \lVert g_\sigma\ast f-f\rVert _{L^1} \leq \lim_{t\to0^+}\lVert \tau_tf-f\rVert _{L^1} = 0,
 $$
 par continuité de la translation dans $L^1$ (pour ce résultat c’est clair sur les fonctions continues à support compact, puis par densité).
 

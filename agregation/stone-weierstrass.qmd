@@ -1,7 +1,7 @@
 # Théorème de Stone-Weierstrass
 
 ::: {.theoreme}
-**Théorème.** *Soit $(X,d)$ un espace métrique compact. Soit $\mathcal{A}$ une sous-algèbre de $C(X,\mathbb{R})$, unitaire, c’est-à-dire contenant les fonctions constantes, et séparante, c’est-à-dire telle que pour tout $x\ne y$ dans $X$, il existe $f\in\mathcal{A}$ telle que $f(x)\ne f(y)$. Alors $\mathcal{A}$ est dense dans l’espace $\left(C(X,\mathbb{R}),\left\lVert \cdot\right\rVert _\infty \right)$.*
+**Théorème.** *Soit $(X,d)$ un espace métrique compact. Soit $\mathcal{A}$ une sous-algèbre de $C(X,\mathbb{R})$, unitaire, c’est-à-dire contenant les fonctions constantes, et séparante, c’est-à-dire telle que pour tout $x\ne y$ dans $X$, il existe $f\in\mathcal{A}$ telle que $f(x)\ne f(y)$. Alors $\mathcal{A}$ est dense dans l’espace $\left(C(X,\mathbb{R}),\lVert \cdot\rVert _\infty \right)$.*
 :::
 
 ## Démonstration
@@ -20,7 +20,7 @@ $$
 $$
 La suite $(P_n(t))_n$ est positive, croissante, majorée, donc converge vers $h(t)$, vérifiant $h(t)^2 = t^2$, c’est-à-dire $h(t) = \left|t\right|$ car $h(t)\geq0.$ Cette convergence est uniforme par le premier théorème de Dini.
 
-**Étape 2.** Les $\left|\cdot\right|$, $\min$ et $\max$ d’élements de $\overline{\mathcal{A}}$ sont dans $\overline{\mathcal{A}}.$ Commençons par $\left|\cdot\right|.$ Soit donc $f\in\overline{\mathcal{A}}$, montrons que $\left|f\right|\in\overline{\mathcal{A}}$. Remarquons que $\overline{\mathcal{A}}$ est une algèbre, car $\mathcal{A}$ l’est. Comme $\overline{\mathcal{A}}$ est stable par multiplication par un scalaire, il suffit de le montrer lorsque $\left\lVert f\right\rVert _\infty \leq 1$. Dans ce cas, on voit que $(P_n(f))$ converge uniformément vers $\left|f\right|$ sur $X$. Comme $\overline{\mathcal{A}}$ est stable par somme et produit, on a $P_n(f)\in\overline{\mathcal{A}}$ donc $\left|f\right|\in\overline{\mathcal{A}}$, ce qui conclut pour $\left|\cdot\right|.$ Comme on a
+**Étape 2.** Les $\left|\cdot\right|$, $\min$ et $\max$ d’élements de $\overline{\mathcal{A}}$ sont dans $\overline{\mathcal{A}}.$ Commençons par $\left|\cdot\right|.$ Soit donc $f\in\overline{\mathcal{A}}$, montrons que $\left|f\right|\in\overline{\mathcal{A}}$. Remarquons que $\overline{\mathcal{A}}$ est une algèbre, car $\mathcal{A}$ l’est. Comme $\overline{\mathcal{A}}$ est stable par multiplication par un scalaire, il suffit de le montrer lorsque $\lVert f\rVert _\infty \leq 1$. Dans ce cas, on voit que $(P_n(f))$ converge uniformément vers $\left|f\right|$ sur $X$. Comme $\overline{\mathcal{A}}$ est stable par somme et produit, on a $P_n(f)\in\overline{\mathcal{A}}$ donc $\left|f\right|\in\overline{\mathcal{A}}$, ce qui conclut pour $\left|\cdot\right|.$ Comme on a
 $$
 \min(f,g) = \frac{f+g-\left|f-g\right|}{2},~~ \max(f,g) = \frac{f+g+\left|f-g\right|}{2},
 $$
@@ -40,7 +40,7 @@ C’est un ouvert contenant $x$ et $y.$ En particulier $X$ est réunion des $\ma
 $$
 \mathcal{O}'_x = \{z\in X,~h_x(z)<f(z)+\epsilon\},
 $$
-c’est un ouvert contenant $x$, donc de même on extrait $x_1,\ldots,x_m$ tel que $X = \bigcup_{i=1}^m\mathcal{O}'_{x_i}.$ Poser $h = \min_i h_{x_i}\in\overline{\mathcal{A}}$ donne, pour tout $z\in X$, $\left|f(z)-h(z)\right| \leq \epsilon$, c’est-à-dire $\left\lVert f-h\right\rVert _\infty \leq \epsilon$, ce qui conclut. [□]{.qed}
+c’est un ouvert contenant $x$, donc de même on extrait $x_1,\ldots,x_m$ tel que $X = \bigcup_{i=1}^m\mathcal{O}'_{x_i}.$ Poser $h = \min_i h_{x_i}\in\overline{\mathcal{A}}$ donne, pour tout $z\in X$, $\left|f(z)-h(z)\right| \leq \epsilon$, c’est-à-dire $\lVert f-h\rVert _\infty \leq \epsilon$, ce qui conclut. [□]{.qed}
 
 **Applications.** Les fonctions lipschtiziennes sur $X$ forment un ensemble dense. Sur un compact de $\mathbb{R}^d$, les fonctions polynomiales en $d$ variables forment un ensemble dense. Si $X,Y$ sont deux compacts, l’espace vectoriel engendré par les $f(x)g(y)$ dans $C(X\times Y,\mathbb{R})$ est un ensemble dense.
 

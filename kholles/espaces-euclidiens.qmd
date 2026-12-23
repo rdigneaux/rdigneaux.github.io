@@ -17,7 +17,7 @@ Le résultat reste-t-il vrai si $E$ est seulement supposé préhilbertien réel�
 Soient $x_1,\ldots,x_n$ des points d’un espace euclidien $E$ tels que $\|x_i-x_j\|\geq 1$ dès que $i\ne j$. Montrer que
 $$
 \sum_{1\leq i<j\leq n}\|x_i-x_j\|^2
-=n\sum_{i=1}^n\|x_i\|^2-\left\|\sum_{i=1}^n x_i\right\|^2.
+=n\sum_{i=1}^n\|x_i\|^2-\lVert \sum_{i=1}^n x_i\rVert^2.
 $$
 En déduire une minoration du rayon d’une boule contenant ces points.
 
@@ -178,15 +178,15 @@ En déduire la convergence de la série de terme général $v_n=\frac{u_n}{n^22^
 
 Soit $E$ un espace euclidien, $f:[a,b] \to E$ continue. Supposons
 $$
-\int_a^b\left\| {f(t)} \right\| dt=\left\| {\int_a^bf(t)dt} \right\| =: C > 0.
+\int_a^b\lVert {f(t)}\rVert dt=\lVert {\int_a^bf(t)dt}\rVert =: C > 0.
 $$
 Notons $u$ le vecteur unitaire de $E$ défini par $u=C^{- 1}\int_a^bf(t)dt$. Pour tout $t$, notons $f(t)=\alpha(t)u+v(t)$ sa décomposition dans $\mathbb{R}u \oplus (\mathbb{R}u)^{\perp}$.
 
 1. Justifier que $\alpha$ et $v$ sont continues sur $[a,b]$.
 
-2. Démontrer que $\int_a^bv(t)dt \perp u$ puis $\int_a^b\alpha(t)dt=\int_a^b\left\| {f(t)} \right\| dt$.
+2. Démontrer que $\int_a^bv(t)dt \perp u$ puis $\int_a^b\alpha(t)dt=\int_a^b\lVert {f(t)}\rVert dt$.
 
-3. Conclure qu’on a pour tout $t \in [a,b]$, $f(t)=\left\| {f(t)} \right\| u$.
+3. Conclure qu’on a pour tout $t \in [a,b]$, $f(t)=\lVert {f(t)}\rVert u$.
 
 4. Trouver un contre-exemple à ce fait si $E$ n’est pas euclidien (par exemple choisissez $E=\mathbb{R}^2$, $[a,b]=[0,1]$, et une norme non euclidienne).
 

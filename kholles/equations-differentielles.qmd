@@ -74,14 +74,14 @@ Résoudre sur $]-\frac{\pi}{2},\frac{\pi}{2}[$ l’équation $y''+y=\tan(x)$.
 
 ### 11. Séries géométriques matricielles
 
-Considérons $\mathcal{M}_n(\mathbb{R})$ muni d’une norme $\left\| \cdot \right\|$ sous-multiplicative. Soit $A \in \mathcal{M}_n(\mathbb{R})$ telle que $\left\| A \right\| < 1$. Justifier l’existence et calculer
+Considérons $\mathcal{M}_n(\mathbb{R})$ muni d’une norme $\lVert \cdot\rVert$ sous-multiplicative. Soit $A \in \mathcal{M}_n(\mathbb{R})$ telle que $\lVert A\rVert < 1$. Justifier l’existence et calculer
 $$
 \sum_{k=0}^{+ \infty}A^k\quad \text{ et }\quad \sum_{k=1}^{\infty}kA^{k-1}.
 $$
 
 ### 12. Convergence de l’exponentielle matricielle
 
-Considérons $\mathcal{M}_n(\mathbb{R})$ muni d’une norme $\left\| \cdot \right\|$ quelconque. Si $A \in \mathcal{M}_n(\mathbb{R})$, justifier l’existence de la série
+Considérons $\mathcal{M}_n(\mathbb{R})$ muni d’une norme $\lVert \cdot\rVert$ quelconque. Si $A \in \mathcal{M}_n(\mathbb{R})$, justifier l’existence de la série
 $$
 \sum_{k=0}^{+ \infty}\frac{A^k}{k!}.
 $$

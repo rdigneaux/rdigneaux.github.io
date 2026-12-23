@@ -48,7 +48,7 @@ Déterminer une formule intégrale pour la différentielle de l’application $\
 
 ### 7. Gradient de la norme euclidienne
 
-Soit $E$ un espace euclidien. Déterminer où l’application $x \in E \mapsto \left\| x \right\|_2$ est différentiable. Préciser en ces points le vecteur gradient.
+Soit $E$ un espace euclidien. Déterminer où l’application $x \in E \mapsto \lVert x\rVert_2$ est différentiable. Préciser en ces points le vecteur gradient.
 
 ## Continuité et dérivées directionnelles
 

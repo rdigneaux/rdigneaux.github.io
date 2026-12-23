@@ -30,11 +30,11 @@ $$
 $$
 Cela est justifié car $\left|\phi_X(t)\right|^2\leq 1$, et $<1$ sauf en $t=(0,\ldots,0),~(\pm\pi,\ldots,\pm\pi).$ On sait donc que la sommabilité de la série de gauche équivaut à l’intégrabilité du terme de droite. Comme $\phi_X(t-(\pm\pi,\ldots,\pm\pi)) = -\phi_X(t)$, il suffit d’étudier le problème en $t = (0,\ldots,0).$ Enfin
 $$
-\phi_X(t)^2 =1 -\tfrac{1}{d}\left\lVert t\right\rVert ^2+\mathcal{o}(\left\lVert t\right\rVert ^2),
+\phi_X(t)^2 =1 -\tfrac{1}{d}\lVert t\rVert ^2+\mathcal{o}(\lVert t\rVert ^2),
 $$
 et
 $$
-\frac{1}{1-\phi_X(t)^2}\sim\frac{d}{\left\lVert t\right\rVert ^2}.
+\frac{1}{1-\phi_X(t)^2}\sim\frac{d}{\lVert t\rVert ^2}.
 $$
 Cela est intégrable si et seulement si $d\geq3.$
 
@@ -64,11 +64,11 @@ Bien sûr l’étape 3 est détaillée pour le lecteur mais selon le temps qu’
 
 Faut savoir démontrer le critère de Riemann en dimension $d$. Pour cela, on peut utiliser la formule
 $$
-\int_{\mathbb{R}^d} f(\left\lVert x\right\rVert )\mathrm{d} x= \int_0^\infty f(t)d\mathcal{V}_dt^{d-1}\mathrm{d} t,
+\int_{\mathbb{R}^d} f(\lVert x\rVert )\mathrm{d} x= \int_0^\infty f(t)d\mathcal{V}_dt^{d-1}\mathrm{d} t,
 $$
 où $\mathcal{V}_d$ est le volume de la boule unité euclidienne de $\mathbb{R}^d$. Ce résultat est le fruit d’un théorème de transfert en regardant la mesure image de la mesure de Lebesgue sur $\mathbb{R}^d$ par la norme euclidienne. On vérifie que cette mesure image admet une densité par rapport à la mesure de Lebesgue (sur $\mathbb{R}_+$) en la caractérisant sur un $\pi$-système générateur, par exemple les $[0,a].$ Une fois qu’on a ce résultat alors
 $$
-\int_{\left\lVert x\right\rVert \leq 1}\frac{\mathrm{d} x}{\left\lVert x\right\rVert ^\alpha} = \int_0^1\frac{d\mathcal{V}_d\mathrm{d} t}{t^{\alpha-d+1}}.
+\int_{\lVert x\rVert \leq 1}\frac{\mathrm{d} x}{\lVert x\rVert ^\alpha} = \int_0^1\frac{d\mathcal{V}_d\mathrm{d} t}{t^{\alpha-d+1}}.
 $$
 Par critère de Riemann en $0$ sur $\mathbb{R}$, on sait que cette quantité est finie si et seulement si $\alpha-d+1<1$, c’est-à-dire si et seulement si $\alpha<d$.
 

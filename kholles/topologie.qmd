@@ -4,18 +4,18 @@
 
 ### 1. Normes de fonctions et constantes optimales
 
-Considérons l’espace $E=C\left([0,1];\mathbb{R}\right)$, muni des normes $\left\| \cdot \right\|_{\infty},\left\| \cdot \right\|_{L^1},\left\| \cdot \right\|_{L^2}$. Comparer toutes ces normes, et lorsque l’une domine l’autre, trouver la constante optimale. Bien justifier si une ne domine pas l’autre.
+Considérons l’espace $E=C\left([0,1];\mathbb{R}\right)$, muni des normes $\lVert \cdot\rVert_{\infty},\lVert \cdot\rVert_{L^1},\lVert \cdot\rVert_{L^2}$. Comparer toutes ces normes, et lorsque l’une domine l’autre, trouver la constante optimale. Bien justifier si une ne domine pas l’autre.
 
 ### 2. Norme pondérée sur les fonctions continues
 
-Soit $E=C\left([0,1];\mathbb{R}\right)$ muni de $\left\| \cdot \right\|_{\infty}$. Soit $g \in E$ fixé et
+Soit $E=C\left([0,1];\mathbb{R}\right)$ muni de $\lVert \cdot\rVert_{\infty}$. Soit $g \in E$ fixé et
 $$
-\forall f \in E,\quad N_g(f)=\left\| {fg} \right\|_{\infty}.
+\forall f \in E,\quad N_g(f)=\lVert {fg}\rVert_{\infty}.
 $$
 
 1. Déterminer une condition nécessaire et suffisante portant sur $g$ pour que $N_g$ définisse une norme sur $E$.
 
-2. Déterminer une condition nécessaire et suffisante portant sur $g$ pour que $N_g$ soit équivalente à $\left\| \cdot \right\|_{\infty}$.
+2. Déterminer une condition nécessaire et suffisante portant sur $g$ pour que $N_g$ soit équivalente à $\lVert \cdot\rVert_{\infty}$.
 
 ### 3. Norme sur les polynômes avec évaluation en un point
 
@@ -42,7 +42,7 @@ Soient $\left(x_n^{(1)}\right)_{n \in \mathbb{N}},\ldots,\left(x_n^{(p)}\right)_
 
 ### 6. Valeurs d’adhérence des composantes
 
-Une suite $\left(u_n\right)_{n \in \mathbb{N}}$ de $\left(\mathbb{R}^d,\left\| \cdot \right\|_{\infty}\right)$ telle que chacune des suites composantes admet une valeur d’adhérence admet-elle une valeur d’adhérence ? Justifier.
+Une suite $\left(u_n\right)_{n \in \mathbb{N}}$ de $\left(\mathbb{R}^d,\lVert \cdot\rVert_{\infty}\right)$ telle que chacune des suites composantes admet une valeur d’adhérence admet-elle une valeur d’adhérence ? Justifier.
 
 ### 7. Valeur d’adhérence unique sans convergence
 
@@ -95,7 +95,7 @@ est un ensemble fermé.
 
 ### 14. Densité des suites à support fini
 
-Soit $\mathbb{R}^{(\mathbb{N})}$ l’ensemble des suites nulles à partir d’un certain rang. Démontrer que $\mathbb{R}^{(\mathbb{N})}$ est dense dans l’ensemble des suites sommables normé par $\left\| \cdot \right\|_{L^1}$. Est-ce vrai si on se place dans l’ensemble des suites bornées, normé par $\left\| \cdot \right\|_{\infty}$ ?
+Soit $\mathbb{R}^{(\mathbb{N})}$ l’ensemble des suites nulles à partir d’un certain rang. Démontrer que $\mathbb{R}^{(\mathbb{N})}$ est dense dans l’ensemble des suites sommables normé par $\lVert \cdot\rVert_{L^1}$. Est-ce vrai si on se place dans l’ensemble des suites bornées, normé par $\lVert \cdot\rVert_{\infty}$ ?
 
 ## Compacité
 

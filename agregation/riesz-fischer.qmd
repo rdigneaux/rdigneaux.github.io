@@ -6,9 +6,9 @@
 
 ## Démonstration
 
-Commençons par le cas $p=+\infty.$ Rappelons que c’est ici un supremum essentiel ($\left\lVert f\right\rVert _{\infty} = \inf\{M\geq 0,~\left|f\right|\leq M~\mu-\mathrm{pp}\}$). Soit $(f_n)$ une suite de Cauchy de $L^{\infty}(X,\mu)$. Par définition:
+Commençons par le cas $p=+\infty.$ Rappelons que c’est ici un supremum essentiel ($\lVert f\rVert _{\infty} = \inf\{M\geq 0,~\left|f\right|\leq M~\mu-\mathrm{pp}\}$). Soit $(f_n)$ une suite de Cauchy de $L^{\infty}(X,\mu)$. Par définition:
 $$
-\forall k\in\mathbb{N}^*,\exists N\geq 0,~\forall m,n\geq N,~\left\lVert f_n-f_m\right\rVert _{\infty}\leq \tfrac{1}{k}.
+\forall k\in\mathbb{N}^*,\exists N\geq 0,~\forall m,n\geq N,~\lVert f_n-f_m\rVert _{\infty}\leq \tfrac{1}{k}.
 $$
 En particulier par réunion dénombrable des ensembles négligeables associés aux couples $(m,n)$, on a $\mathcal{N}_k$ tel que $\mu(\mathcal{N}_k) = 0$ et
 $$
@@ -24,9 +24,9 @@ $$
 $$
 c’est-à-dire
 $$
-\forall k\in\mathbb{N}^*,~\exists N\geq0,~\forall n\geq N,~\left\lVert f_n-f\right\rVert _{\infty}\leq \tfrac{1}{k}.
+\forall k\in\mathbb{N}^*,~\exists N\geq0,~\forall n\geq N,~\lVert f_n-f\rVert _{\infty}\leq \tfrac{1}{k}.
 $$
-Cela montre que $f\in L^{\infty}(X,\mu)$ (en $k=1$, on a $\left\lVert f\right\rVert _{\infty} \leq 1+\left\lVert f_N\right\rVert _{\infty}<+\infty$) et $\left\lVert f_n-f\right\rVert _{\infty}\to 0.$
+Cela montre que $f\in L^{\infty}(X,\mu)$ (en $k=1$, on a $\lVert f\rVert _{\infty} \leq 1+\lVert f_N\rVert _{\infty}<+\infty$) et $\lVert f_n-f\rVert _{\infty}\to 0.$
 
 Soit $p\in[1,+\infty[$. Si
 $$
