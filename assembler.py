@@ -15,17 +15,7 @@ fr="janvier février mars avril mai juin juillet août septembre octobre novembr
 en="January February March April May June July August September October November December".split()
 template=template.replace('@@ISO@@',today.isoformat()).replace('@@FR@@',f'{today.day} {fr[today.month-1]} {today.year}').replace('@@EN@@',f'{today.day} {en[today.month-1]} {today.year}')
 sources=[p for d in ['pages','agregation','kholles'] for p in sorted(Path(d).glob('*.qmd')) if not p.name.startswith('_')]
-# La cursive de MathJax ne couvre que les capitales.
-def script_letters(content):
-    content=re.sub(r'\\mathcal(?=\s*(?:\{\s*)?[A-Z])',r'\\mathscr',content)
-    # Espaces matriciels. Préserver les groupes de permutations et les suites S_n.
-    content=re.sub(r'\\mathfrak(?:\{M\}| M)(?=_)',r'\\mathscr{M}',content)
-    content=content.replace(r'\mathrm{S}_n',r'\mathscr{S}_n')
-    # Réutiliser la commande existante pour une capitale sans accolades.
-    content=re.sub(r'(?:\\mathscr\s+|(?<![A-Za-z{]))([SH])(?=_n(?:\^\{\+\+?\})?\(\\mathbb)',r'\\mathscr{\1}',content)
-    # Ne pas confondre les groupes orthogonaux avec les ouverts et les grands O.
-    content=re.sub(r'\\mathscr(?:\{O\}| O)(?=_n\(\\mathbb|\([Eq]\))',r'\\mathrm{O}',content)
-    return content.replace(r'\mathscr{SL}_2',r'\mathrm{SL}_2')
+from notations import script_letters
 
 from cv import actualiser_cv
 actualiser_cv()
@@ -55,7 +45,9 @@ for number, cells in re.findall(r'<tr class="(?:even|odd)">\s*<td[^>]*>(\d{3})</
             raise ValueError(f'Leçon {number} : fiche absente ({key})')
         lessons.setdefault(key,[]).append(number)
 
-sommaire(pages,sources,lessons)
+groups=sommaire(pages,sources,lessons)
+from recueil import recueil
+recueil(groups,lessons,dest)
 articles=[]
 counts={}
 for src in sorted(sources,key=lambda p:p.stem=='kholles'):

@@ -1,16 +1,18 @@
 from pathlib import Path
+from notations import script_letters
 import tempfile,subprocess,re,shutil,hashlib
 
 def planches():
     source=Path('pages/oraux-blancs.qmd').read_text()
     dest=Path('documents/oraux-blancs.pdf')
     stamp=Path('oraux.sha256')
-    digest=hashlib.sha256((source+Path(__file__).read_text()+Path('imprime.tex').read_text()).encode()).hexdigest()
+    digest=hashlib.sha256((source+Path('notations.py').read_text()+Path(__file__).read_text()+Path('imprime.tex').read_text()).encode()).hexdigest()
     if dest.exists() and stamp.exists() and stamp.read_text()==digest:return
     parts=re.split('^## Planche ',source,flags=re.M)[1:]
     body='\n\n'.join('## Planche '+s for s in parts)
     cmd=['quarto','pandoc'] if shutil.which('quarto') else ['pandoc']
     tex=subprocess.check_output(cmd+['-f','markdown-auto_identifiers','-t','latex','--template=imprime.tex','-V','rubrique=MP*'],input=body,text=True)
+    tex=script_letters(tex)
     tex=tex.replace(r'\subsubsection{',r'\vspace{12pt}\chap{')
     tex=tex.replace(r'\subsection{',r'\newpage\titre{Oraux blancs — ').replace(r'\newpage\titre',r'\titre',1)
     tex=tex.replace('11pt','12pt').replace(r'\begin{document}',r'\begin{document}\setlength{\parskip}{7pt}')

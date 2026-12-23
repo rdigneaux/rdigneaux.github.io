@@ -114,3 +114,4 @@ def sommaire(pages,sources,lessons):
     if len(groups[2])!=6 or any(k in lessons for k in groups[2]):
         content=content.replace("<p>Ces six développements ne figurent pas dans mon tableau de recasage.</p>","")
     pages['agregation']=content
+    return groups
