@@ -38,21 +38,21 @@ La quantité $D(q)$ ne dépend pas du choix de la base, tant qu’elle est ortho
 
 ## Démonstration du théorème
 
-On cherche donc $q\in\mathcal{Q}^{++}$, telle que $\forall x\in K,~q(x)\leq 1$, $D(q)$ étant maximal. Munissons $Q$ de la norme $N(q) = \sup_{\left\lVert x\right\rVert \leq 1}\left|q(x)\right|$, posons $\mathcal{A} = \{q\in\mathcal{Q}^+,~\forall x\in K,~q(x)\leq 1\}.$ L’idée est donc de maximiser $D(q)$ sur $\mathcal{A}$, qui est un compact convexe non-vide de $\mathcal{Q}.$
+On cherche donc $q\in\mathcal{Q}^{++}$, telle que $\forall x\in K,~q(x)\leq 1$, $D(q)$ étant maximal. Munissons $Q$ de la norme $N(q) = \sup_{\lVert x\rVert \leq 1}\left|q(x)\right|$, posons $\mathcal{A} = \{q\in\mathcal{Q}^+,~\forall x\in K,~q(x)\leq 1\}.$ L’idée est donc de maximiser $D(q)$ sur $\mathcal{A}$, qui est un compact convexe non-vide de $\mathcal{Q}.$
 
-$\mathcal{A}$ est non-vide: $K$ étant borné, soit $M>0$ tel que $\forall x\in K,~\left\lVert x\right\rVert \leq M$. Ainsi, $x\mapsto \frac{\left\lVert x\right\rVert ^2}{M^2}$ convient.
+$\mathcal{A}$ est non-vide: $K$ étant borné, soit $M>0$ tel que $\forall x\in K,~\lVert x\rVert \leq M$. Ainsi, $x\mapsto \frac{\lVert x\rVert ^2}{M^2}$ convient.
 
 $\mathcal{A}$ est convexe: si $q_1,q_2\in\mathcal{A}$, et $t\in]0,1[$, on a $tq_1+(1-t)q_2\in\mathcal{Q}$, $\forall x\in\mathbb{R}^n,~tq_1(x)+(1-t)q_2(x)\geq 0$ et $\forall x\in K,~tq_1(x)+(1-t)q_2(x) \leq 1$ soit $tq_1+(1-t)q_2\in\mathcal{A}.$
 
-$\mathcal{A}$ est fermé: soit $(q_n)$ suite de $\mathcal{A}$, telle que $N(q-q_n) \to 0$ pour $q\in\mathcal{Q}$. Pour tout $x\in\mathbb{R}^n$, on a $\left|q(x)-q_n(x)\right| \leq \left\lVert x\right\rVert ^2N(q-q_n)$ soit $q_n(x)\to q(x)$. En particulier, $q(x)\geq 0$, et si $x\in K$ $q(x)\leq 1.$
+$\mathcal{A}$ est fermé: soit $(q_n)$ suite de $\mathcal{A}$, telle que $N(q-q_n) \to 0$ pour $q\in\mathcal{Q}$. Pour tout $x\in\mathbb{R}^n$, on a $\left|q(x)-q_n(x)\right| \leq \lVert x\rVert ^2N(q-q_n)$ soit $q_n(x)\to q(x)$. En particulier, $q(x)\geq 0$, et si $x\in K$ $q(x)\leq 1.$
 
-$\mathcal{A}$ est borné: l’intérieur de $K$ étant non-vide, soit $a\in K$ et $r>0$ tels que $\overline{B}(a,r)\subseteq K$. Pour tout $x\in\mathbb{R}^n$ tel que $\left\lVert x\right\rVert \leq r$, on a $x+a\in K$. Ainsi si $\left\lVert x\right\rVert \leq r$, par inégalité de Minkowski:
+$\mathcal{A}$ est borné: l’intérieur de $K$ étant non-vide, soit $a\in K$ et $r>0$ tels que $\overline{B}(a,r)\subseteq K$. Pour tout $x\in\mathbb{R}^n$ tel que $\lVert x\rVert \leq r$, on a $x+a\in K$. Ainsi si $\lVert x\rVert \leq r$, par inégalité de Minkowski:
 $$
 \sqrt{q(x)} \leq \sqrt{q(x+a)}+\sqrt{q(-a)} = \sqrt{q(x+a)}+\sqrt{q(a)}\leq 2.
 $$
-Ainsi, si $x\in\mathbb{R}^n$, on a $q(x)\leq \frac{4}{r^2}\left\lVert x\right\rVert ^2$ c’est-à-dire $N(q)\leq \frac{4}{r^2}.$
+Ainsi, si $x\in\mathbb{R}^n$, on a $q(x)\leq \frac{4}{r^2}\lVert x\rVert ^2$ c’est-à-dire $N(q)\leq \frac{4}{r^2}.$
 
-On a $q\in\mathcal{A}\mapsto D(q)$ continue sur un compact, donc y atteint un maximum en $q_0\in\mathcal{A}$, qui est donc un minimum en $V_q$ via le lemme 2. Comme $x\mapsto \frac{\left\lVert x\right\rVert ^2}{M}$ est dans $\mathcal{Q}^{++}$, on a aussi $q_0\in\mathcal{Q}^{++}$. Reste à prouver l’unicité. Soit $q\in\mathcal{A}$ minimisant $D(q)$, notons $S,S_0\in\mathrm{S}_n^{++}(\mathbb{R})$ les matrices canoniques de $q$ et $q_0.$ On a $\frac{q+q_0}{2}\in\mathcal{A}$ par convexité, or, via le lemme 1,
+On a $q\in\mathcal{A}\mapsto D(q)$ continue sur un compact, donc y atteint un maximum en $q_0\in\mathcal{A}$, qui est donc un minimum en $V_q$ via le lemme 2. Comme $x\mapsto \frac{\lVert x\rVert ^2}{M}$ est dans $\mathcal{Q}^{++}$, on a aussi $q_0\in\mathcal{Q}^{++}$. Reste à prouver l’unicité. Soit $q\in\mathcal{A}$ minimisant $D(q)$, notons $S,S_0\in\mathrm{S}_n^{++}(\mathbb{R})$ les matrices canoniques de $q$ et $q_0.$ On a $\frac{q+q_0}{2}\in\mathcal{A}$ par convexité, or, via le lemme 1,
 $$
 \det\left(\frac{S+S_0}{2} \right)>\sqrt{\det S_0}\sqrt{\det S} = \det S_0,
 $$
