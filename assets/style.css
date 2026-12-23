@@ -31,9 +31,10 @@ nav a{font-size:1.18rem;position:relative;line-height:2;color:var(--ink);-webkit
 nav a[aria-current],nav a:hover{color:var(--rust)}
 nav a[aria-current]:before{content:"☞";content:"☞" / "";position:absolute;right:calc(100% + 10px);top:50%;transform:translateY(-50%);font:normal 1.65rem/1 CG,serif;letter-spacing:0;-webkit-text-stroke:0}
 .right{position:relative;padding-top:clamp(48px,8.7vh,98px);min-width:0}
-.languages{display:flex;align-items:center;gap:3px;position:absolute;top:calc(clamp(48px,8.7vh,98px) + 13px);right:0;font: .875rem Georgia,serif;letter-spacing:.05em;color:#a49e90;z-index:1}
+.languages{display:flex;align-items:center;gap:3px;position:absolute;top:calc(clamp(48px,8.7vh,98px) + 13px);right:0;font: .875rem Lora,Georgia,serif;font-variant:small-caps;letter-spacing:.05em;color:#a49e90;z-index:1}
+.languages button[data-lang]{text-transform:lowercase}
 .languages button{padding:7px 4px;color:var(--quiet);letter-spacing:inherit}
-html[lang=en] .languages [data-lang=en],html[lang=fr] .languages [data-lang=fr]{color:var(--rust);text-decoration:underline;text-underline-offset:5px}
+html[lang=en] .languages [data-lang=en],html[lang=fr] .languages [data-lang=fr]{color:var(--rust)}
 main:focus{outline:none}
 h1,h2,h3,p,ul{margin:0}
 h1,h2{display:flex;align-items:center;gap:22px;font:2.85rem/1.18 var(--title);letter-spacing:-.027em;-webkit-text-stroke:.48px;margin:0 0 19px}
@@ -70,7 +71,7 @@ form button{font:1.9rem/1 Georgia}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.92rem}
 #theme{display:grid;place-items:center;width:34px;height:34px;margin:-2px -6px -2px 6px;padding:0}
 #theme:hover,#theme:focus-visible{color:var(--rust)}
-#theme svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#theme svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round}
 .sun,[data-theme="dark"] .moon{display:none}
 [data-theme="dark"] .sun{display:inline}
 @media(min-width:741px){h1{margin-right:127px}}
