@@ -39,5 +39,5 @@ Probabilités, géométrie stochastique, processus ponctuels et physique statist
 :::
 
 ::: {lang="fr"}
-*Mots-clés* — Rigidité en nombre, hyperuniformité, cristallisation, gaz de Riesz, mesures de Gibbs et équations DLR.
+*Mots-clés* — Nombre-rigidité, hyperuniformité, cristallisation, gaz de Riesz, mesures de Gibbs et équations DLR.
 :::
