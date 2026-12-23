@@ -35,7 +35,7 @@ nav a[aria-current]:before{content:"☞";content:"☞" / "";position:absolute;ri
 .languages button[aria-pressed=true]{color:var(--rust);text-decoration:underline;text-underline-offset:5px}
 main:focus{outline:none}
 h1,h2,h3,p,ul{margin:0}
-h1,h2{display:flex;align-items:center;gap:22px;font:italic 2.85rem/1.18 var(--title);letter-spacing:-.027em;-webkit-text-stroke:.48px;margin:0 0 19px}
+h1,h2{display:flex;align-items:center;gap:22px;font:2.85rem/1.18 var(--title);letter-spacing:-.027em;-webkit-text-stroke:.48px;margin:0 0 19px}
 h1:after,h2:after{content:'';flex:1;height:1px;background:var(--rule);margin-top:.2em}
 h2{font-size:2.33rem;margin-top:39px;margin-bottom:16px}
 h3{font-size:1.22rem;line-height:1.5;font-weight:400;-webkit-text-stroke:.18px}
