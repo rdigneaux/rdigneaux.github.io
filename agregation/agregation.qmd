@@ -119,5 +119,5 @@ SOMMAIRE2
 
 ## Documents d’origine
 
-- [Recueil complet et tableau des couplages](https://drive.google.com/file/d/1oyLSfNsGak0XM7tU6gyZlOHgyf5aSLyu/view?usp=sharing){target="_blank" rel="noopener"} · PDF sur Google Drive
-- [Retour sur les oraux](https://drive.google.com/file/d/1LyKitizrVAXQ0SOechI4-b2MoopUB4Zs/view?usp=sharing){target="_blank" rel="noopener"} · PDF sur Google Drive
+- [Recueil complet et tableau des couplages](documents/recueil-agregation.pdf){target="_blank" rel="noopener"} · PDF
+- [Retour sur les oraux](documents/retour-oraux.pdf){target="_blank" rel="noopener"} · PDF
