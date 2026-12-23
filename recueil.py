@@ -21,6 +21,15 @@ def recueil(groups, lessons, dest):
     assert rows and all(len(r)==5 for r in rows)
     # Convertir les cellules Markdown en une seule passe, formules comprises.
     cells = [x.strip() or 'VIDE' for row in rows for x in row]
+    # Extraire les destinations avant Pandoc, dont la syntaxe LaTeX varie.
+    targets = {}
+    for i, cell in enumerate(cells):
+        if i % 5 < 2 or cell == 'VIDE':
+            continue
+        link = re.fullmatch(r'\[(.+)\]\(#([a-z0-9-]+)\)', cell)
+        if not link or link[2] not in fiches:
+            raise ValueError(f'Lien de recasage invalide : {cell}')
+        cells[i], targets[i] = link.groups()
     latex = subprocess.check_output(['pandoc','-f','markdown-auto_identifiers','-t','latex','--wrap=none'],
                                     input='\n\n'.join(cells),text=True)
     converted = script_letters(latex).strip().split('\n\n')
@@ -30,9 +39,7 @@ def recueil(groups, lessons, dest):
         row = [x if x!='VIDE' else '' for x in converted[i:i+5]]
         for j in range(2,5):
             if row[j]:
-                match = re.fullmatch(r'\\hyperref\[([^\]]+)\]\{(.*)\}',row[j])
-                assert match and match[1] in fiches, row[j]
-                row[j] = r'\hyperlink{dev-'+match[1]+r'}{\textcolor{rust}{'+match[2]+'}}'
+                row[j] = r'\hyperlink{dev-'+targets[i+j]+r'}{\textcolor{rust}{'+row[j]+'}}'
         table.append(row)
 
     preamble = re.sub(r'\\geometry\{.*?\}',lambda _:r'\geometry{hmargin=20mm,vmargin=20mm}',preamble)
