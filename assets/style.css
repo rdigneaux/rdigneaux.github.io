@@ -12,6 +12,7 @@
 :root{--ink:#1c2b3c;--rust:#ae421d;--paper:#fdfbf6;--rule:#d8d1c5;--quiet:#526072;--title:CG,'Times New Roman',serif}
 *{box-sizing:border-box}
 [hidden],html[lang=en] [lang=fr],html[lang=fr] [lang=en]{display:none!important}
+@media screen{html{scrollbar-gutter:stable}}
 body{margin:0;color:var(--ink);background:var(--paper);font:1.115rem/1.73 Lora,Georgia,serif}
 .layout{width:min(87%,1060px);margin:0 auto;display:grid;grid-template-columns:220px minmax(0,1fr);column-gap:clamp(54px,7vw,100px);align-items:start}
 a,button{color:var(--rust);text-decoration:none;cursor:pointer}

@@ -2,7 +2,7 @@ const one = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
 const text = (en,fr) => document.documentElement.lang === 'fr' ? fr : en;
 
-const page = one('main article');
+let page = one('main article');
 // Measure the natural formula width against its paragraph. Observing each
 // formula would feed the layout change caused by .wide back into the observer.
 function fitMath() {
@@ -26,18 +26,20 @@ const inlineSizes = new ResizeObserver(([entry]) => {
   fitMath();
 });
 let mathQueue;
+let restoreY = null;
 function renderMath(page) {
   if (!mathQueue || page.dataset.math || !page.querySelector('.math')) return;
   page.dataset.math = 'pending';
-  mathQueue = mathQueue.then(() => MathJax.typesetPromise([page])).then(async () => {
+  mathQueue = mathQueue.then(() => page.isConnected && MathJax.typesetPromise([page])).then(async () => {
+    if (!page.isConnected) return;
     page.dataset.math = 'ready';
     inlineSizes.observe(page);
     await document.fonts.ready;
+    if (!page.isConnected) return;
     fitMath();
-    const hash = location.hash;
-    if (!page.hidden && hash) {
-      if (!page.hidden && hash === location.hash) navigate(true);
-    }
+    if (restoreY !== null) window.scrollTo(0, restoreY);
+    else if (location.hash) navigate(true);
+    restoreY = null;
   }).catch(error => {
     delete page.dataset.math;
     console.error(error);
@@ -69,11 +71,7 @@ function navigate(move) {
     else window.scrollTo(0,0);
   }
 }
-window.addEventListener('hashchange',()=>navigate(true));
 one('.skip').onclick = event => {event.preventDefault(); one('main').focus();};
-for (const a of all('a[href^="#"]:not(.skip)')) a.addEventListener('click',event=>{
-  if(location.hash === a.hash && !event.ctrlKey && !event.metaKey) { event.preventDefault(); navigate(true); }
-});
 const themeButton = one('#theme');
 function updateThemeLabel(){
   const dark = document.documentElement.dataset.theme === 'dark';
@@ -100,11 +98,13 @@ for (const b of all('[data-lang]')) b.onclick = () => {
   try { localStorage.setItem('language',b.dataset.lang); } catch {}
 };
 const dialog = one('dialog');
-for(const b of all('.cite')) b.onclick = ()=>{
+one('main').addEventListener('click', event => {
+  const b = event.target.closest('.cite');
+  if (!b) return;
   dialog.querySelector('pre').textContent=b.dataset.bib;
   one('#copy').textContent = text('Copy citation','Copier la référence');
   dialog.showModal();
-};
+});
 one('#copy').onclick = async function(){
   try {
     await navigator.clipboard.writeText(dialog.querySelector('pre').textContent);
@@ -129,3 +129,92 @@ if (location.protocol === 'file:') {
     if (link.protocol === 'file:' && link.pathname.endsWith('/')) link.pathname += 'index.html';
   }
 }
+
+// Keep the header and controls mounted. Each destination is also a complete page.
+if (/^https?:$/.test(location.protocol)) {
+  const main = one('main');
+  const menu = all('header a[href]');
+  for (const link of menu) link.href = link.href; // Preserve URLs across directory levels.
+  const version = one('script[src*="site.js"]').src;
+  const positions = new Map();
+  let current = new URL(location.href);
+  let entry = history.state?.entry ?? Math.random().toString(36);
+  history.replaceState({entry}, '');
+  history.scrollRestoration = 'manual';
+  let pending;
+  async function visit(url, back = false) {
+    pending?.abort();
+    const request = pending = new AbortController();
+    const change = current.pathname !== url.pathname || current.search !== url.search;
+    try {
+      let doc, article, active, math;
+      if (change) {
+        const response = await fetch(url, {signal:request.signal});
+        if (!response.ok || response.redirected) throw Error('Navigation');
+        doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+        if (request.signal.aborted) return;
+        article = doc.querySelector('main article[data-page]');
+        const selected = doc.querySelector('nav [aria-current]');
+        const href = new URL(selected.getAttribute('href'), url).href;
+        active = menu.find(a => a.closest('nav') && a.href === href);
+        if (!article || !active || new URL(doc.querySelector('script[src*="site.js"]').getAttribute('src'),url).href !== version)
+          throw Error('Template changed');
+        math = doc.getElementById('MathJax-script');
+      }
+      positions.set(entry, scrollY);
+      if (!back) history.pushState({entry:Math.random().toString(36)}, '', url);
+      entry = history.state?.entry;
+      current = url;
+      if (change) {
+        dialog.close();
+        inlineSizes.disconnect();
+        lastWidth = 0;
+        const old = page;
+        if (mathQueue) mathQueue = mathQueue.then(() => MathJax.typesetClear([old]));
+        page = document.importNode(article, true);
+        main.replaceChildren(page);
+        one('nav [aria-current]')?.removeAttribute('aria-current');
+        active.setAttribute('aria-current','page');
+        document.title = doc.title;
+        for (const selector of ['link[rel=canonical]', 'meta[name=description]', 'meta[property="og:title"]', 'meta[property="og:description"]', 'meta[property="og:url"]']) {
+          const next = doc.querySelector(selector);
+          if (next) one(selector)?.replaceWith(next);
+        }
+        if (math && !one('#MathJax-script')) {
+          const script = document.createElement('script');
+          script.id = math.id;
+          script.src = new URL(math.getAttribute('src'), url);
+          script.onerror = () => { script.remove(); if (page.querySelector('.math')) location.reload(); };
+          document.head.append(script);
+        }
+      }
+      restoreY = back ? positions.get(entry) ?? null : null;
+      navigate(restoreY === null);
+      if (restoreY !== null) {
+        main.focus({preventScroll:true});
+        window.scrollTo(0,restoreY);
+        if (!page.querySelector('.math') || page.dataset.math === 'ready') restoreY = null;
+      }
+    } catch (error) {
+      if (!request.signal.aborted) {
+        if (location.href === url.href) location.reload();
+        else location.assign(url);
+      }
+    }
+  }
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href]');
+    if (!link || link.target || link.hasAttribute('download') || event.defaultPrevented ||
+        event.button || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    const url = new URL(link.href);
+    if (url.origin !== location.origin || !url.pathname.endsWith('/') || url.search) return;
+    event.preventDefault();
+    if (url.href === current.href && location.href === current.href) {
+      pending?.abort();
+      restoreY = null;
+      navigate(true);
+    } else visit(url);
+  });
+  window.addEventListener('popstate', () => visit(new URL(location.href), true));
+} else window.addEventListener('hashchange', () => navigate(true));
+
