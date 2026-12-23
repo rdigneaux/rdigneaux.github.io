@@ -133,6 +133,7 @@ article[lang] :is(ul,ol)+p{margin-top:1.1em}
 .theoreme{border-left:2px solid var(--rust);padding:4px 0 2px 1.15em;margin-top:1.35em}
 .math{hyphens:none;max-width:100%;text-align:initial}
 .math.inline{display:inline-block;vertical-align:baseline}
+.math.inline:has(>.math-punctuation){white-space:nowrap}
 .math.display{display:block;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
 .math.display mjx-container[display=true]{width:max-content;min-width:100%;margin:.85em auto!important;padding:3px 1px}
 /* Keep the MathJax baseline. Only oversized formulas need a scroll container. */

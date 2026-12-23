@@ -13,7 +13,9 @@ function fitMath() {
     if (!math || !parent.clientWidth) continue;
     const css = getComputedStyle(parent);
     const available = parent.clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight);
-    sizes.push([el, math.getBoundingClientRect().width > available + 1]);
+    const punctuation = el.querySelector('.math-punctuation');
+    const width = math.getBoundingClientRect().width + (punctuation?.getBoundingClientRect().width || 0);
+    sizes.push([el, width > available + 1]);
   }
   for (const [el, wide] of sizes) el.classList.toggle('wide', wide);
 }
