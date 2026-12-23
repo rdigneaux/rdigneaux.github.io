@@ -31,6 +31,10 @@ def export(dest,template,sources,articles):
         desc=html.escape(descriptions.get(slug,name+' — '+('Développement pour l’agrégation de mathématiques' if group=='agregation' else 'Exercices de khôlles de MP*')+' par Rafaël Digneaux. Version PDF disponible.'))
         url=html.escape(site+path)
         out=template.replace('<!-- ARTICLES -->',article.replace(' hidden>','>',1) if ' hidden>' in article.split('\n')[0] else article)
+        # Pandoc signale les formules en ligne et centrées dans le HTML généré.
+        has_math=re.search(r'<span class="math (?:inline|display)\b',article)
+        math_script='<script defer src="mathjax/tex-chtml.js" id="MathJax-script"></script>'
+        out=out.replace('<!-- MATHJAX -->',math_script if has_math else '')
         out=out.replace('Rafaël Digneaux · Mathematics',title,2)
         out=re.sub('<meta name="description" .*?>',lambda _:f'<meta name="description" content="{desc}">\n<meta property="og:description" content="{desc}">\n<link rel="canonical" href="{url}">\n<meta property="og:url" content="{url}">',out)
         if group in ('prepa','agregation'):out=out.replace('<html lang="en">','<html lang="fr">')
