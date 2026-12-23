@@ -1,4 +1,5 @@
 import re,json,html
+import xml.etree.ElementTree as ET
 from rubriques import data
 
 def route(p):
@@ -54,3 +55,9 @@ addEventListener('hashchange',oldLink);
         folder=dest/path
         folder.mkdir(parents=True,exist_ok=True)
         (folder/'index.html').write_text(out)
+
+    sitemap=ET.Element('urlset', xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
+    for path in sorted(routes.values()):
+        url=ET.SubElement(sitemap,'url')
+        ET.SubElement(url,'loc').text=site+path
+    ET.ElementTree(sitemap).write(dest/'sitemap.xml', encoding='utf-8', xml_declaration=True)
