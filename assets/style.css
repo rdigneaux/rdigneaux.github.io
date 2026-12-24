@@ -199,16 +199,15 @@ td a{text-decoration:underline;text-underline-offset:.2em}
 .chapitres>p,.chap-index li{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
 .chapitres>p{font-size:1.24rem;padding-bottom:12px;border-bottom:1px solid var(--rule)}
 .chapitres span,.chap-intro{font-size:.92rem;color:var(--quiet);white-space:nowrap;font-variant-numeric:tabular-nums}
-.chap-index{counter-reset:part;list-style:none;padding:0!important;margin:0!important}
-.chap-index li{margin:0;padding:8px 0!important;counter-increment:part;border-bottom:1px solid var(--rule)}
+.chap-index{list-style:none;padding:0!important;margin:0!important}
+.chap-index li{margin:0;padding:8px 0!important;border-bottom:1px solid var(--rule)}
 .chap-index a{color:var(--ink);flex:1}
-.chap-index li:before{content:counter(part,upper-roman) ".";color:var(--rust);width:2.3em;text-align:right;font-size:.92rem}
 .chap-index a:hover{color:var(--rust)}
 article[data-group=prepa] h2{scroll-margin-top:2rem;text-wrap:balance}
 article:has(.chap-intro) h1{display:block;text-wrap:balance}
 article:has(.chap-intro) h1:after{display:none}
 .chap-intro{margin-top:-10px}
-@media(max-width:500px){.chap-index li,.chapitres>p{gap:8px}.chap-index li:before{width:1.6em}.chapitres span{font-size:.82rem}.chapitres>p{font-size:1.08rem}}
+@media(max-width:500px){.chap-index li,.chapitres>p{gap:8px}.chapitres span{font-size:.82rem}.chapitres>p{font-size:1.08rem}}
 .discret{color:var(--quiet);font-size:.92rem;font-style:italic;white-space:nowrap;margin-left:.6em}
 article[data-page=prepa] h1{display:block;text-wrap:balance}
 article[data-page=prepa] h1:after{display:none}
@@ -226,7 +225,6 @@ article[data-page=kholles] .raccourcis p{margin-top:1.2em;line-height:1.5}
 article[data-page=kholles] h2{margin-top:2.25em}
 @media(max-width:500px){
  .chapitres span{font-size:.8rem}
- .chap-index li:before{flex:none}
  article[data-page=kholles] .raccourcis p{column-gap:1em}
 }
 

@@ -66,7 +66,7 @@ for src in sorted(sources,key=lambda p:p.stem=='kholles'):
                 return f'<h2 id="{slug}-{ref}">{title}</h2>'
             items[-1][1]+=1
             num=title.split('.')[0]
-            return f'<h3 id="{slug}-ex-{num}"><a href="#{slug}/ex-{num}">{title}</a></h3>'
+            return f'<h3 id="{slug}-ex-{num}"><a href="#{slug}/ex-{num}">Exercice {num}</a></h3>'
         content=re.sub(r'<h([23])[^>]*>(.*?)</h\1>',heading,content)
         rows=''.join(f'<li><a href="#{slug}/section-{i}">{t}</a><span>{n} exercice{"s" if n!=1 else ""}</span></li>' for i,(t,n) in enumerate(items,1))
         count=sum(n for t,n in items)
