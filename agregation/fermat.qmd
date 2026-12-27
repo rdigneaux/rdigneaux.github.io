@@ -17,7 +17,7 @@ $$
 
 ## Trois lemmes préliminaires
 
-L'idée surprenante est de passer par l'arithmétique des entiers de Gauss, c'est-à-dire dans l'anneau $\mathbb Z [i] = \{a+bi\mid a,b\in\mathbb Z\}.
+L'idée surprenante est de passer par l'arithmétique des entiers de Gauss, c'est-à-dire dans l'anneau $\mathbb Z [i] = \{a+bi\mid a,b\in\mathbb Z\}$.
 
 **Lemme 1.** *L’anneau $\mathbb Z[i]$ est euclidien pour le stathme défini par $N(z)=|z|^2$.*
 
