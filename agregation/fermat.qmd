@@ -1,6 +1,6 @@
 # Théorème des deux carrés de Fermat
 
-Ce théorème permet de déterminer entièrement les entiers décomposables comme somme de deux carrés.
+%Ce théorème permet de déterminer entièrement les entiers décomposables comme somme de deux carrés.
 
 ::: {.theoreme}
 **Théorème.** *Soit $\Sigma=\{a^2+b^2\mid a,b\in\mathbb Z\}$. Pour tout entier naturel $n\geq 1$, on a*
@@ -11,13 +11,13 @@ n\in\Sigma\iff
 \text{pour tout premier }p\equiv 3\pmod{4},\\
 \nu_p(n)\text{ est paire.}
 \end{gathered}
-\right.
+\right\}
 $$
 :::
 
 ## Trois lemmes préliminaires
 
-L'idée surprenante est de passer par l'arithmétique des entiers de Gauss, c'est-à-dire dans l'anneau $\mathbb Z [i] = \{a+bi\mid a,b\in\mathbb Z\}$.
+%L'idée surprenante est de passer par l'arithmétique des entiers de Gauss, c'est-à-dire dans l'anneau $\mathbb Z [i] = \{a+bi\mid a,b\in\mathbb Z\}$.
 
 **Lemme 1.** *L’anneau $\mathbb Z[i]$ est euclidien pour le stathme défini par $N(z)=|z|^2$.*
 
@@ -25,23 +25,24 @@ L'idée surprenante est de passer par l'arithmétique des entiers de Gauss, c'es
 $$
 N(\alpha-\beta\omega)\leq N(\beta)/2<N(\beta).
 $$
-Le quotient $\omega$ convient; et l'anneau $\mathbb Z[i]$ est euclidien. Notons que les inversibles sont exactement les éléments de norme unitaire,
+Le quotient $\omega$ convient donc; et l'anneau $\mathbb Z[i]$ est euclidien. Notons que les inversibles sont exactement les éléments de norme unitaire,
 $$
 \mathbb Z[i]^\times=N^{-1}(\{1\})=\{\pm1,\pm i\}.
 $$
 [□]{.qed}
 
-Le stathme $N$ est naturel dans l'étude de $\Sigma$ grâce au lemme suivant.
+%Le stathme $N$ est naturel dans l'étude de $\Sigma$ grâce au lemme suivant.
 
 **Lemme 2.** *Le stathme $N$ est multiplicatif et son image est $\Sigma$. Ainsi, $\Sigma$ est stable par multiplication.*
 
-*Preuve.* On a bien sûr $N(z w) = |zw|^2 = |z|^2|w|^2 = N(z)N(w)$ pour tout complexe $z,w$. Par ailleurs pour tout $a,b$ entier, poser $z=a+bi$ conduit à $N(z) = a^2+b^2$, donc l'image de $N$ est exactement $\Sigma$. La stabilité suit.
+*Preuve.* On a bien sûr $N(z w) = |zw|^2 = |z|^2|w|^2 = N(z)N(w)$ pour tout complexe $z,w$. Par ailleurs pour tout $a,b$ entier, poser $z=a+bi$ conduit à $N(z) = a^2+b^2$, donc l'image de $N$ est exactement $\Sigma$. La stabilité par produit suit.
 [□]{.qed}
 
 Ce résultats simple cache l’identité de Lagrange:
 $$
 (a^2+b^2)(c^2+d^2)=(ac-bd)^2+(ad+bc)^2.
 $$
+%On caractérise d'abord les nombres premiers dans $\Sigma$.
 
 **Lemme 3.** *Si $p$ est un nombre premier de $\mathbb Z$, alors*
 $$
@@ -53,12 +54,13 @@ $$
 
 *Preuve.* Montrons que les deux premières propositions sont équivalentes, par double implication. Si $p=a^2+b^2$, poser $z=a+bi\in\mathbb Z[i]$ conduit à $p=z\overline z$, avec $N(z)=N(\overline z)=p\ne 1$. Ainsi, $p$ est produit de deux éléments non inversibles de $\mathbb Z[i]$, définition même de la réductibilité.
 
-Réciproquement, si $p=zz'$ avec $z,z'\in\mathbb Z[i]$ non inversibles, alors, par multiplicativité de $N$, $p^2=N(p)=N(z)N(z')$. Comme $N(z)$ et $N(z')$ sont distincts de $1$, on a $N(z)=N(z')=p$. Ainsi, $p$ est somme de deux carrés.
+Réciproquement, si $p=zz'$ avec $z,z'\in\mathbb Z[i]$ non inversibles, alors, par multiplicativité de $N$, on a $p^2=N(p)=N(z)N(z')$. Comme $N(z)$ et $N(z')$ sont distincts de $1$, on a $N(z)=N(z')=p$. Ainsi, $p$ est somme de deux carrés.
 
-Pour les deux dernières propositions, on raisonne directement par équivalences. Puisque $\mathbb Z[i]$ est euclidien, donc en particulier principal, $p$ y est irréductible si et seulement si $p$ y est premier, donc si et seulement si le quotient $\mathbb Z[i]/(p)$ est intègre. Or, on a les isomorphismes
+Pour les deux dernières propositions, on raisonne directement par équivalences. Par le lemme 1, l'anneau $mathbb Z[i]$ est euclidien, donc en particulier principal. Ainsi $p$ y est irréductible si et seulement si l'idéal $(p)$ est premier, autrement dit si le quotient $\mathbb Z[i]/(p)$ est intègre. Or, on a les isomorphismes suivants:
 $$
 \begin{aligned}
 \mathbb Z[i]/(p)&\simeq \bigl(\mathbb Z[X]/(X^2+1)\bigr)/(p)\\
+&\simeq \bigl(\mathbb Z[X]/(p))/(X^2+1)\\
 &\simeq\mathbb F_p[X]/(X^2+1).
 \end{aligned}
 $$
@@ -70,19 +72,20 @@ On obtient donc exactement les premiers $p\equiv 3\pmod{4}$. Pour $p=2$, on a $X
 
 ## Démonstration du théorème
 
-On procède par double implication. Commençons par le *sens réciproque*. Si les valuations $p$-adiques sont paires pour tout premier $p\equiv 3\pmod{4}$, on écrit, en se limitant aux premiers divisant $n$,
+On procède par double implication. Commençons par le *sens réciproque*. Si les valuations $p$-adiques sont paires pour tout premier $p\equiv 3\pmod{4}$, on peut écrire:
 $$
 n=\left(\prod_{p\equiv 3\,(4)}p^{\nu_p(n)/2}\right)^2
 \prod_{p\not\equiv 3\,(4)}p^{\nu_p(n)}.
 $$
-Rappelons que $\Sigma$ est stable par multiplication. Le produit de droite est dans $\Sigma$ car chaque facteur l’est, via le troisième lemme. Celui de gauche aussi, simplement car c’est un carré (et $a^2=a^2+0^2\in\Sigma$ !). Ainsi, $n$ est somme de deux carrés.
+Rappelons que $\Sigma$ est stable par multiplication par le lemme 2. Le produit de droite est dans $\Sigma$ car chaque facteur l’est, via le lemme 3. Celui de gauche aussi, simplement car c’est un carré ($a^2=a^2+0^2\in\Sigma$ !). Ainsi, $n$ est somme de deux carrés.
 
-Pour le *sens direct*, fixons un premier $p\equiv 3\pmod{4}$ et écrivons $n=a^2+b^2>0$. Soit $k$ le plus grand entier tel que $p^k$ divise à la fois $a$ et $b$. En posant $a=p^ka_0$ et $b=p^kb_0$, on obtient
+Pour le *sens direct*, fixons un premier $p\equiv 3\pmod{4}$ et écrivons $n=a^2+b^2$. Soit $k$ maximal tel que $p^k$ divise à la fois $a$ et $b$. En posant $a=p^ka_0$ et $b=p^kb_0$, on obtient
 $$
-n=p^{2k}(a_0^2+b_0^2),\qquad (a_0,b_0)\notin p\mathbb Z^2.
+n=p^{2k}(a_0^2+b_0^2),\qquad
+p\nmid a_0 \quad\text{ou}\quad p\nmid b_0.
 $$
 
-D’après le troisième lemme, $p$ est irréductible, donc premier dans $\mathbb Z[i]$. Si $p$ divisait $a_0^2+b_0^2=(a_0+ib_0)(a_0-ib_0)$, il diviserait l’un des deux facteurs dans $\mathbb Z[i]$. En comparant les parties réelle et imaginaire, on en déduirait que $p$ divise à la fois $a_0$ et $b_0$, ce qui contredit la maximalité de $k$. Ainsi, $\nu_p(n)=2k$ est paire. [□]{.qed}
+D’après le lemme 3, $p$ est irréductible, donc premier dans $\mathbb Z[i]$. Si $p$ divisait $a_0^2+b_0^2=(a_0+ib_0)(a_0-ib_0)$, il diviserait l’un des deux facteurs dans $\mathbb Z[i]$. Cela impliquerait que $p$ divise à la fois $a_0$ et $b_0$, ce qui contredit la maximalité de $k$. Ainsi, $\nu_p(n)=2k$ est paire. [□]{.qed}
 
 ## Exemple
 
