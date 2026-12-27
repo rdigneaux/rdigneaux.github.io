@@ -1,6 +1,5 @@
 # Théorème des deux carrés de Fermat
 
-%Ce théorème permet de déterminer entièrement les entiers décomposables comme somme de deux carrés.
 
 ::: {.theoreme}
 **Théorème.** *Soit $\Sigma=\{a^2+b^2\mid a,b\in\mathbb Z\}$. Pour tout entier naturel $n\geq 1$, on a*
@@ -16,8 +15,6 @@ $$
 :::
 
 ## Trois lemmes préliminaires
-
-%L'idée surprenante est de passer par l'arithmétique des entiers de Gauss, c'est-à-dire dans l'anneau $\mathbb Z [i] = \{a+bi\mid a,b\in\mathbb Z\}$.
 
 **Lemme 1.** *L’anneau $\mathbb Z[i]$ est euclidien pour le stathme défini par $N(z)=|z|^2$.*
 
@@ -42,7 +39,6 @@ Ce résultats simple cache l’identité de Lagrange:
 $$
 (a^2+b^2)(c^2+d^2)=(ac-bd)^2+(ad+bc)^2.
 $$
-%On caractérise d'abord les nombres premiers dans $\Sigma$.
 
 **Lemme 3.** *Si $p$ est un nombre premier de $\mathbb Z$, alors*
 $$
@@ -60,7 +56,7 @@ Pour les deux dernières propositions, on raisonne directement par équivalences
 $$
 \begin{aligned}
 \mathbb Z[i]/(p)&\simeq \bigl(\mathbb Z[X]/(X^2+1)\bigr)/(p)\\
-&\simeq \bigl(\mathbb Z[X]/(p))/(X^2+1)\\
+&\simeq \bigl(\mathbb Z[X]/(p)\bigr)/(X^2+1)\\
 &\simeq\mathbb F_p[X]/(X^2+1).
 \end{aligned}
 $$
