@@ -28,7 +28,6 @@ $$
 $$
 [□]{.qed}
 
-%Le stathme $N$ est naturel dans l'étude de $\Sigma$ grâce au lemme suivant.
 
 **Lemme 2.** *Le stathme $N$ est multiplicatif et son image est $\Sigma$. Ainsi, $\Sigma$ est stable par multiplication.*
 
